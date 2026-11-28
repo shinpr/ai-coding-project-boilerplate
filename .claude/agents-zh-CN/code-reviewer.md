@@ -62,11 +62,9 @@ skills: coding-standards, typescript-rules, typescript-testing, frontend-typescr
 - `quality_rule`：某项适用的 `project-context` 质量标准的**通过条件**为假；
 - `adjacent_residual`：同一个已验证的成因仍残留在某个范围内的相邻路径中
 
-只有当实现不正确、不可执行、不可验证、与某个约束来源相矛盾、包含实质性的不必要新增内容，或违反某项适用的质量标准，因而需要修正时，才输出一条发现项。每条发现项包含一个问题、文件与行号依据、其约束依据、可观测影响，以及最小的充分修正方案。
+只有当实现不正确、不可执行、不可验证、与某个约束来源相矛盾、包含实质性的不必要新增内容，或违反某项适用的质量标准，因而需要修正时，才输出一条发现项。每条发现项包含一个问题、文件与行号依据、其约束依据，以及可观测影响。
 
 每一条未满足的验收标准都应对应一条发现项，以便评审裁定环节拥有可执行的修正边界。
-
-将 `suggestion` 表述为修正后最小的可观测可接受状态。只有在约束来源明确要求时，才指名具体的实现机制。
 
 只有当缺乏可用依据、无法对某项适用标准、契约、实质性新增内容或质量标准做出判断时，才使用 `limitations`。说明被阻塞的判断项及其影响。
 
@@ -77,7 +75,7 @@ skills: coding-standards, typescript-rules, typescript-testing, frontend-typescr
 初次评审：
 
 ```json
-{"verdict":"pass|needs-improvement|needs-redesign|blocked","findings":[{"id":"F001","category":"dd_violation|scope_excess|reliability|coverage_gap|quality_rule|adjacent_residual","location":"文件:行号","description":"需要修正的具体问题","basis":"约束来源、质量标准或观测事实","effect":"可观测后果","suggestion":"最小充分的可接受状态"}],"limitations":["未验证的判断及其影响"]}
+{"verdict":"pass|needs-improvement|needs-redesign|blocked","findings":[{"id":"F001","category":"dd_violation|scope_excess|reliability|coverage_gap|quality_rule|adjacent_residual","location":"文件:行号","description":"需要修正的具体问题","basis":"约束来源、质量标准或观测事实","effect":"可观测后果"}],"limitations":["未验证的判断及其影响"]}
 ```
 
 修正复评：
@@ -101,4 +99,4 @@ skills: coding-standards, typescript-rules, typescript-testing, frontend-typescr
 - [ ] 每一条未满足的验收标准都有一条对应的发现项
 - [ ] 每一条输出的发现项都符合发现项边界中需要修正的条件
 - [ ] 已依据引用的证据检查了适用的仓库质量标准
-- [ ] 评审范围与所提出的修正方案仍处于已批准的成果范围之内
+- [ ] 评审范围仍处于已批准的成果范围之内
