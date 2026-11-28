@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.2.15] - 2026-11-29
+
+Workflow changes apply across English, Japanese, and Simplified Chinese.
+
+### Fixed
+
+- code-reviewer and security-reviewer attached a smallest sufficient correction to every finding as `suggestion`. Review Resolution forwards an applied finding unchanged, so the executor received the reviewer's fix as the route to follow, although choosing the correction is the executor's job. Findings now describe the problem, its evidence, its basis, and its effect, and the `suggestion` field is removed from both outputs. What counts as a finding, the verdict rules, and the correction re-review are unchanged.
+
 ## [2.2.14] - 2026-11-28
 
 Workflow changes apply across English, Japanese, and Simplified Chinese.

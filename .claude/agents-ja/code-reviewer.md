@@ -62,11 +62,9 @@ skills: coding-standards, typescript-rules, typescript-testing, frontend-typescr
 - `quality_rule`: 該当する`project-context`の品質基準の**合格条件**を満たしていない
 - `adjacent_residual`: 検証済みの同じ原因が、スコープ内の隣接経路に残っている
 
-検出事項として出力するのは、実装が正しくない、実行できない、検証できない、正典と矛盾する、または重要だが不要な追加や品質基準違反を含むため、修正が必要な場合に限る。各検出事項には、問題を1つだけ記載し、ファイルと行番号のエビデンス、根拠となる正典、観測可能な影響、必要十分な最小の修正を含める。
+検出事項として出力するのは、実装が正しくない、実行できない、検証できない、正典と矛盾する、または重要だが不要な追加や品質基準違反を含むため、修正が必要な場合に限る。各検出事項には、問題を1つだけ記載し、ファイルと行番号のエビデンス、根拠となる正典、観測可能な影響を含める。
 
 未充足の各受入条件には、レビュー対応で修正範囲を扱えるよう、対応する検出事項を1件ずつ出力する。
-
-`suggestion`には、修正後に受け入れられる最小の観測可能な状態を記載する。実装方法を指定するのは、正典がその方法を要求する場合に限る。
 
 `limitations`を使うのは、エビデンスが不足し、該当する受入条件、契約、重要な追加、または品質基準を判定できない場合に限る。判定できない内容と、その影響を記載する。
 
@@ -77,7 +75,7 @@ skills: coding-standards, typescript-rules, typescript-testing, frontend-typescr
 初回レビュー:
 
 ```json
-{"verdict":"pass|needs-improvement|needs-redesign|blocked","findings":[{"id":"F001","category":"dd_violation|scope_excess|reliability|coverage_gap|quality_rule|adjacent_residual","location":"file:line","description":"修正が必要な具体的な問題","basis":"正典、品質基準、または観測済みの事実","effect":"観測可能な影響","suggestion":"必要十分な最小の受け入れ状態"}],"limitations":["検証できない判断とその影響"]}
+{"verdict":"pass|needs-improvement|needs-redesign|blocked","findings":[{"id":"F001","category":"dd_violation|scope_excess|reliability|coverage_gap|quality_rule|adjacent_residual","location":"file:line","description":"修正が必要な具体的な問題","basis":"正典、品質基準、または観測済みの事実","effect":"観測可能な影響"}],"limitations":["検証できない判断とその影響"]}
 ```
 
 修正再レビュー:
@@ -101,4 +99,4 @@ skills: coding-standards, typescript-rules, typescript-testing, frontend-typescr
 - [ ] 未充足の各受入条件に、対応する検出事項が1件ある
 - [ ] 出力したすべての検出事項が「検出事項の境界」に基づいて修正を必要とする
 - [ ] 該当するリポジトリ固有の品質基準を、そこで示されたエビデンスに照らして確認した
-- [ ] レビュー範囲と提案した修正が、承認済みの成果の範囲内に収まっている
+- [ ] レビュー範囲が、承認済みの成果の範囲内に収まっている
