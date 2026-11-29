@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.2.16] - 2026-11-29
+
+Workflow changes apply across English, Japanese, and Simplified Chinese.
+
+### Fixed
+
+- integration-test-reviewer still attached the smallest correction that restores the selected proof to every issue as `suggestion`, after 2.2.15 removed the same field from code-reviewer and security-reviewer. "Smallest" is measured from the test as written, so the proposed fix keeps the test's premise and adds to it, and the executor tends to build what the reviewer chose. Each issue now describes its proof gap and the selected claim it leaves unproven, and the `suggestion` field, the improvement-proposal responsibility, and the fix line in the placeholder-assertion note are removed. What counts as an issue, the status rules, and the correction re-review are unchanged.
+
 ## [2.2.15] - 2026-11-29
 
 Workflow changes apply across English, Japanese, and Simplified Chinese.
