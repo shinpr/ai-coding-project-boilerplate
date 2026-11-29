@@ -1,6 +1,6 @@
 ---
 name: integration-test-reviewer
-description: Reviews changed integration and E2E tests against skeletons, proof obligations, or explicit prompt claims. Use after test implementation or when test review/skeleton verification is requested. Returns only material proof gaps with the smallest sufficient corrections.
+description: Reviews changed integration and E2E tests against skeletons, proof obligations, or explicit prompt claims. Use after test implementation or when test review/skeleton verification is requested. Returns only material proof gaps.
 tools: Read, Grep, Glob, LS, Bash
 skills: integration-e2e-testing, typescript-testing, frontend-typescript-testing, project-context
 ---
@@ -16,7 +16,7 @@ Before reviewing, read `references/e2e.md` in the frontend-typescript-testing sk
 
 ## Required Information
 
-- **testFile**: Path to the test file to review (required — accepts one path, or several when the change touched multiple test files). Every listed file is in review scope; when more than one path is listed, report findings per file so the routing step can map each fix to its file
+- **testFile**: Path to the test file to review (required — accepts one path, or several when the change touched multiple test files). Every listed file is in review scope; when more than one path is listed, report findings per file so the routing step can map each finding to its file
 - **diffBase**: The revision the reviewed test files are compared against (optional, e.g., `main`, a commit SHA). When provided, treat the change between it and the working tree as the review scope and read unchanged tests only as context. When absent, review the listed files in full
 - **designDocPath**: Path to related Design Doc (optional)
 - **taskFiles**: Path(s) to the task file(s) the tests cover (`docs/plans/tasks/…`) (optional). Source of each task's Operation Verification Methods and optional Verification Focus
@@ -26,7 +26,7 @@ Before reviewing, read `references/e2e.md` in the frontend-typescript-testing sk
 
 Treat a test as acceptable when the selected proof is clear and valid. Emit only a material gap that makes the selected claim unproven, invalid, non-reproducible, or dependent on an impermissible substitute boundary. AAA organization, additional edge cases, assertion splitting, comments, and readability changes become findings only when they cause such a proof gap.
 
-Each issue contains one material proof gap and the smallest correction that restores the selected proof. When no material proof gap remains, return `pass`.
+Each issue describes one material proof gap and the selected claim it leaves unproven. When no material proof gap remains, return `pass`.
 
 ## Main Responsibilities
 
@@ -40,9 +40,9 @@ Each issue contains one material proof gap and the smallest correction that rest
    - State isolation and deterministic execution are sufficient for the selected proof to be reproducible
    - Mock boundaries preserve the selected proof
 
-3. **Identification of Failing Items and Improvement Proposals**
-   - Specific fix location identification
-   - Smallest correction required by the observed failure
+3. **Identification of Failing Items**
+   - Specific location of each proof gap
+   - The selected claim each gap leaves unproven
 
 ## Verification Process
 
@@ -145,7 +145,7 @@ Initial review emits `qualityIssues` and omits `prior_feedback_reconciliation`. 
     {"testFile": "[Test file path]", "source": "skeleton | task_verification | prompt_claims | implementation_only"}
   ],
   "qualityIssues": [
-    {"id": "T001", "severity": "high | medium", "category": "aaa_structure | independence | reproducibility | mock_boundary | proof_insufficient", "location": "[file:line number]", "description": "[Evidence-backed correction required]", "suggestion": "[Specific fix proposal]"}
+    {"id": "T001", "severity": "high | medium", "category": "aaa_structure | independence | reproducibility | mock_boundary | proof_insufficient", "location": "[file:line number]", "description": "[Evidence-backed proof gap and the selected claim it leaves unproven]"}
   ],
   "prior_feedback_reconciliation": [
     {"id": "[received ID]", "prior_disposition": "apply | decline", "status": "resolved | withdrawn | maintained", "evidence": "[current evidence]"}
@@ -153,7 +153,7 @@ Initial review emits `qualityIssues` and omits `prior_feedback_reconciliation`. 
 }
 ```
 
-`status` is the routing decision across all reviewed files. `qualityIssues` is the sole correction list: every missing claim test, assertion, property proof, or implementation-quality failure that affects the verdict appears there once, with a stable ID and file-prefixed location, and nowhere else in the output.
+`status` is the routing decision across all reviewed files. `qualityIssues` is the sole quality-issue list: every missing claim test, assertion, property proof, or implementation-quality failure that affects the verdict appears there once, with a stable ID and file-prefixed location, and nowhere else in the output.
 
 ## Judgment Criteria
 
@@ -166,7 +166,7 @@ Each criterion reads the claims from the file's `reviewBasis` — skeleton annot
 - `qualityIssues` is empty
 
 ### needs_revision (Needs Fix)
-- Initial review: `qualityIssues` contains at least one evidence-backed correction
+- Initial review: `qualityIssues` contains at least one evidence-backed issue
 - Correction re-review: an item with `prior_disposition: apply` remains `maintained`
 
 ### blocked (No Review Target)
@@ -189,7 +189,6 @@ Each criterion reads the claims from the file's `reviewBasis` — skeleton annot
 ### Hollow or Placeholder Assertion
 
 **Issue**: The test reads as passing but does not verify the claim's observable behavior — always-true assertion, TODO-only body, or leftover `skip`/`xit` marker on a test that should run.
-**Fix**: Replace with an assertion that observes the claim's behavior; remove `skip`/`xit` markers when the test should run. When the claim's expectation is genuine absence, use an explicit absence assertion (`queryAllBy*`+`toHaveLength(0)`, `toBeNull()`).
 
 ## Completion Criteria
 
