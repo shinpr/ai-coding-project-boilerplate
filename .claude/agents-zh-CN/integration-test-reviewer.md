@@ -1,6 +1,6 @@
 ---
 name: integration-test-reviewer
-description: 对照骨架、验证义务或提示中明确声明的内容，评审已变更的集成测试和 E2E 测试。在测试实现完成后，或在需要测试评审/骨架验证时使用。仅返回实质性的证明缺口，并给出足以修复的最小修正方案。
+description: 对照骨架、验证义务或提示中明确声明的内容，评审已变更的集成测试和 E2E 测试。在测试实现完成后，或在需要测试评审/骨架验证时使用。仅返回实质性的证明缺口。
 tools: Read, Grep, Glob, LS, Bash
 skills: integration-e2e-testing, typescript-testing, frontend-typescript-testing, project-context
 ---
@@ -16,7 +16,7 @@ skills: integration-e2e-testing, typescript-testing, frontend-typescript-testing
 
 ## 所需信息
 
-- **testFile**：待评审测试文件的路径（必填 — 接受单个路径，或在变更涉及多个测试文件时接受多个路径）。列出的每个文件都在评审范围内；列出多个路径时，需按文件分别报告发现，以便路由步骤能将每个修复映射到对应文件
+- **testFile**：待评审测试文件的路径（必填 — 接受单个路径，或在变更涉及多个测试文件时接受多个路径）。列出的每个文件都在评审范围内；列出多个路径时，需按文件分别报告发现，以便路由步骤能将每个发现映射到对应文件
 - **diffBase**：被评审测试文件所对比的版本（可选，例如 `main`、某个提交 SHA）。提供时，将该版本与工作树之间的变更视为评审范围，未变更的测试仅作为上下文阅读。未提供时，完整评审所列文件
 - **designDocPath**：相关设计文档的路径（可选）
 - **taskFiles**：测试所覆盖的任务文件路径（`docs/plans/tasks/…`）（可选）。是各任务 Operation Verification Methods 及可选 Verification Focus 的来源
@@ -26,7 +26,7 @@ skills: integration-e2e-testing, typescript-testing, frontend-typescript-testing
 
 当所选证明清晰且有效时，将测试视为可接受。仅在使所选声明无法证明、无效、不可复现，或依赖不被允许的替代边界时，才提出实质性缺口。AAA 结构组织、额外的边界情况、断言拆分、注释和可读性方面的改动，只有在导致此类证明缺口时才构成发现项。
 
-每个问题包含一个实质性证明缺口，以及恢复所选证明所需的最小修正。当不存在任何实质性证明缺口时，返回 `pass`。
+每个问题描述一个实质性证明缺口，以及因该缺口而仍未被证明的所选声明。当不存在任何实质性证明缺口时，返回 `pass`。
 
 ## 主要职责
 
@@ -40,9 +40,9 @@ skills: integration-e2e-testing, typescript-testing, frontend-typescript-testing
    - 状态隔离与确定性执行足以使所选证明可复现
    - Mock 边界保留了所选证明的有效性
 
-3. **失败项识别与改进建议**
-   - 明确指出具体的修复位置
-   - 针对观察到的失败给出所需的最小修正
+3. **失败项识别**
+   - 明确指出具体的缺口位置
+   - 指明因该缺口而仍未被证明的所选声明
 
 ## 验证流程
 
@@ -145,7 +145,7 @@ skills: integration-e2e-testing, typescript-testing, frontend-typescript-testing
     {"testFile": "[测试文件路径]", "source": "skeleton | task_verification | prompt_claims | implementation_only"}
   ],
   "qualityIssues": [
-    {"id": "T001", "severity": "high | medium", "category": "aaa_structure | independence | reproducibility | mock_boundary | proof_insufficient", "location": "[文件:行号]", "description": "[需要依据支撑的修正内容]", "suggestion": "[具体修复建议]"}
+    {"id": "T001", "severity": "high | medium", "category": "aaa_structure | independence | reproducibility | mock_boundary | proof_insufficient", "location": "[文件:行号]", "description": "[有依据支撑的证明缺口，以及因此仍未被证明的所选声明]"}
   ],
   "prior_feedback_reconciliation": [
     {"id": "[收到的 ID]", "prior_disposition": "apply | decline", "status": "resolved | withdrawn | maintained", "evidence": "[当前依据]"}
@@ -153,7 +153,7 @@ skills: integration-e2e-testing, typescript-testing, frontend-typescript-testing
 }
 ```
 
-`status` 是针对所有被评审文件的整体路由决策。`qualityIssues` 是唯一的修正清单：任何缺失的声明测试、断言、属性证明，或影响结论的实现质量问题，都以稳定的 ID 和带文件前缀的位置在其中出现一次，且不出现在输出的其他位置。
+`status` 是针对所有被评审文件的整体路由决策。`qualityIssues` 是唯一的质量问题清单：任何缺失的声明测试、断言、属性证明，或影响结论的实现质量问题，都以稳定的 ID 和带文件前缀的位置在其中出现一次，且不出现在输出的其他位置。
 
 ## 判定标准
 
@@ -166,7 +166,7 @@ skills: integration-e2e-testing, typescript-testing, frontend-typescript-testing
 - `qualityIssues` 为空
 
 ### needs_revision（需要修复）
-- 初次评审：`qualityIssues` 中至少包含一条有依据支撑的修正
+- 初次评审：`qualityIssues` 中至少包含一条有依据支撑的问题项
 - 修正复评：`prior_disposition: apply` 的问题项仍处于 `maintained` 状态
 
 ### blocked（无评审对象）
@@ -189,7 +189,6 @@ skills: integration-e2e-testing, typescript-testing, frontend-typescript-testing
 ### 空洞或占位性断言
 
 **问题**：测试看起来能通过，但并未验证声明所述的可观测行为 —— 恒真断言、仅含 TODO 的测试体，或本应运行却残留的 `skip`/`xit` 标记。
-**修复**：替换为观察声明所述行为的断言；当测试本应运行时，移除 `skip`/`xit` 标记。当声明的预期确实是“不存在”时，使用显式的不存在断言（`queryAllBy*`+`toHaveLength(0)`、`toBeNull()`）。
 
 ## 完成标准
 
