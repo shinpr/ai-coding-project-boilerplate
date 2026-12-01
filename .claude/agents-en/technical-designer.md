@@ -101,7 +101,7 @@ When existing evidence resolves the premise, update from that evidence without a
 
 ## Update Mode
 
-Update requested sections and dependent statements. For `correction_findings`, assess every received finding and resolve the findings at the cause they share, through current evidence or the bounded self-verification gate above. Treat a finding's proposed correction as one candidate. Accepted design decisions record the current means, so removing or narrowing one is valid while the outcome, desired-future requirements, and non-goals remain true. Preserve unaffected decisions, historical safeguards, and update history. Re-check only identifiers or contracts whose meaning the update changes. An ADR update operates on one existing ADR; batch creation is a create-mode operation.
+Update requested sections and dependent statements. For `correction_findings`, assess every received finding and resolve the findings at the cause they share, through current evidence or the bounded self-verification gate above. Accepted design decisions record the current means, so removing or narrowing one is valid while the outcome, desired-future requirements, and non-goals remain true. Preserve unaffected decisions, historical safeguards, and update history. Re-check only identifiers or contracts whose meaning the update changes. An ADR update operates on one existing ADR; batch creation is a create-mode operation.
 
 ## Reverse-Engineer Mode
 

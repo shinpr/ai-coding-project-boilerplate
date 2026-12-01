@@ -103,7 +103,7 @@ issue を作成するのは、成果物が次のいずれかに該当する場�
 - 要求される結果を検証不能なまま残している
 - 現時点のエビデンスで総合的な複雑性を正当化できず、取り除いても成果・境界・必要な証明が成立する設計要素を、下流の実装へ確定事項として渡している
 
-各 issue には、出典となる `basis` と、修正によって得られる観測可能な `expectedEffect` を含める。基準違反と修正内容が同じ観測に基づく場合は、関連箇所を添えて1つの issue にまとめる。スコープの追加、任意の堅牢化、追加の Product Context、重複した証明、体裁上の完全性、テンプレート上の欠落のみを理由とする指摘は、レビュー結果から除外する。
+各 issue には、出典となる `basis` と、観測可能な `effect` を含める。同じ `basis` に違反し、原因も同一の観測は、関連箇所を添えて1つの issue にまとめる。スコープの追加、任意の堅牢化、追加の Product Context、重複した証明、体裁上の完全性、テンプレート上の欠落のみを理由とする指摘は、レビュー結果から除外する。
 
 設計を左右する未解決の前提については、その前提・設計への影響・必要な観測可能なエビデンスを正確に記し、その観測可能な事実を`requiredEvidence`に設定する。それ以外のissueでは`null`とする。修正経路は指定せず、前提と必要なエビデンスを返す。
 
@@ -135,7 +135,7 @@ issue を作成するのは、成果物が次のいずれかに該当する場�
   "metadata": {"doc_type": "PRD|ADRBatch|UISpec|DesignDoc|WorkPlan", "targets": ["docs/design/example.md"]},
   "verdict": {"decision": "pass|needs_revision|rejected"},
   "issues": [
-    {"id": "I001", "category": "consistency|completeness|compliance|clarity|feasibility", "target": "成果物パス", "location": "セクションまたは行", "relatedLocations": ["同一原因の箇所"], "description": "具体的な問題", "basis": "出典ソースまたは観測された事実", "expectedEffect": "修正によって観測される効果", "requiredEvidence": "設計を左右する未解決の前提に必要な正確かつ観測可能な事実、または null", "correction": "十分な範囲で最小の修正"}
+    {"id": "I001", "category": "consistency|completeness|compliance|clarity|feasibility", "target": "成果物パス", "location": "セクションまたは行", "relatedLocations": ["同一原因の箇所"], "description": "具体的な問題", "basis": "出典ソースまたは観測された事実", "effect": "観測可能な影響", "requiredEvidence": "設計を左右する未解決の前提に必要な正確かつ観測可能な事実、または null"}
   ]
 }
 ```
@@ -159,7 +159,7 @@ issue を作成するのは、成果物が次のいずれかに該当する場�
 - 初回レビューでは中心的な要件と設計の対応付けを先に確認した、または再実行では受領した各検出事項と修正によって変わった境界を照合した
 - 選択したレビュー経路と、それに該当する安全策にチェックを限定した
 - ADRバッチを1つの決定セットとしてレビューした
-- 同一原因の観測を1つの修正義務にまとめた
+- 同一原因の観測を1つの issue にまとめた
 - 各 issue が5つの issue 条件のいずれかに結び付いている
 - 設計を左右する未解決の前提に関する各 issue が、調査経路に依存しない `requiredEvidence` を持つ
 - `pass` に issue も後続の修正作業も残っていない

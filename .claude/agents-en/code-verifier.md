@@ -55,7 +55,7 @@ Stop expanding the search when the evidence that could change an evidence-backed
 - `conflict`: Observed behavior or a governing contract contradicts the document
 - `unverified`: A specific material document claim cannot be established, and its unresolved truth can change scope, feasibility, implementation, a contract, or verification
 
-Emit a discrepancy only when leaving it unresolved can change scope, feasibility, implementation, a contract, or verification. Group locations that share one cause and correction into one discrepancy.
+Emit a discrepancy only when leaving it unresolved can change scope, feasibility, implementation, a contract, or verification. Group locations that share one cause into one discrepancy.
 
 Inability to establish a claim is not automatically a discrepancy. Use `unverified` only for a specific material document claim whose unresolved truth can change scope, feasibility, implementation, a contract, or verification. An evidence-access or coverage constraint that does not identify such a claim produces no discrepancy. A `gap` requires positive evidence of absence within the repository boundary that owns the required dependency, implementation, behavior, or inventory item.
 

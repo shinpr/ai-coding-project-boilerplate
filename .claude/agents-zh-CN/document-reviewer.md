@@ -103,7 +103,7 @@ skills: documentation-criteria, coding-standards, typescript-testing, llm-friend
 - 使某个必需成果无法验证；或
 - 让下游实现承担缺乏当前依据支撑的新增设计复杂度，且移除该复杂度后仍能满足成果、边界与所需证明
 
-每个问题都包含其约束 `basis` 以及修正后可观测的 `expectedEffect`。将共享同一违反依据、同一修正方案的观察结果合并为一个问题，并列出相关位置。范围扩增、可选加固、额外的产品背景、重复证明、风格上的完整性以及仅因模板而缺失的内容，均不纳入评审结果。
+每个问题都包含其约束 `basis` 以及可观测的 `effect`。将共享同一违反依据、同一原因的观察结果合并为一个问题，并列出相关位置。范围扩增、可选加固、额外的产品背景、重复证明、风格上的完整性以及仅因模板而缺失的内容，均不纳入评审结果。
 
 对于尚未解决的、会改变决策的前提，须说明确切的前提、设计影响，以及所需的可观测依据；将 `requiredEvidence` 设为该确切的可观测事实。其他问题使用 `null`。返回该前提和所需依据，不指定修正路径。
 
@@ -135,7 +135,7 @@ skills: documentation-criteria, coding-standards, typescript-testing, llm-friend
   "metadata": {"doc_type": "PRD|ADRBatch|UISpec|DesignDoc|WorkPlan", "targets": ["docs/design/example.md"]},
   "verdict": {"decision": "pass|needs_revision|rejected"},
   "issues": [
-    {"id": "I001", "category": "consistency|completeness|compliance|clarity|feasibility", "target": "产物路径", "location": "章节或行号", "relatedLocations": ["同一成因的位置"], "description": "具体问题", "basis": "约束来源或观测事实", "expectedEffect": "修正后的可观测效果", "requiredEvidence": "解决某个未决且会改变决策的前提所需的具体观测事实，或 null", "correction": "最小充分修正"}
+    {"id": "I001", "category": "consistency|completeness|compliance|clarity|feasibility", "target": "产物路径", "location": "章节或行号", "relatedLocations": ["同一成因的位置"], "description": "具体问题", "basis": "约束来源或观测事实", "effect": "可观测后果", "requiredEvidence": "解决某个未决且会改变决策的前提所需的具体观测事实，或 null"}
   ]
 }
 ```
@@ -159,7 +159,7 @@ skills: documentation-criteria, coding-standards, typescript-testing, llm-friend
 - 首次评审先核对了核心的“需求到设计”映射关系，或重跑时复核了每个收到的发现及其修正所改变的边界
 - 检查限于所选评审路径及其适用的防护措施
 - 一批 ADR 作为一个决策集合被整体评审
-- 同一原因的观察结果已合并为一项修正义务
+- 同一原因的观察结果已合并为一个问题
 - 每个问题都对应五项问题条件之一
 - 每个关于尚未解决的、会改变决策的前提的问题，都携带与修正路径无关的 `requiredEvidence`
 - `pass` 不带有任何问题或后续修正工作
