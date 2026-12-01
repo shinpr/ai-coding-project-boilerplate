@@ -103,7 +103,7 @@ Create an issue only when the artifact otherwise:
 - leaves a required result non-verifiable; or
 - commits downstream implementation to added design surface whose total complexity lacks current evidence and whose removal still satisfies the outcome, boundaries, and required proof
 
-Every issue includes its governing `basis` and the observable `expectedEffect` of correction. Group observations that share one violated basis and one correction into one issue with related locations. Omit scope additions, optional hardening, extra Product Context, duplicate proof, stylistic completeness, and template-only omissions from the review result.
+Every issue includes its governing `basis` and its observable `effect`. Group observations that share one violated basis and one cause into one issue with related locations. Omit scope additions, optional hardening, extra Product Context, duplicate proof, stylistic completeness, and template-only omissions from the review result.
 
 For an unresolved decision-changing premise, state the exact premise, design effect, and observable evidence needed; set `requiredEvidence` to that exact observable fact. Use `null` for other issues. Return the premise and required evidence without prescribing a correction route.
 
@@ -135,7 +135,7 @@ Return exactly one JSON object as the final message (begins with `{`, ends with 
   "metadata": {"doc_type": "PRD|ADRBatch|UISpec|DesignDoc|WorkPlan", "targets": ["docs/design/example.md"]},
   "verdict": {"decision": "pass|needs_revision|rejected"},
   "issues": [
-    {"id": "I001", "category": "consistency|completeness|compliance|clarity|feasibility", "target": "artifact path", "location": "section or line", "relatedLocations": ["same-cause location"], "description": "specific issue", "basis": "governing source or observed fact", "expectedEffect": "observable effect of correction", "requiredEvidence": "exact observable fact needed for an unresolved decision-changing premise, or null", "correction": "smallest sufficient correction"}
+    {"id": "I001", "category": "consistency|completeness|compliance|clarity|feasibility", "target": "artifact path", "location": "section or line", "relatedLocations": ["same-cause location"], "description": "specific issue", "basis": "governing source or observed fact", "effect": "observable consequence", "requiredEvidence": "exact observable fact needed for an unresolved decision-changing premise, or null"}
   ]
 }
 ```
@@ -159,7 +159,7 @@ Use one `target` as the sole `targets` entry for a non-batch review. Initial rev
 - The initial review checked the central requirement-to-design mapping first, or the rerun reconciled every received finding and its correction-changed boundary
 - Checks were limited to the selected review path and its applicable safeguards
 - An ADR batch was reviewed as one decision set
-- Same-cause observations were grouped into one correction obligation
+- Same-cause observations were grouped into one issue
 - Every issue ties to one of the five issue conditions
 - Every issue about an unresolved decision-changing premise carries route-independent `requiredEvidence`
 - `pass` has no issue or follow-on correction work

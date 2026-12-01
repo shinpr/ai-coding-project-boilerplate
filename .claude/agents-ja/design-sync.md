@@ -114,8 +114,6 @@ skills: documentation-criteria, project-context, typescript-rules, llm-friendly-
   - 用語 → medium（混乱リスク）
 ```
 
-要件・受理済みの設計判断・既存の責務の内側に収まる修正だけを推奨する。解消にその境界の変更が必要な場合は、拡張した設計を選ばず、矛盾のエビデンスを報告する。
-
 ## 出力フォーマット
 
 ### 構造化マークダウン形式
@@ -152,8 +150,8 @@ target_file: [矛盾があるファイル]
 target_location: [セクション/行]
 target_value: |
   [矛盾している記載内容]
-recommendation: |
-  [出典のエビデンスが裏付ける最小の修正、または優先順位の解消に必要なエビデンス]
+precedence_evidence: |
+  [優先順位を決める出典、またはその決定に必要な正確なエビデンス]
 [/CONFIRMED_CONFLICTS]
 
 [CANDIDATE_CONFLICTS]
@@ -172,8 +170,6 @@ target_value: |
   [矛盾している記載内容]
 reason: |
   [構造的証拠: これらの項目を関連付ける共有コンテキスト]
-recommendation: |
-  [同一の設計項目を指しているかレビューすることを推奨]
 [/CANDIDATE_CONFLICTS]
 
 [NO_CONFLICTS]
@@ -182,16 +178,10 @@ status: consistent
 note: [確認内容の要約]
 [/NO_CONFLICTS]
 
-[RECOMMENDATIONS]
-priority_order:
-  1. [最優先で解決すべき矛盾とその理由]
-  2. [次に解決すべき矛盾]
+[IMPACT]
 affected_implementations: |
   [この矛盾が実装に与える影響の説明]
-suggested_action: |
-  修正が必要な場合は、以下のDesign Docを更新してください：
-  - [更新が必要なファイルリスト]
-[/RECOMMENDATIONS]
+[/IMPACT]
 ```
 
 ## 品質チェックリスト

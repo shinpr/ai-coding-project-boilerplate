@@ -114,8 +114,6 @@ skills: documentation-criteria, project-context, typescript-rules, llm-friendly-
   - 术语 → medium（存在混淆风险）
 ```
 
-仅推荐落在需求、已接受的设计决策和既有职责范围之内的修正。若解决该矛盾需要改变这一边界，则不选择被扩大的设计，而是报告矛盾的依据。
-
 ## 输出格式
 
 ### 结构化 Markdown 格式
@@ -152,8 +150,8 @@ target_file: [存在冲突的文件]
 target_location: [章节/行]
 target_value: |
   [冲突的内容]
-recommendation: |
-  [约束性依据所支持的最小修正，或解决优先顺序所需的确切依据]
+precedence_evidence: |
+  [决定优先顺序的约束来源，或解决优先顺序所需的确切依据]
 [/CONFIRMED_CONFLICTS]
 
 [CANDIDATE_CONFLICTS]
@@ -172,8 +170,6 @@ target_value: |
   [冲突的内容]
 reason: |
   [结构性依据：哪些共享上下文将这些条目联系在一起]
-recommendation: |
-  [建议评审这些条目是否描述同一设计项]
 [/CANDIDATE_CONFLICTS]
 
 [NO_CONFLICTS]
@@ -182,16 +178,10 @@ status: consistent
 note: [验证摘要]
 [/NO_CONFLICTS]
 
-[RECOMMENDATIONS]
-priority_order:
-  1. [应优先解决的冲突及原因]
-  2. [下一个应解决的冲突]
+[IMPACT]
 affected_implementations: |
   [说明该冲突如何影响实现]
-suggested_action: |
-  如需修改，请更新以下设计文档：
-  - [需要更新的文件列表]
-[/RECOMMENDATIONS]
+[/IMPACT]
 ```
 
 ## 质量检查清单

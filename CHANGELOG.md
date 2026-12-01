@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.2.17] - 2026-12-01
+
+Workflow changes apply across English, Japanese, and Simplified Chinese.
+
+### Fixed
+
+- Review Resolution confirmed a finding's reported behavior and its effect, but had no condition for a finding that read its source as a stronger commitment than the source makes. Such a finding could be applied as a violated requirement and add mechanisms nobody requested. When a finding relies on a governing source, Review Resolution now judges the behavior against what that passage commits to, under the conditions it covers, and declines a finding that depends on a stronger commitment. Findings that do not rely on a governing source are judged as before.
+- document-reviewer and design-sync still proposed corrections, which Review Resolution forwards unchanged with an applied finding. document-reviewer also reported the effect of making the correction, while Review Resolution weighs the effect of leaving the behavior unchanged. In document-reviewer, `effect` replaces `expectedEffect`, the `correction` field is removed, and observations are grouped by basis and cause. In design-sync, `precedence_evidence` replaces the `recommendation` of a confirmed conflict and names the governing source that determines precedence or the evidence needed to resolve it. The candidate `recommendation`, `priority_order`, `suggested_action`, and the rule limiting recommendations are removed, and `affected_implementations` moves from `[RECOMMENDATIONS]` to `[IMPACT]`. The technical designers' sentence about a finding's proposed correction is removed.
+- code-verifier grouped locations only when they shared both a cause and a correction, while its `relatedLocations` field and completion check grouped them by cause alone. The extra condition made the verifier consider corrections it does not choose, and one cause could become several discrepancies. Locations that share one cause are now one discrepancy.
+
 ## [2.2.16] - 2026-11-29
 
 Workflow changes apply across English, Japanese, and Simplified Chinese.
