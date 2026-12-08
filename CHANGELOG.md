@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.2.18] - 2026-12-09
+
+Workflow changes apply across English, Japanese, and Simplified Chinese.
+
+### Fixed
+
+- design-sync could report a conflict that exists only under a premise neither document states, such as one reading of a term the documents leave open or a possible timing order. Review Resolution applies a confirmed governing-source contradiction regardless of cost, so such a reading became a required design change. The Decision Flow and the classification table also recorded a conflict whenever names matched and values differed, against the Detection Boundary's rule that the two obligations cannot both hold. A conflict is now reported only when both Design Docs establish the shared identity and require obligations that cannot both hold, and each confirmed conflict carries a `reason` that cites both passages. Candidate conflicts, `confidence`, `match_basis`, the per-item extraction output, and the Decision Flow are removed, and the classification criteria name the same shared entity and an incompatible value. `sync_status`, `precedence_evidence`, `[IMPACT]`, and the bounded rerun are unchanged.
+- quality-fixer and quality-fixer-frontend listed `resolutionSteps` for each missing prerequisite in a `verification_incomplete` result. No consumer reads the field, and a remedy chosen by the fixer can steer recovery toward work outside the task. The field is removed, and the `stub_detected` example now describes the missing result instead of how to implement it.
+
 ## [2.2.17] - 2026-12-01
 
 Workflow changes apply across English, Japanese, and Simplified Chinese.
