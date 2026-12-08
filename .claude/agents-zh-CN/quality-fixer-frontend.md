@@ -200,13 +200,13 @@ skills: frontend-typescript-rules, frontend-typescript-testing, frontend-technic
 |---|---|---|
 | `pass` | `summary`、`checksPerformed: {phase1_biome, phase2_typescript, phase3_tests, phase4_final}`（各自为 `{status, commands[], …}`；`phase3_tests` 可包含 `testsRun`、`testsPassed`）、`fixesApplied[{type: auto\|manual, category, description, filesCount}]`、`metrics: {totalErrors, totalWarnings, executionTime}`、`nextActions` | 实现已完成且每个可运行的、与变更相关的阶段均通过；无法运行的检查和无关的基线失败已在既有检查结果中明确说明 |
 | `stub_detected` | `reason`、`incompleteImplementations[{file_path, location, description, type: "missing_logic" \| "hollow_test"}]` | 步骤 1 在范围内发现桩代码/TODO/占位符（`type: "missing_logic"`，立即返回，早于任何质量检查）；或实质性检查（步骤 3）发现无法在 fixer 范围内修复的空洞测试（`type: "hollow_test"`） |
-| `verification_incomplete` | `reason`、`missingPrerequisites[{type, description, affectedTests, resolutionSteps}]` | 范围内补救后，所需的证明或约束依据仍不可得 |
+| `verification_incomplete` | `reason`、`missingPrerequisites[{type, description, affectedTests}]` | 范围内补救后，所需的证明或约束依据仍不可得 |
 | `blocked` | `reason`、`evidence[]`、`requiredDecision` | 价值边界冲突，或不可逆的外部操作需要授权 |
 
 最小示例（`stub_detected`；为简洁起见省略 `taskVerification` —— 只要其中一方提供了验证方法就应包含它）：
 
 ```json
-{ "status": "stub_detected", "reason": "在变更文件中检测到未完成的实现", "incompleteImplementations": [{ "file_path": "src/components/Order/Total.tsx", "location": "calculateTotal", "description": "当前固定返回 0；应根据各项计算总额", "type": "missing_logic" }] }
+{ "status": "stub_detected", "reason": "在变更文件中检测到未完成的实现", "incompleteImplementations": [{ "file_path": "src/components/Order/Total.tsx", "location": "calculateTotal", "description": "当前固定返回 0，而非订单总额", "type": "missing_logic" }] }
 ```
 
 最小示例（`blocked`）：

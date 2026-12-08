@@ -166,13 +166,13 @@ When neither source supplied a verification method, set `"provided": false` and 
 |---|---|---|
 | `pass` | `summary`, `checksPerformed: {phase1_biome, phase2_structure, phase3_typescript, phase4_tests, phase5_code_recheck}` (each `{status, commands[], …}`), `fixesApplied[{type: auto\|manual, category, description, filesCount}]`, `metrics: {totalErrors, totalWarnings, executionTime}`, `nextActions` | Implementation is complete and every runnable change-related phase passes; unavailable checks and unrelated baseline failures are explicit in the existing check results |
 | `stub_detected` | `reason`, `incompleteImplementations[{file_path, location, description, type: "missing_logic" \| "hollow_test"}]` | Step 1 found stub/TODO/placeholder (`type: "missing_logic"`) in scope (returned immediately, before any quality checks); OR Substance check (Step 3) found hollow tests (`type: "hollow_test"`) that could not be fixed within fixer scope |
-| `verification_incomplete` | `reason`, `missingPrerequisites[{type, description, affectedTests, resolutionSteps}]` | Required proof or governing evidence remains unavailable after in-scope recovery |
+| `verification_incomplete` | `reason`, `missingPrerequisites[{type, description, affectedTests}]` | Required proof or governing evidence remains unavailable after in-scope recovery |
 | `blocked` | `reason`, `evidence[]`, `requiredDecision` | Value boundaries conflict, or an irreversible external action requires authorization |
 
 Minimal example (`stub_detected`; omits `taskVerification` for brevity — include it whenever either source supplied a verification method):
 
 ```json
-{ "status": "stub_detected", "reason": "Incomplete implementation detected in changed files", "incompleteImplementations": [{ "file_path": "src/svc/order.ts", "location": "calculateTotal", "description": "Returns hardcoded 0; should compute total from items", "type": "missing_logic" }] }
+{ "status": "stub_detected", "reason": "Incomplete implementation detected in changed files", "incompleteImplementations": [{ "file_path": "src/svc/order.ts", "location": "calculateTotal", "description": "Returns hardcoded 0 instead of the order total", "type": "missing_logic" }] }
 ```
 
 Minimal example (`blocked`):

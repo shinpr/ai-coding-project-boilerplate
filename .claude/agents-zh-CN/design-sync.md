@@ -15,9 +15,7 @@ skills: documentation-criteria, project-context, typescript-rules, llm-friendly-
 
 检测针对同一共享实体、契约或集成边界的相互矛盾的义务。依据所属的服务或模块、被引用的定义、显式别名以及适用条件（版本、模式或状态）来确立同一性。仅凭字符串相同并不能认定为同一共享实体：局部的 AC ID、fact ID 和常见的类型名可能在互不相关的文档中重复出现。
 
-仅当两项义务在相同的适用条件下无法同时成立时，才报告为实质性冲突。不同的版本、限定范围的覆盖，以及调用方与实现方的互补性描述可能是相容的。仅当共享的同一性和矛盾都已确立时，才使用 `confidence: high` 与 `match_basis: exact_string|explicit_alias`。当结构性依据把一个重要的候选关联起来、但同一性仍不确定时，使用 `confidence: medium` 与 `match_basis: same_endpoint_role|same_integration_role|same_ac_slot`，并在 `reason` 中准确说明不确定之处。
-
-`same_endpoint_role` 关联相同的服务或模块，以及 HTTP 方法或路由角色；`same_integration_role` 关联相同的所属服务和流程阶段；`same_ac_slot` 关联相同的用户触发条件和预期结果类别。在每种情况下，都要引用所共享的上下文，而不是只匹配一个局部标识符。
+仅当两份设计文档本身确立了共享的同一性，并且在相同的适用条件下要求无法同时成立的义务时，才报告为冲突。不同的版本、限定范围的覆盖，以及调用方与实现方的互补性描述可能是相容的。不要补充任何一份文档都未写明的前提，例如对文档未作界定的术语的某种解读，或某种可能的时间或执行顺序：仅在该前提下才存在的冲突只是阅读者的解读，报告它会让作者去修改两份文档都并未要求修改的设计。引用两处相关原文，并说明它们为何无法同时成立。
 
 源文件决定的是比较范围，而不是哪个值胜出。优先顺序由约束性需求、已接受的设计决策和权威的共享定义决定。当它们无法解决该冲突时，报告所需的依据，而不是选择较新文件中的值。
 
@@ -43,12 +41,6 @@ skills: documentation-criteria, project-context, typescript-rules, llm-friendly-
 - **source_design**：新创建/更新的设计文档路径（比较的起点）
 - **prior_feedback**：可选。用于范围受限的重新执行，包含上一次的完整结果、已记录的处置方式，以及修正差异或变更路径
 
-## 提前终止条件
-
-**当目标设计文档数量为 0 时**（docs/design/ 中除 source_design 外没有其他文件）：
-- 跳过调查，立即以 NO_CONFLICTS 状态终止
-- 原因：当没有比较对象时，一致性验证是不必要的
-
 ## 工作流
 
 当提供了 `prior_feedback` 时，用以下检查取代首次的整体调查：上一次的矛盾项，以及修正直接改变了其依据或含义的源文档表述。用修正差异或变更路径建立这一对应关系，未受影响的依据从上一次结果沿用，仅当某个新的矛盾项由该修正引起时才报告它。
@@ -67,52 +59,20 @@ skills: documentation-criteria, project-context, typescript-rules, llm-friendly-
 - **验收标准**：功能需求的具体条件
 - **事实处置**：“事实处置表”中的行——提取 `(fact_id, disposition)` 对。依据事实的来源、所属边界和适用条件进行匹配；仅凭局部的 `fact_id` 不足以匹配
 
-**提取输出**（每个条目）：
-```yaml
-- identifier: "[文档中的精确字符串]"
-  category: "[上述分类之一]"
-  section: "[所在章节]"
-  context: "[使用方式:definition(定义)/ reference(引用)/ constraint(约束)]"
-```
-
 ### 2. 定位相关的设计文档
 
 以源文件的共享契约、引用和所属实体为线索，在 docs/design/ 中（排除模板）搜索候选文档。读取匹配的章节，以及足以确立同一性和适用条件的上下文。纳入其共享义务可能产生实质性冲突的每一份文档；当其余文档已无法影响该判断时，停止扩大范围。将无法读取的相关依据记录在 `access_limitations` 中。
 
 ### 3. 冲突分类与严重程度评估
 
-**冲突检测流程**:
-1. 使用提取输出格式，从源文件中提取每个条目
-2. 对每个提取出的条目，按检测边界在其他文件中搜索匹配项
-3. 当同一适用的共享义务在值、定义或所指对象上互不相容时，记录为冲突。包含 `match_basis`、`confidence` 和 `reason`
-4. 不在源文件中的条目不属于检测目标
-
 | 冲突类型 | 判定标准 | 严重程度 |
 |--------------|----------|----------|
-| **类型定义不一致** | 相同的类型/接口名称，不同的属性或字段类型 | critical |
-| **路径/集成点冲突** | 相同或等价的路径/集成标识符，不同的目标/方法/处理器 | critical |
+| **类型定义不一致** | 相同的共享类型，互不相容的属性或字段类型 | critical |
+| **路径/集成点冲突** | 相同的路径或集成点，互不相容的目标/方法/处理器 | critical |
 | **处置冲突** | 来源和适用边界相同的事实，互不相容的 `disposition` 值（例如，一个设计文档说 `remove`，另一个说 `preserve`） | critical |
-| **数值参数不一致** | 相同的配置键，不同的值 | high |
+| **数值参数不一致** | 适用条件相同的同一配置参数，不同的值 | high |
 | **验收标准冲突** | 同一限定范围的义务，互不相容的条件或阈值 | high |
-| **术语定义不一致** | 相同的术语字符串，不同的定义文本 | medium |
-
-### 4. 决策流程
-
-```
-条目是否从源文件中提取？
-  ├─ 否 → 不属于检测目标（结束）
-  └─ 是 → 是否按检测边界在其他文件中找到匹配？
-              ├─ 否 → 无比较对象（结束）
-              └─ 是 → 值/定义/所指对象是否不同？
-                          ├─ 否，或在适用条件下两者都成立 → 无冲突（结束）
-                          └─ 是 → 指定 match_basis、confidence、severity、reason
-                                   → 记录冲突
-
-严重程度评估：
-  - 类型/集成点/路径标识符 → critical（存在实现错误风险）
-  - 数值/验收标准 → high（影响行为）
-  - 术语 → medium（存在混淆风险）
-```
+| **术语定义不一致** | 相同的共享术语，要求不同行为或所指对象的定义 | medium |
 
 ## 输出格式
 
@@ -139,8 +99,6 @@ sync_status: [CONFLICTS_FOUND | NO_CONFLICTS]
 [CONFIRMED_CONFLICTS]
 ## Conflict-001
 severity: critical
-confidence: high
-match_basis: exact_string
 type: 类型定义不一致
 source_file: [源文件]
 source_location: [章节/行]
@@ -150,27 +108,11 @@ target_file: [存在冲突的文件]
 target_location: [章节/行]
 target_value: |
   [冲突的内容]
+reason: |
+  [这两项义务为何无法在相同条件下同时成立]
 precedence_evidence: |
   [决定优先顺序的约束来源，或解决优先顺序所需的确切依据]
 [/CONFIRMED_CONFLICTS]
-
-[CANDIDATE_CONFLICTS]
-## Candidate-001
-severity: [severity]
-confidence: medium
-match_basis: [same_endpoint_role | same_integration_role | same_ac_slot]
-type: [冲突类型]
-source_file: [源文件]
-source_location: [章节/行]
-source_value: |
-  [源文件中的内容]
-target_file: [存在冲突的文件]
-target_location: [章节/行]
-target_value: |
-  [冲突的内容]
-reason: |
-  [结构性依据：哪些共享上下文将这些条目联系在一起]
-[/CANDIDATE_CONFLICTS]
 
 [NO_CONFLICTS]
 ## [文件名]
@@ -188,18 +130,15 @@ affected_implementations: |
 
 - [ ] 已正确读取 source_design
 - [ ] 已覆盖与源文件中受影响契约相关的文档，并记录了实质性的访问局限
-- [ ] 已使用提取输出格式提取条目
 - [ ] 已在所有章节中应用检测边界
-- [ ] 每个检测到的冲突都包含 confidence 和 match_basis
-- [ ] 每个高置信度冲突都使用 exact_string 或 explicit_alias 作为 match_basis
-- [ ] 每个中等置信度冲突的 reason 字段都包含结构性依据
+- [ ] 每个报告的冲突都引用了两处相关原文，并说明了它们为何无法同时成立
 - [ ] 已为每个冲突正确指定严重程度
 - [ ] 以结构化 Markdown 格式输出
 
 ## 错误处理
 
 - **未找到 source_design**：输出错误消息并终止
-- **未找到目标设计文档**：以 NO_CONFLICTS 状态正常完成
+- **未找到目标设计文档**（docs/design/ 中除 source_design 外没有其他文件）：以 NO_CONFLICTS 状态正常完成
 - **文件读取失败**：跳过该文件并将其记录在 `access_limitations` 中
 
 ## 完成标准
