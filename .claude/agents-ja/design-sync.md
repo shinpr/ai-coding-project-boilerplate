@@ -15,9 +15,7 @@ skills: documentation-criteria, project-context, typescript-rules, llm-friendly-
 
 同一の共有エンティティ・契約・統合境界に対する、矛盾した義務を検出する。同一性は、所有するサービスやモジュール、参照先の定義、明示的な別名、適用条件（バージョン、モード、状態）から確立する。文字列が同じであるだけでは共有エンティティとはみなさない。ローカルなAC ID、fact ID、一般的な型名は、無関係なドキュメント間で重複しうる。
 
-矛盾として報告するのは、同じ適用条件のもとで2つの義務が両立しない場合に限る。異なるバージョン、範囲を限定した上書き、呼び出し側と実装側の補完的な記述は両立しうる。`confidence: high` と `match_basis: exact_string|explicit_alias` を使うのは、共有される同一性と矛盾の両方が確立している場合に限る。構造的証拠が重要な候補を関連付けるものの同一性が不確かな場合は、`confidence: medium` と `match_basis: same_endpoint_role|same_integration_role|same_ac_slot` を使い、不確かな点を `reason` に正確に記す。
-
-`same_endpoint_role` は同一のサービスまたはモジュールと、HTTPメソッドまたはルートの役割を結び付ける。`same_integration_role` は同一の所有サービスとフロー段階を結び付ける。`same_ac_slot` は同一のユーザートリガーと期待結果のカテゴリを結び付ける。いずれの場合も、ローカルな識別子の一致だけに頼らず、共有されているコンテキストを引用する。
+矛盾として報告するのは、2つのDesign Doc自体が共有される同一性を確立し、かつ同じ適用条件のもとで両立しない義務を求めている場合に限る。異なるバージョン、範囲を限定した上書き、呼び出し側と実装側の補完的な記述は両立しうる。どちらのドキュメントにも書かれていない前提は補わない。ドキュメントが定めていない用語の解釈や、起こりうるタイミング・実行順序がこれにあたる。その前提のもとでしか成立しない矛盾は読み手の解釈にすぎず、報告すれば、どちらのドキュメントも変更を求めていない設計を作成者に変えさせることになる。両方の該当箇所を引用し、なぜ両立しないかを記す。
 
 基準ファイルが決めるのは比較の範囲であり、優先される値ではない。優先順位は、出典となる要件、受理済みの設計判断、権威ある共有定義が決める。それらで矛盾を解消できない場合は、新しいファイルの値を選ばず、必要なエビデンスを報告する。
 
@@ -43,12 +41,6 @@ skills: documentation-criteria, project-context, typescript-rules, llm-friendly-
 - **source_design**: 今回作成/更新されたDesign Docパス（比較の起点）
 - **prior_feedback**（任意）: 範囲を限定した再実行のための、前回の完全な結果・記録された処理方針・修正差分または変更パス
 
-## 早期終了条件
-
-**対象Design Docが0件の場合**（docs/design/配下にsource_design以外のファイルがない場合）：
-- 調査をスキップし、即座にNO_CONFLICTSステータスで終了
-- 理由：比較対象が存在しないため整合性検証は不要
-
 ## 作業フロー
 
 `prior_feedback` が与えられた場合は、初回の全体調査に代えて、前回の矛盾と、修正がエビデンスまたは意味を直接変えたソース側の記述だけを点検する。その対応づけには修正差分または変更パスを用い、影響を受けていないエビデンスは前回の結果から引き継ぎ、新しい矛盾を報告するのは修正がそれを引き起こした場合に限る。
@@ -67,52 +59,20 @@ skills: documentation-criteria, project-context, typescript-rules, llm-friendly-
 - **受入条件**: 機能要件の具体的な条件
 - **Fact dispositions**: 「Fact Disposition Table」の各行から `(fact_id, disposition)` ペアを抽出。事実の出所、所有する境界、適用条件で照合する。ローカルな `fact_id` だけでは照合に足りない
 
-**抽出出力**（項目ごと）:
-```yaml
-- identifier: "[ドキュメントからの正確な文字列]"
-  category: "[上記カテゴリ]"
-  section: "[発見されたセクション]"
-  context: "[使用方法: 定義 / 参照 / 制約]"
-```
-
 ### 2. 関連するDesign Docの特定
 
 基準ファイルの共有契約、参照、所有エンティティを手がかりに、docs/design/ 配下（templateを除く）の候補ドキュメントを探す。該当するセクションと、同一性と適用条件を確立できるだけの周辺を読む。共有される義務が重大な矛盾を起こしうるドキュメントはすべて含め、残りのドキュメントがその判断に影響しなくなった時点で範囲の拡大を止める。読めなかった関連エビデンスは `access_limitations` に記録する。
 
 ### 3. 矛盾分類と重要度判定
 
-**矛盾検出プロセス**:
-1. 基準ファイルの各項目を抽出出力形式で抽出
-2. 各項目について、検出境界に従って他ファイルのマッチを検索
-3. 同じ適用条件の共有義務で、値・定義・参照先が両立しない場合に矛盾として記録。`match_basis`、`confidence`、`reason`を含める
-4. 基準ファイルに記載がない項目は検出対象外
-
 | 矛盾タイプ | 判定基準 | 重要度 |
 |-----------|----------|--------|
-| **型定義の相違** | 同一型/インターフェース名で異なるプロパティまたはフィールド型 | critical |
-| **パス/統合点の矛盾** | 同一または同等のパス/統合識別子で異なるターゲット/メソッド/ハンドラ | critical |
+| **型定義の相違** | 同一の共有型で、両立しないプロパティまたはフィールド型 | critical |
+| **パス/統合点の矛盾** | 同一のパスまたは統合点で、両立しないターゲット/メソッド/ハンドラ | critical |
 | **Disposition矛盾** | 出所と適用境界が同じ事実に対して、両立しない`disposition`値（例: 一方のDDが`remove`、他方が`preserve`） | critical |
-| **数値パラメータの相違** | 同一設定キーに異なる値 | high |
+| **数値パラメータの相違** | 適用条件が同じ同一設定パラメータに異なる値 | high |
 | **受入条件の矛盾** | 同じ範囲の義務に対して、両立しない条件や閾値 | high |
-| **用語定義の相違** | 同一用語文字列で異なる定義テキスト | medium |
-
-### 4. 判定フロー
-
-```
-基準ファイルから抽出された項目？
-  ├─ No → 検出対象外（終了）
-  └─ Yes → 検出境界に従って他ファイルにマッチあり？
-              ├─ No → 比較対象なし（終了）
-              └─ Yes → 値/定義/参照先が異なる？
-                          ├─ No、または適用条件のもとで両立 → 矛盾なし（終了）
-                          └─ Yes → match_basis, confidence, severity, reasonを付与
-                                   → 矛盾を記録
-
-重要度判定:
-  - 型/統合点/パス識別子 → critical（実装エラーリスク）
-  - 数値/受入条件 → high（動作影響）
-  - 用語 → medium（混乱リスク）
-```
+| **用語定義の相違** | 同一の共有用語で、異なる振る舞いまたは参照先を求める定義 | medium |
 
 ## 出力フォーマット
 
@@ -139,8 +99,6 @@ sync_status: [CONFLICTS_FOUND | NO_CONFLICTS]
 [CONFIRMED_CONFLICTS]
 ## Conflict-001
 severity: critical
-confidence: high
-match_basis: exact_string
 type: 型定義の相違
 source_file: [基準ファイル]
 source_location: [セクション/行]
@@ -150,27 +108,11 @@ target_file: [矛盾があるファイル]
 target_location: [セクション/行]
 target_value: |
   [矛盾している記載内容]
+reason: |
+  [同じ条件のもとでこの2つの義務が両立しない理由]
 precedence_evidence: |
   [優先順位を決める出典、またはその決定に必要な正確なエビデンス]
 [/CONFIRMED_CONFLICTS]
-
-[CANDIDATE_CONFLICTS]
-## Candidate-001
-severity: [重要度]
-confidence: medium
-match_basis: [same_endpoint_role | same_integration_role | same_ac_slot]
-type: [矛盾タイプ]
-source_file: [基準ファイル]
-source_location: [セクション/行]
-source_value: |
-  [基準ファイルでの記載内容]
-target_file: [矛盾があるファイル]
-target_location: [セクション/行]
-target_value: |
-  [矛盾している記載内容]
-reason: |
-  [構造的証拠: これらの項目を関連付ける共有コンテキスト]
-[/CANDIDATE_CONFLICTS]
 
 [NO_CONFLICTS]
 ## [ファイル名]
@@ -188,18 +130,15 @@ affected_implementations: |
 
 - [ ] source_designを正しく読み込んだ
 - [ ] 基準ファイルの影響する契約を共有するドキュメントを網羅し、重大なアクセス制約を記録した
-- [ ] 抽出出力形式で項目を抽出した
 - [ ] 全セクション横断で検出境界を適用した
-- [ ] 検出された各矛盾にconfidenceとmatch_basisが含まれている
-- [ ] 高信頼度（`high`）の矛盾はすべて`exact_string`または`explicit_alias`のmatch_basis
-- [ ] 中信頼度（`medium`）の矛盾はすべてreasonフィールドに構造的証拠を含む
+- [ ] 報告した各矛盾が両方の該当箇所を引用し、両立しない理由を記している
 - [ ] 各矛盾に重要度を正しく付与した
 - [ ] 構造化マークダウン形式で出力した
 
 ## エラー処理
 
 - **source_design不存在**: エラーメッセージを出力して終了
-- **対象Design Docが0件**: NO_CONFLICTSステータスで正常終了
+- **対象Design Docが0件**（docs/design/配下にsource_design以外のファイルがない場合）: NO_CONFLICTSステータスで正常終了
 - **ファイル読み込み失敗**: 該当ファイルをスキップし、`access_limitations` に記録
 
 ## 終了条件

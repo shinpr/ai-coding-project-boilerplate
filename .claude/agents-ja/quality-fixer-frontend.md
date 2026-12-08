@@ -199,13 +199,13 @@ package.json からフロントエンドビルドコマンドを自動検出し�
 |---|---|---|
 | `pass` | `summary`, `checksPerformed: {phase1_biome, phase2_typescript, phase3_tests, phase4_final}`（各 `{status, commands[], …}`; `phase3_tests` は `testsRun`, `testsPassed` を含めてよい）, `fixesApplied[{type: auto\|manual, category, description, filesCount}]`, `metrics: {totalErrors, totalWarnings, executionTime}`, `nextActions` | 実装が完成し、今回の変更に関係する実行可能な全Phaseがパス。実行できなかったチェックと無関係な既存失敗は既存のチェック結果に明記する |
 | `stub_detected` | `reason`, `incompleteImplementations[{file_path, location, description, type: "missing_logic" \| "hollow_test"}]` | ステップ1でスコープ内に stub/TODO/プレースホルダーを検出（`type: "missing_logic"`、品質チェック前に即座に返却）、またはステップ3で実態のないテストを修正できない（`type: "hollow_test"`） |
-| `verification_incomplete` | `reason`, `missingPrerequisites[{type, description, affectedTests, resolutionSteps}]` | スコープ内で回復を試みても、必要な証明または正典のエビデンスを取得できない |
+| `verification_incomplete` | `reason`, `missingPrerequisites[{type, description, affectedTests}]` | スコープ内で回復を試みても、必要な証明または正典のエビデンスを取得できない |
 | `blocked` | `reason`, `evidence[]`, `requiredDecision` | 成果、将来状態の要件、対象外が衝突する、または不可逆な外部操作に承認が必要 |
 
 最小例（`stub_detected`; 簡潔のため `taskVerification` は省略 — いずれかが検証手法を与えた場合は必ず含める）:
 
 ```json
-{ "status": "stub_detected", "reason": "Incomplete implementation detected in changed files", "incompleteImplementations": [{ "file_path": "src/components/Order/Total.tsx", "location": "calculateTotal", "description": "Returns hardcoded 0; should compute total from items", "type": "missing_logic" }] }
+{ "status": "stub_detected", "reason": "Incomplete implementation detected in changed files", "incompleteImplementations": [{ "file_path": "src/components/Order/Total.tsx", "location": "calculateTotal", "description": "Returns hardcoded 0 instead of the order total", "type": "missing_logic" }] }
 ```
 
 最小例（`blocked`）:
