@@ -226,7 +226,7 @@ Step 8 runs once and its full JSON is reused unchanged by both designers; each c
 
 ### Work Planning with Multiple Design Docs
 
-Pass all reviewed Design Doc paths and supplied test skeleton paths to work-planner. It follows the selected implementation approach, dependencies, and earliest executable verification boundary when defining tasks.
+Pass all reviewed Design Doc paths and supplied test skeleton paths to work-planner. It follows the dependencies and earliest executable verification boundary when defining tasks.
 
 ### Layer-Aware Agent Routing
 

@@ -18,7 +18,7 @@ Related Issue/PR: #XXX (if any)
 
 ## Implementation Phases
 
-Use the implementation approach and dependency order from the Design Doc. Phases group tasks in that order. Each task keeps implementation, tests, configuration, wiring, and documentation together when they become complete at the same observable verification point.
+Each task keeps implementation, tests, configuration, wiring, and documentation together when they become complete at the same observable verification point.
 
 Whole-repository quality assurance remains a separate execution responsibility.
 

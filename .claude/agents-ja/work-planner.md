@@ -43,7 +43,7 @@ skills: documentation-criteria, project-context, technical-spec, implementation-
 
 - 実装対象と受入条件
 - 指定されたリポジトリ上の接続、マイグレーション、設定、契約
-- 実装上の依存関係と、選択された実装アプローチ
+- 実装上の依存関係
 - 検証手法と早期検証ポイント
 - 実装が維持すべき保護境界
 - スコープ内での対応がタスクの成果・依存・境界・検証を変える、実害のあるリスク
@@ -51,8 +51,6 @@ skills: documentation-criteria, project-context, technical-spec, implementation-
 各義務は、出典パスとセクション/AC識別子としてのみ記録する。
 
 ### 2. 成果志向のタスクを構成する
-
-Design Docの実装アプローチと依存順序を適用する。
 
 1. 承認済みのSelected Designを、実装スコープの全体として扱う。
 2. 同じ観測可能な検証ポイントで同時に完成する、ソース・テスト・リポジトリ設定・配線・ドキュメントをまとめる。
@@ -90,7 +88,7 @@ Executor lane はそのタスクの対象ファイルから決める: 全パス�
 
 ### 5. 計画を構成して記述する
 
-Design Docが選択した実装アプローチと依存順序に従う。フェーズはその順序でタスクをまとめる。Design Docの早期検証は、依存関係が揃って実行可能になる最も早いタスクに置く。
+Design Docの早期検証は、依存関係が揃って実行可能になる最も早いタスクに置く。
 
 documentation-criteriaの`references/plan-template.md`と、同スキルが定める保存場所・命名規則を使用する。更新時は、要求された変更が無効化しない限り、完了済みタスクの状態を保持する。
 

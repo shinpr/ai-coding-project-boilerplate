@@ -139,7 +139,7 @@ description: 実装戦略（垂直スライス、水平、ハイブリッド）�
 
 ### Phase 7: 判断根拠の文書化
 
-Design Docまたは計画のハンドオフに、以下の構造で記載する：
+計画のハンドオフに、以下の構造で記載する：
 
 ```yaml
 implementationApproachDecision:

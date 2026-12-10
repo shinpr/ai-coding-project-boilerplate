@@ -263,27 +263,9 @@ Fill the Reset/Clear Behavior column when the feature has a reset or clear-all o
 - **Sensitive data**: [Fields to mask or exclude — coordinate with Security Considerations]
 - **Monitoring**: [Metrics the implementation emits, and alert or dashboard definitions only when checked into the repository]
 
-## Implementation Plan
+### Existing Data and In-Flight Processing at Upgrade (When Applicable)
 
-### Implementation Approach
-
-**Selected Approach**: [Approach name or combination]
-**Selection Reason**: [Reason considering project constraints and technical dependencies]
-
-### Technical Dependencies and Implementation Order
-
-#### Required Implementation Order
-1. **[Component/Feature A]**
-   - Technical Reason: [Why this needs to be implemented first]
-   - Dependent Elements: [Other components that depend on this]
-
-2. **[Component/Feature B]**
-   - Technical Reason: [Technical necessity to implement after A]
-   - Prerequisites: [Required pre-implementations]
-
-### Migration Strategy
-
-[Technical migration approach, ensuring backward compatibility]
+[How the changed code reads records, files and configuration written by the previous version, and what it does with processing still in flight when it starts. State what the code does, because this section becomes implementation work.]
 
 ## Security Considerations
 

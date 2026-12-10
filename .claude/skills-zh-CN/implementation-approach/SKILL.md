@@ -139,7 +139,7 @@ description: 选择实现策略（垂直切片、水平切片或混合方案）�
 
 ### 阶段 7：决策依据文档化
 
-在设计文档或规划交接文档中返回以下结构：
+在规划交接文档中返回以下结构：
 
 ```yaml
 implementationApproachDecision:
