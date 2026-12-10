@@ -139,7 +139,7 @@ For Hybrid, assign one explicit L1/L2/L3 verification level and observable compl
 
 ### Phase 7: Decision Rationale Documentation
 
-Return the following structure in the Design Doc or planning handoff:
+Return the following structure in the planning handoff:
 
 ```yaml
 implementationApproachDecision:

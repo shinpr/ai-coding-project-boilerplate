@@ -5,7 +5,7 @@ description: Determines which PRD, ADR, UI Spec, Design Doc, and Work Plan a cha
 
 # Documentation Creation Criteria
 
-This skill owns document routing: which durable decisions the change needs to record and where each document lives. Each template linked from Storage Locations owns the document's content and structural requirements.
+This skill owns document routing: which durable decisions the change needs to record and where each document lives. Each template linked from Storage Locations owns the document's content and structural requirements. Write only the sections the template defines, even where an existing document has one it lacks: the consumers of a document read every section as work to carry out or a decision to keep, so a section the template does not define becomes work and maintenance no one asked for, and later documents copy it.
 
 ## What Each Document Fixes
 

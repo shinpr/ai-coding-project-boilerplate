@@ -43,7 +43,7 @@ skills: documentation-criteria, project-context, technical-spec, implementation-
 
 - 实现目标和验收标准；
 - 指定的仓库连接关系、迁移、配置和契约；
-- 实现依赖以及所选定的实现方式；
+- 实现依赖；
 - 验证方法和早期验证点；
 - 实现必须保留的受保护边界；
 - 其范围内响应会改变任务结果、依赖、边界或验证的重大风险
@@ -51,8 +51,6 @@ skills: documentation-criteria, project-context, technical-spec, implementation-
 每项义务仅记录其约束路径以及章节或 AC 标识符。
 
 ### 2. 形成以结果为导向的任务
-
-应用设计文档的实现方式和依赖顺序。
 
 1. 将已批准的“已选定设计”视为完整的实现范围。
 2. 将在同一可观测验证点完成的源码、测试、仓库配置、连接关系和文档进行分组。
@@ -90,7 +88,7 @@ skills: documentation-criteria, project-context, technical-spec, implementation-
 
 ### 5. 编写并写出计划
 
-遵循设计文档所选定的实现方式和依赖顺序。阶段按该顺序组织任务。将设计文档的早期验证放入依赖关系使其可执行的最早任务。
+将设计文档的早期验证放入依赖关系使其可执行的最早任务。
 
 使用 documentation-criteria 中的 `references/plan-template.md`，以及该技能定义的存储位置和命名约定。更新时保留已完成的任务状态，除非请求的变更使其失效。
 
