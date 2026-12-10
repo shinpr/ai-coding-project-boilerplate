@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.2.19] - 2026-12-10
+
+Workflow changes apply across English, Japanese, and Simplified Chinese.
+
+### Fixed
+
+- The design template asked every Design Doc for an implementation approach and an ordered list of implementation steps, and work-planner, the plan template, and subagents-orchestration-guide had the planner follow them, although work-planner and documentation-criteria give dependency order to the Work Plan. The order was decided twice, and the copy in the Design Doc went stale once the change was built. The template drops Implementation Approach and Technical Dependencies and Implementation Order; Main Components, Integration Points, Prerequisite ADRs, and the Early Verification Point already supply the dependencies the plan orders by. technical-designer, technical-designer-frontend, and document-reviewer name dependencies among the details a design supplies instead of an implementation order, work-planner and the plan template no longer apply an order from the Design Doc, and implementation-approach returns its decision structure in the planning handoff only.
+
+### Changed
+
+- Migration Strategy becomes Existing Data and In-Flight Processing at Upgrade (When Applicable): how the changed code reads records, files, and configuration written by the previous version, and what it does with processing still in flight when it starts. The open-ended heading could collect release steps or merge order, and whatever the Design Doc contains becomes implementation work.
+- documentation-criteria says to write only the sections a template defines, even where an existing document has one the template lacks. Design Docs written from the earlier template stay in user repositories, and a new document modeled on one would carry its extra sections forward as work.
+
 ## [2.2.18] - 2026-12-09
 
 Workflow changes apply across English, Japanese, and Simplified Chinese.
