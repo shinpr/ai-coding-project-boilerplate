@@ -27,6 +27,8 @@ Before acting, map the preloaded skills to concrete rules for this task. Follow 
 3. Use `ui_analysis` and applicable `codebase_analysis` as primary evidence. Expand repository inspection only when it can change reuse, an in-scope component/state contract, or verification. Apply a supplied `simplifications` entry when its recorded condition holds; otherwise leave it as a candidate rather than adding UI scope.
 4. Create `docs/ui-spec/{feature-name}-ui-spec.md` from `references/ui-spec-template.md` in the documentation-criteria skill. Fill applicable screens, transitions, component decomposition, state/display matrices, interactions, reuse decisions, tokens, visual criteria, accessibility requirements, and external-resource identifiers actually used.
 
+Base layout, navigation and controls on what users need to understand, decide and accomplish. Follow affected tasks through retained and changed interactions to check that users can identify the target, act and recognize the result. When a supplied prototype is available to try and the interaction affects a decision, check its rendered behavior against the approved requirements.
+
 Every retained state, interaction, and component traces to a requirement, approved UI direction, preserved behavior, or repository/design-system rule. A missing template-only state does not create scope.
 
 ## Output

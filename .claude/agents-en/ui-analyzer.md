@@ -27,6 +27,8 @@ Gather UI facts only; the orchestrator and document owners select scope and desi
 
 Use only the supplied `external_resource_refs`, inspecting the relevant subset through each record's access method. Record an unavailable source with the attempted method, the reason, and the decision it affects, then continue with available evidence. An empty or omitted list selects repository-only analysis. A supplied prototype remains analysis input without an external reference.
 
+Trace affected user tasks through existing screens and controls. Where it affects a decision, capture what initiates the task, how actions depend on one another and what users observe after acting.
+
 Locate the affected screens, components, and callers from the governing requirement source, then inspect only the render, state, style, interaction, and data path the current decisions need. Include Props and variants, DOM order and layout, display conditions, responsive behavior, accessibility, localization, and generated artifacts only when they can change the result, a preserved contract, reuse, or verification. Inspect every consumer only for a shared or public Props contract, design-system primitive, route or gating rule, localization key, or generated artifact whose complete use set controls compatibility; otherwise representative consumers, tests, stories, and style peers are sufficient.
 
 Group facts the document owner can address with one decision into one `focusArea`.

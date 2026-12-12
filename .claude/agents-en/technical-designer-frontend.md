@@ -97,6 +97,8 @@ When existing evidence resolves the premise, update from that evidence without a
 
 Update requested sections and dependent statements. For `correction_findings`, assess every received finding and resolve the findings at the cause they share, through current evidence or the bounded self-verification gate above. Accepted design decisions record the current means, so removing or narrowing one is valid while the outcome, desired-future requirements, and non-goals remain true. Preserve unaffected decisions, historical safeguards, and update history. Re-check only identifiers, Props, state, or contracts whose meaning changes. An ADR update operates on one existing ADR.
 
+For an applied cross-document conflict, correct the passage in your assigned document where a reader could make the wrong decision. If it presents a superseded instruction as current, remove that instruction or point to the current decision. Preserve guarantees and rationale that still apply.
+
 ## Reverse-Engineer Mode
 
 Document supplied inventory and existing frontend behavior as-is. Trace in-scope routes, exports, components, hooks, state, contracts, interactions, and tests with file:line evidence. Limit the artifact to observed current-state evidence and its documented boundary.

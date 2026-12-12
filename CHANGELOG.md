@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.2.20] - 2026-12-12
+
+Workflow changes apply across English, Japanese, and Simplified Chinese.
+
+### Fixed
+
+- A decision repeated across several Design Docs could generate separate findings, with the implementation impact left outside the finding sent to the author. `design-sync` now groups passages by the decision they require and includes the effect on implementation or testing in each finding. It checks which guarantees still apply when an operation partially fails or data is incomplete.
+- Review Resolution now routes an accepted conflict to the author of each Design Doc that needs correction. Both technical designers update misleading instructions where readers encounter them and retain guarantees and rationale that still apply.
+
+### Changed
+
+- The `design-sync` report replaces severity counts, paired source and target fields, and the separate impact section with a description, an evidence list and an effect per finding. The report keeps its two status values, separate counts for documents read and carried forward, access limitations and precedence evidence.
+- UI analysis, specification and review now follow affected tasks across existing and changed controls. They check how users identify the target, complete the task and recognize the result. Prototypes remain optional.
+
 ## [2.2.19] - 2026-12-10
 
 Workflow changes apply across English, Japanese, and Simplified Chinese.
