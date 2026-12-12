@@ -67,6 +67,7 @@ For ADR and Design Doc checks, total complexity covers every activated user deci
 
 ### UI Spec
 
+- Follow affected tasks across existing and changed controls. Can users identify what an action affects, complete the task and recognize the result?
 - Required screens/components, transitions, state/display behavior, interactions, visual outcomes, and acceptance-criteria traceability are implementable
 - Loading, empty, error, responsive, accessibility, token, and browser behavior is present when supported by the requirements, approved UI direction, preserved behavior, or repository rules
 - Speculative UI states and user-decided exclusions are not reintroduced

@@ -27,6 +27,8 @@ skills: documentation-criteria, frontend-typescript-rules, frontend-technical-sp
 3. 将 `ui_analysis` 和适用的 `codebase_analysis` 作为主要依据。仅在能够改变复用方式、范围内的组件/状态契约或验证方式时，才扩大对仓库的检查范围。所传入的 `simplifications` 条目，在其所记录的条件成立时应用；条件不成立时不扩大 UI 范围，将其保留为候选项。
 4. 依据 documentation-criteria 技能中的 `references/ui-spec-template.md` 创建 `docs/ui-spec/{feature-name}-ui-spec.md`。填写实际使用到的适用界面、界面跳转、组件拆解、状态/展示矩阵、交互、复用决策、设计令牌、视觉标准、无障碍要求和外部资源标识。
 
+根据用户需要理解、判断和完成的事项安排布局、导航和控件。沿保留和变更的交互检查用户能否识别目标、执行操作并看懂结果。如果提供的原型可操作且交互会影响决策，对照已批准的需求检查实际呈现的行为。
+
 每一个保留下来的状态、交互和组件都应可追溯到需求、已批准的 UI 方向、需保留的行为，或仓库/设计系统规则。仅存在于模板中而无依据的状态不构成范围。
 
 ## 输出
