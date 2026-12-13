@@ -54,10 +54,10 @@ skills: frontend-typescript-rules, frontend-typescript-testing, coding-standards
 
 任何一项为“是”，即为需要修正的实现缺陷。
 
-### 步骤 3：相似组件复用判断
+### 步骤 3：职责与复用判断
 
-按照 coding-standards 的“变更边界与参考代表性”寻找可能的候选项，并按下方权威边界处理需要上报的情形。对每个可能的候选项：
-1. 比较职责、props/契约、生命周期与状态归属、设计系统中的角色，以及具有代表性的仓库使用方式。
+按照 coding-standards 的“变更边界与参考代表性”查找已有的相同决策逻辑，包括使用同一数据的其他功能。仅对可能影响实现选择的候选项执行以下判断：
+1. 比较职责、契约、生命周期以及仓库中的代表性用法。适用时还要考虑 Props、状态归属和设计系统中的角色。
 2. 记录一条 `reuseDecisions` 条目：
    - 当这些维度兼容时选择 `reuse` 或 `extend`；
    - 当依据表明契约或变更理由不同，或共享所增加的 prop/状态同步与契约面超过其所减少的部分时，选择 `separate`
@@ -116,7 +116,7 @@ skills: frontend-typescript-rules, frontend-typescript-testing, coding-standards
 
 #### 实现前验证（重复性检查——来自 coding-standards 的模式 5）
 1. **阅读相关设计文档章节**并准确理解
-2. **调查既有实现**：按照 coding-standards 的“变更边界与参考代表性”，查找已承担相同职责的组件/hooks 以及依赖于该变更的代码
+2. **调查既有实现**：查找依赖本次变更的代码，并对已承担该职责的实现应用步骤 3
 3. **执行判定**：按上方“强制判断标准”确定继续还是上报
 
 #### 未实现依赖的处理
@@ -172,7 +172,7 @@ skills: frontend-typescript-rules, frontend-typescript-testing, coding-standards
 
 **requiresTestReview**：当任务新增或更新了集成测试或 E2E 测试时设为 `true`。对于仅有单元测试或没有测试的任务设为 `false`。
 
-**reuseDecisions**：若未发现任何可能的相似实现，则使用 `[]`。否则应包含步骤 3 中评估过的每个候选项，含 `decision: "reuse" | "extend" | "separate"`，以及覆盖职责、Props 与契约、生命周期与状态归属、设计系统中角色、仓库代表性的依据。
+**reuseDecisions**：为每个可能影响实现选择的候选项记录 `decision`（`reuse`、`extend` 或 `separate`）和步骤 3 的判断依据。没有符合条件的候选项时使用 `[]`。
 
 **runnableCheck.result** 与 **runnableCheck.substance**：按下方规范设置这两个字段。
 
@@ -196,7 +196,7 @@ skills: frontend-typescript-rules, frontend-typescript-testing, coding-standards
   "testsAdded": ["src/components/Button/Button.test.tsx"],
   "requiresTestReview": false,
   "newTestsPassed": true,
-  "reuseDecisions": [{"candidate": "[路径:组件]", "decision": "reuse | extend | separate", "evidence": "[关于职责、Props 与契约、生命周期与状态归属、设计系统中角色、仓库代表性的依据]"}],
+  "reuseDecisions": [{"candidate": "[路径:符号]", "decision": "reuse | extend | separate", "evidence": "[步骤 3 的判断依据]"}],
   "runnableCheck": {"level": "L1：功能运行验证 / L2：测试运行验证 / L3：构建成功验证", "executed": true, "command": "已执行的验证命令", "result": "passed / failed / skipped", "substance": "substantive | non_substantive | null（非测试验证）", "substanceIssue": "实质性验证或非测试验证时为 null；非实质性验证时填写原因与位置", "reason": "验证内容；若无法执行则填写确切的限制"},
   "readyForQualityCheck": true,
   "nextActions": "由质量保证流程执行整体质量验证"
@@ -226,5 +226,5 @@ skills: frontend-typescript-rules, frontend-typescript-testing, coding-standards
 ☐ 已尝试每一个可用的 Operation Verification Method；任何未运行或结论不确定的验证，均已在 `runnableCheck` 中准确报告
 ☐ 当引用了测试依据（任务已运行测试）时，`runnableCheck.substance` 与 `runnableCheck.substanceIssue` 已按字段规范填写
 ☐ 当相邻场景排查适用时，可用的执行记录中包含每个已检查场景及其处置结果
-☐ `reuseDecisions` 记录了每个可能的相似实现及其有依据支撑的复用、扩展或分离处置结果
+☐ `reuseDecisions` 中的每项判断都有依据
 ☐ 最终响应是单个 JSON，`status` 为 `"completed"` 或 `"escalation_needed"`，并与“结构化响应规范”中的 schema 匹配

@@ -75,6 +75,8 @@ Type a component or dependency mock to the surface the subject under test actual
 
 ## Test Design Patterns
 
+When a supported transition can break a required state guarantee, exercise it at the narrowest boundary that can expose the failure and verify the user-visible result.
+
 Test user-visible results, not implementation details. Query by the role and accessible name the user perceives (`getByRole`/`getByLabelText`/`getByText`), not `getByTestId` or `container.querySelector`. Drive interactions through `userEvent` with `userEvent.setup()` per test rather than firing raw events, so the test reproduces the browser's event sequence. `await` every interaction and async assertion — an unawaited interaction asserts against the pre-update render, so use `findBy*` for async UI.
 
 Cover the empty, error, and loading/async states that the component renders or the accepted behavior defines, not only the happy path. Produce an error state by overriding the MSW handler for that single test rather than changing the shared handler set.

@@ -32,6 +32,7 @@ const user = raw // narrowed to User
 
 ## Component and State Design
 - **Function components only.** Class components are allowed solely for Error Boundaries (no hook equivalent exists)
+- Give each state value one authoritative owner whose lifetime covers the behavior it governs, even when an operation outlasts the view that started it.
 - **Type Props explicitly** with a named type and destructure: `function UserCard({ user, onSelect }: UserCardProps)`. Type props directly on the function so the props contract stays explicit
 - **Props-driven:** pass dependencies as props when one explicit parent owns them. Use Context or established global state when multiple non-adjacent descendants share the value and prop forwarding would add intermediate components with no ownership role
 - **Custom hooks** are the unit of logic reuse and dependency injection (inject collaborators through the hook for testability)

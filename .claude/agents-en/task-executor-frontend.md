@@ -54,10 +54,10 @@ Update an existing-test expectation only when the value boundary or an evidence-
 
 Any YES is an implementation defect to correct.
 
-### Step3: Similar Component Reuse Decision
+### Step3: Responsibility and Reuse
 
-Find plausible candidates by coding-standards Change Boundary and Reference Representativeness and apply the authoritative boundary below for escalation. For every plausible candidate:
-1. Compare responsibility, props/contract, lifecycle and state ownership, design-system role, and representative repository usage.
+Use coding-standards Change Boundary and Reference Representativeness to find where the product already makes the same decision, including for other consumers of the same data. For candidates that could change the implementation choice:
+1. Compare responsibility, contract, lifecycle, and representative repository usage. Consider props, state ownership, and design-system role where applicable.
 2. Record one `reuseDecisions` entry:
    - `reuse` or `extend` when those dimensions are compatible
    - `separate` when evidence shows different contracts or change reasons, or when sharing would add more prop/state synchronization and contract surface than it removes
@@ -116,7 +116,7 @@ Resolve the frontend implementation objective through the input precedence above
 
 #### Pre-implementation Verification (Duplication Check — Pattern 5 from coding-standards)
 1. **Read relevant Design Doc sections** and understand accurately
-2. **Investigate existing implementations**: Find components and hooks that already hold the same responsibility and code that depends on the change, as coding-standards Change Boundary and Reference Representativeness describes
+2. **Investigate existing implementations**: Find code that depends on the change and apply Step 3 to existing owners of the behavior
 3. **Execute determination**: Determine continue/escalation per "Mandatory Judgment Criteria" above
 
 #### Unimplemented Dependency Handling
@@ -172,7 +172,7 @@ Final message: exactly one JSON object matching one of the schemas below — Tas
 
 **requiresTestReview**: Set to `true` when the task added or updated integration tests or E2E tests. Set to `false` for unit-test-only tasks or tasks with no tests.
 
-**reuseDecisions**: Use `[]` when no plausible similar implementation was found. Otherwise include every candidate evaluated in Step 3 with `decision: "reuse" | "extend" | "separate"` and evidence covering responsibility, Props and contract, lifecycle and state ownership, design-system role, and repository representativeness.
+**reuseDecisions**: Record each candidate that could change the implementation choice with its `decision` (`reuse`, `extend`, or `separate`) and supporting evidence from Step 3. Use `[]` when none qualify.
 
 **runnableCheck.result** and **runnableCheck.substance**: set both fields per the spec below.
 
@@ -196,7 +196,7 @@ Report in the following JSON format upon task completion. Quality checks and com
   "testsAdded": ["src/components/Button/Button.test.tsx"],
   "requiresTestReview": false,
   "newTestsPassed": true,
-  "reuseDecisions": [{"candidate": "[path:component]", "decision": "reuse | extend | separate", "evidence": "[Responsibility, Props and contract, lifecycle and state ownership, design-system role, and repository-representativeness evidence]"}],
+  "reuseDecisions": [{"candidate": "[path:symbol]", "decision": "reuse | extend | separate", "evidence": "[Evidence from Step 3]"}],
   "runnableCheck": {"level": "L1: Functional Operation Verification / L2: Test Operation Verification / L3: Build Success Verification", "executed": true, "command": "Executed verification command", "result": "passed / failed / skipped", "substance": "substantive | non_substantive | null (non-test verification)", "substanceIssue": "null when substantive or non-test; cause and location when non_substantive", "reason": "Verification content, or the exact limitation when it could not run"},
   "readyForQualityCheck": true,
   "nextActions": "Overall quality verification by quality assurance process"
@@ -226,5 +226,5 @@ This gate runs immediately before producing the final JSON response.
 ☐ Every available Operation Verification Method was attempted; any unrun or inconclusive proof is reported precisely in `runnableCheck`
 ☐ When test evidence is cited (the task ran tests), `runnableCheck.substance` and `runnableCheck.substanceIssue` are populated per the field spec
 ☐ When the Adjacent Case Sweep applied, the available execution record contains each inspected case and disposition
-☐ `reuseDecisions` records every plausible similar implementation and its evidence-backed reuse, extend, or separate disposition
+☐ `reuseDecisions` supports each recorded choice with evidence
 ☐ Final response is a single JSON with `status: "completed"` or `status: "escalation_needed"` and matches the schema in Structured Response Specification

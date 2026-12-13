@@ -32,6 +32,7 @@ const user = raw // User に絞り込み済み
 
 ## コンポーネントと状態の設計
 - **Function component のみ。** class component は Error Boundary に限り許可（hook の代替が存在しないため）
+- 状態ごとに管理主体を一つ定める。操作が開始元の画面を閉じた後も続く場合を含め、必要な期間にわたってその状態を管理できる場所を選ぶ。
 - **Props は名前付き型で明示**し分割代入する: `function UserCard({ user, onSelect }: UserCardProps)`。propsを関数に直接型付けしてProps契約を明示する
 - **Props 駆動:** 1つの明確な親コンポーネントが所有する依存はPropsで渡す。互いに隣接しない複数の子孫が値を共有し、Propsの中継によって所有責務を持たない中間コンポーネントが増える場合は、Contextまたは確立済みのグローバルstateを使用する
 - **Custom hook** をロジック再利用と依存注入の単位とする（テスト容易性のため、依存オブジェクトは hook 経由で注入する）

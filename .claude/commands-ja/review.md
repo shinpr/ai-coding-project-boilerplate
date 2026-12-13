@@ -25,13 +25,13 @@ Design Doc（省略時は直近のもの）: $ARGUMENTS
 ## 実行フロー
 
 ### 1. 前提確認
-まず`$ARGUMENTS`からDesign Docを解決する。指定がない場合は、リポジトリのメタデータ、参照、内容から、変更された責務を統制するドキュメントを探す。ブランチのupstreamとリポジトリのデフォルトブランチから比較基点を解決し、そのmerge baseから`HEAD`までの実装ファイルを列挙する。
+まず`$ARGUMENTS`からDesign Docを解決する。指定がない場合は、リポジトリのメタデータ、参照、内容から、変更された責務を統制するドキュメントを探す。デフォルトブランチとのmerge baseから現在の作業ツリーまでを対象に、今回の作業で変わった実装、テスト、スキーマ、ビルド、デプロイ、実行時設定のパスを列挙する。コミット済み、ステージ済み、未ステージ、未追跡の変更を対象とし、削除と改名も含める。
 
 ### 2. code-reviewer実行
 Agent toolでcode-reviewerを呼び出す:
 - `subagent_type`: "code-reviewer"
 - `description`: "完了した実装のレビュー"
-- `prompt`: "完了した実装をレビューする。governingDocuments: [\"[path]\"]。implementationFiles: [git diff file list]。初回レビューのJSONを返す。"
+- `prompt`: "完了した実装をレビューする。governingDocuments: [\"[path]\"]。implementationFiles: [Step 1の対象パス]。初回レビューのJSONを返す。"
 
 **出力を保存**: `$STEP_2_OUTPUT`
 
@@ -39,7 +39,7 @@ Agent toolでcode-reviewerを呼び出す:
 Normalモード、またはユーザーがセキュリティレビュー自体を成果として依頼した場合に、Agent toolでsecurity-reviewerを呼び出す:
 - `subagent_type`: "security-reviewer"
 - `description`: "セキュリティレビュー"
-- `prompt`: "governingDocuments: [\"[path]\"]. implementationFiles: [git diff file list]. セキュリティ準拠をレビュー。"
+- `prompt`: "governingDocuments: [\"[path]\"]. implementationFiles: [Step 1の対象パス]. セキュリティ準拠をレビュー。"
 
 **出力を保存**: `$STEP_3_OUTPUT`
 

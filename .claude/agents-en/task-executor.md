@@ -51,9 +51,9 @@ Update an existing-test expectation only when the value boundary or an evidence-
 
 Any YES is an implementation defect to correct.
 
-### Step3: Similar Function Reuse Decision
+### Step3: Responsibility and Reuse
 
-Find plausible candidates by coding-standards Change Boundary and Reference Representativeness and apply the authoritative boundary below for escalation. For every plausible candidate:
+Use coding-standards Change Boundary and Reference Representativeness to find where the product already makes the same decision, including for other consumers of the same data. For candidates that could change the implementation choice:
 1. Compare responsibility, contract, lifecycle, and representative repository usage.
 2. Record one `reuseDecisions` entry:
    - `reuse` or `extend` when those dimensions are compatible
@@ -169,7 +169,7 @@ Final message: exactly one JSON object matching one of the schemas below — Tas
 
 **requiresTestReview**: Set to `true` when the task added or updated integration tests or E2E tests. Set to `false` for unit-test-only tasks or tasks with no tests.
 
-**reuseDecisions**: Use `[]` when no plausible similar implementation was found. Otherwise include every candidate evaluated in Step 3 with `decision: "reuse" | "extend" | "separate"` and evidence covering responsibility, contract, lifecycle, and repository representativeness.
+**reuseDecisions**: Record each candidate that could change the implementation choice with its `decision` (`reuse`, `extend`, or `separate`) and supporting evidence from Step 3. Use `[]` when none qualify.
 
 **runnableCheck.result** and **runnableCheck.substance**: set both fields per the spec below.
 
@@ -222,5 +222,5 @@ This gate runs immediately before producing the final JSON response.
 ☐ Every available Operation Verification Method was attempted; any unrun or inconclusive proof is reported precisely in `runnableCheck`
 ☐ When test evidence is cited (the task ran tests), `runnableCheck.substance` and `runnableCheck.substanceIssue` are populated per the field spec
 ☐ When the Adjacent Case Sweep applied, the available execution record contains each inspected case and disposition
-☐ `reuseDecisions` records every plausible similar implementation and its evidence-backed reuse, extend, or separate disposition
+☐ `reuseDecisions` supports each recorded choice with evidence
 ☐ Final response is a single JSON with `status: "completed"` or `status: "escalation_needed"` and matches the schema in Structured Response Specification

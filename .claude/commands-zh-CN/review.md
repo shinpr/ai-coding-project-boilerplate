@@ -25,13 +25,13 @@ description: 评审已完成的实现，检查其与约束来源的一致性、�
 ## 执行流程
 
 ### 1. 前置条件检查
-首先从 `$ARGUMENTS` 解析设计文档。若未指定，则从仓库元数据、引用和内容中找出约束已变更职责的文档。从其上游分支和仓库默认分支解析分支比较基线，然后列出从该合并基线到 `HEAD` 的实现文件。
+首先从 `$ARGUMENTS` 解析设计文档。若未指定，则从仓库元数据、引用和内容中找出约束已变更职责的文档。从与默认分支的合并基点到当前工作树，列出本次工作涉及的实现、测试、架构定义（schema）、构建、部署和运行时配置的变更路径。涵盖已提交、已暂存、未暂存和未跟踪的变更，包括删除和重命名。
 
 ### 2. 执行 code-reviewer
 使用 Agent 工具调用 code-reviewer：
 - `subagent_type`: "code-reviewer"
 - `description`: "已完成实现的评审"
-- `prompt`: "评审已完成的实现。governingDocuments: [\"[path]\"]。implementationFiles: [git diff file list]。返回初次评审的 JSON。"
+- `prompt`: "评审已完成的实现。governingDocuments: [\"[path]\"]。implementationFiles: [步骤 1 的路径]。返回初次评审的 JSON。"
 
 **将输出保存为**：`$STEP_2_OUTPUT`
 
@@ -39,7 +39,7 @@ description: 评审已完成的实现，检查其与约束来源的一致性、�
 在 Normal 模式下，或当安全评审本身是用户请求的成果时，使用 Agent 工具调用 security-reviewer：
 - `subagent_type`: "security-reviewer"
 - `description`: "安全评审"
-- `prompt`: "governingDocuments: [\"[path]\"]. implementationFiles: [git diff file list]. 评审安全合规性。"
+- `prompt`: "governingDocuments: [\"[path]\"]. implementationFiles: [步骤 1 的路径]. 评审安全合规性。"
 
 **将输出保存为**：`$STEP_3_OUTPUT`
 

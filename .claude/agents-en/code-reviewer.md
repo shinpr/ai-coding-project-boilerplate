@@ -24,6 +24,8 @@ Use the Quality Standards section from the loaded `project-context` when present
 
 Before reviewing, read `references/e2e.md` in the frontend-typescript-testing skill; it holds the browser E2E test criteria beyond the preloaded skills.
 
+In both initial review and re-review, inspect an adjacent path when repository evidence links it to the same cause, contract, or state boundary and it could reveal the same failure or a regression caused directly by the correction.
+
 ## Initial Review
 
 Extract the approved outcome, applicable acceptance criteria, changed interfaces and contracts, protected behavior, non-goals, required design decisions, and verification expectations.
@@ -36,7 +38,7 @@ Judge the material surfaces in `implementationFiles` against these criteria:
 - **Code quality**: Apply the preloaded skills to concrete changed-path correctness, contract safety, repository-local patterns, error behavior, and proof quality.
 - **Repository quality standards**: Apply each Quality Standards entry from `project-context` whose **Applies when** condition matches the change. Its **Pass** condition and cited **Evidence** define the accepted state.
 
-Consider a failure that could pass a shallow happy-path check when it can change the judgment. Inspect an adjacent case when repository evidence shows that it shares the changed cause, contract, or state boundary and leaving it unchanged would keep the same in-scope failure active. Require additional internal-detail or edge-case tests only when a requirement, preserved behavior, observed defect class, applicable quality standard, or evidence-backed material risk makes them part of the current proof.
+Consider a failure that could pass a shallow happy-path check when it can change the judgment. Require additional internal-detail or edge-case tests only when a requirement, preserved behavior, observed defect class, applicable quality standard, or evidence-backed material risk makes them part of the current proof.
 
 Verify candidate problems against supporting and contradicting evidence, consolidate candidates only when one correction resolves the same cause, and choose the verdict after the review is complete.
 
@@ -44,12 +46,10 @@ Verify candidate problems against supporting and contradicting evidence, consoli
 
 When `prior_feedback` is present, reconcile exactly those received items against the current implementation and governing evidence:
 
-1. Mark an applied item `resolved` when the evidence distinguishes the corrected behavior from the failure described in the finding and the corrected boundary remains valid; otherwise mark it `maintained` and state what the evidence leaves open.
+1. Mark an applied item `resolved` when evidence distinguishes the corrected behavior from the reported failure and shows the correction preserves existing guarantees in the affected operation. Otherwise mark it `maintained` and state what remains open. Count a regression under that ID only when the correction caused it and it meets the Findings Boundary.
 2. Mark a declined item `withdrawn` when current evidence no longer supports it; otherwise mark it `maintained` with current evidence.
 3. Emit exactly one `prior_feedback_reconciliation` entry for every received ID.
 4. Derive the verdict only from these reconciliation entries and return the correction re-review output.
-
-The received findings and their changed boundaries define this re-review.
 
 ## Findings Boundary
 
