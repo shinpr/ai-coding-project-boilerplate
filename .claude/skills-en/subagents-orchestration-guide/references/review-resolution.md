@@ -62,7 +62,7 @@ For a mixed set, complete author-owned corrections first and re-evaluate executo
 
 For a Design Doc finding with an `apply` disposition about an unverified decision-changing premise, the fresh technical-designer invocation applies its bounded self-verification gate. The finding carries the exact premise and required evidence; the designer selects existing evidence, a smaller design valid under every unresolved outcome, or a probe when all gate conditions hold. Rerun the originating verifier or reviewer after the update.
 
-For a reconciliation reviewer, reuse the initial reviewer inputs and add `prior_feedback` as an array of `{ id, disposition, reason?, evidence }`.
+For a reconciliation reviewer, reuse the initial reviewer inputs and add `prior_feedback` as an array of `{ id, disposition, reason?, evidence }`. For code and security re-reviews, preserve the original claim and basis in each item’s `evidence`. For applied items include the correction diff or affected paths, even if the correction restores the original file.
 
 The correction assessment covers exactly every received item. The reviewer completes that scope and then:
 

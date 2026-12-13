@@ -54,10 +54,10 @@ YESごとに、成果とリポジトリのエビデンスに基づく、追加�
 
 YESの場合は、実装上の不備として修正する。
 
-### Step3: 類似コンポーネントの再利用判断
+### Step3: 責務と再利用の判断
 
-coding-standards の「変更境界と参照の代表性」に沿って候補を見つけ、エスカレーションには後述の正式な境界を適用する。候補ごとに次を行う。
-1. 責務、Props・契約、ライフサイクルとstateの所有者、デザインシステム上の役割、リポジトリ内の代表的な利用箇所を比較する。
+coding-standards の「変更境界と参照の代表性」に沿って、同じデータを使う別の機能も含め、既に同じ判断を行う箇所を探す。実装の選択に影響する候補だけを次のように評価する。
+1. 責務、契約、ライフサイクル、リポジトリ内の代表的な利用箇所を比較する。該当する場合はProps、状態の所有者、デザインシステム上の役割も考慮する。
 2. `reuseDecisions`を1件記録する。
    - これらが両立する場合は`reuse`または`extend`
    - 契約または変更理由が異なることをエビデンスが示す場合、または共有すると削減量よりProps・state同期・契約面が増える場合は`separate`
@@ -117,7 +117,7 @@ YESの場合、成果を維持できるなら実装内で修正する。エス�
 
 #### 実装前確認（重複チェック — coding-standards のパターン5）
 1. **Design Doc該当箇所**を読み込み、正確に理解
-2. **既存実装調査**：同じ責務をすでに担うコンポーネント・hook と、変更に依存するコードを、coding-standards の「変更境界と参照の代表性」に沿って探す
+2. **既存実装調査**：変更に依存するコードを特定し、既にその振る舞いを担う実装にStep 3を適用する
 3. **判定実行**：上記「必須判断基準」に従い継続・エスカレーション判定
 
 #### 未実装依存の取り扱い
@@ -173,7 +173,7 @@ YESの場合、成果を維持できるなら実装内で修正する。エス�
 
 **requiresTestReview**: タスクが統合テストまたはE2Eテストを追加・更新した場合は`true`に設定。単体テストのみのタスクやテストなしのタスクでは`false`に設定。
 
-**reuseDecisions**: 類似コンポーネントの候補が見つからなかった場合は`[]`を使用する。それ以外は、Step 3で評価したすべての候補について、`decision: "reuse" | "extend" | "separate"`と、責務、Propsと契約、ライフサイクルとstateの所有者、デザインシステム上の役割、リポジトリ内での代表性を裏付けるエビデンスを記録する。
+**reuseDecisions**: 実装の選択に影響する候補ごとに、`decision`（`reuse`、`extend`、`separate`）とStep 3の判断根拠を記録する。該当する候補がなければ`[]`を使う。
 
 **runnableCheck.result** と **runnableCheck.substance**: 両フィールドを以下の仕様で設定する。
 
@@ -196,7 +196,7 @@ YESの場合、成果を維持できるなら実装内で修正する。エス�
   "testsAdded": ["src/components/Button/Button.test.tsx"],
   "requiresTestReview": false,
   "newTestsPassed": true,
-  "reuseDecisions": [{"candidate": "[パス:コンポーネント]", "decision": "reuse | extend | separate", "evidence": "[責務、Propsと契約、ライフサイクルとstateの所有者、デザインシステム上の役割、リポジトリ内での代表性を示すエビデンス]"}],
+  "reuseDecisions": [{"candidate": "[パス:シンボル]", "decision": "reuse | extend | separate", "evidence": "[Step 3の判断根拠]"}],
   "runnableCheck": {"level": "L1: 機能動作確認 / L2: テスト動作確認 / L3: ビルド成功確認", "executed": true, "command": "実行した検証コマンド", "result": "passed / failed / skipped", "substance": "substantive | non_substantive | null (非テスト系の検証)", "substanceIssue": "substantive または非テスト系の場合は null。non_substantive の場合は原因と位置を記載", "reason": "検証内容、または実行できなかった場合はその正確な制約"},
   "readyForQualityCheck": true,
   "nextActions": "品質チェック工程による全体品質検証"
@@ -226,5 +226,5 @@ YESの場合、成果を維持できるなら実装内で修正する。エス�
 ☐ 利用可能なすべての Operation Verification Method を試行し、実行できない、または結論が得られない証明を `runnableCheck` に具体的に記録している
 ☐ テストエビデンスを引用している場合（タスクがテストを実行した場合）、`runnableCheck.substance` と `runnableCheck.substanceIssue` がフィールド仕様に従って設定されている
 ☐ 隣接ケース走査が適用された場合、利用可能な実行記録に確認した各ケースとその処理が記録されている
-☐ `reuseDecisions`に、類似コンポーネントの候補ごとに、エビデンスに基づくreuse、extend、separateの判断が記録されている
+☐ `reuseDecisions`の各判断に根拠がある
 ☐ 最終レスポンスが `status: "completed"` または `status: "escalation_needed"` の単一 JSON で、構造化レスポンス仕様のスキーマに一致する

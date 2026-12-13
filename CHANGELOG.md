@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.2.21] - 2026-12-13
+
+Workflow changes apply across English, Japanese, and Simplified Chinese.
+
+### Fixed
+
+- Code and security reviews now include uncommitted changes and untracked files. Re-reviewers receive the correction diff or affected paths for each applied finding.
+- Code re-reviews check whether a fix breaks existing behavior in the affected operation and report direct regressions under the original finding ID.
+
+### Changed
+
+- Task executors look for existing code that makes the same decision and record only candidates that could change the implementation choice.
+- Frontend guidance covers operations that outlive a view and tests for transitions that can break expected behavior.
+
 ## [2.2.20] - 2026-12-12
 
 Workflow changes apply across English, Japanese, and Simplified Chinese.

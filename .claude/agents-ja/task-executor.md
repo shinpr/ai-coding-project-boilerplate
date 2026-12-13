@@ -51,9 +51,9 @@ YESごとに、成果とリポジトリのエビデンスに基づく、追加�
 
 YESの場合は、実装上の不備として修正する。
 
-### Step3: 類似実装の再利用判断
+### Step3: 責務と再利用の判断
 
-coding-standards の「変更境界と参照の代表性」に沿って候補を見つけ、エスカレーションには後述の正式な境界を適用する。候補ごとに次を行う。
+coding-standards の「変更境界と参照の代表性」に沿って、同じデータを使う別の機能も含め、既に同じ判断を行う箇所を探す。実装の選択に影響する候補だけを次のように評価する。
 1. 責務、契約、ライフサイクル、リポジトリ内の代表的な利用箇所を比較する。
 2. `reuseDecisions`を1件記録する。
    - これらが両立する場合は`reuse`または`extend`
@@ -170,7 +170,7 @@ YESの場合、成果を維持できるなら実装内で修正する。エス�
 
 **requiresTestReview**: タスクが統合テストまたはE2Eテストを追加・更新した場合は`true`に設定。単体テストのみのタスクやテストなしのタスクでは`false`に設定。
 
-**reuseDecisions**: 類似実装の候補が見つからなかった場合は`[]`を使用する。それ以外は、Step 3で評価したすべての候補について、`decision: "reuse" | "extend" | "separate"`と、責務、契約、ライフサイクル、リポジトリ内での代表性を裏付けるエビデンスを記録する。
+**reuseDecisions**: 実装の選択に影響する候補ごとに、`decision`（`reuse`、`extend`、`separate`）とStep 3の判断根拠を記録する。該当する候補がなければ`[]`を使う。
 
 **runnableCheck.result** と **runnableCheck.substance**: 両フィールドを以下の仕様で設定する。
 
@@ -223,5 +223,5 @@ YESの場合、成果を維持できるなら実装内で修正する。エス�
 ☐ 利用可能なすべての Operation Verification Method を試行し、実行できない、または結論が得られない証明を `runnableCheck` に具体的に記録している
 ☐ テストエビデンスを引用している場合（タスクがテストを実行した場合）、`runnableCheck.substance` と `runnableCheck.substanceIssue` がフィールド仕様に従って設定されている
 ☐ 隣接ケース走査が適用された場合、利用可能な実行記録に確認した各ケースとその処理が記録されている
-☐ `reuseDecisions`に、類似実装の候補ごとに、エビデンスに基づくreuse、extend、separateの判断が記録されている
+☐ `reuseDecisions`の各判断に根拠がある
 ☐ 最終レスポンスが `status: "completed"` または `status: "escalation_needed"` の単一 JSON で、構造化レスポンス仕様のスキーマに一致する

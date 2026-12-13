@@ -25,13 +25,13 @@ Understand the essence of compliance validation and execute the following steps:
 ## Execution Flow
 
 ### 1. Prerequisite Check
-Resolve the Design Doc from `$ARGUMENTS` first. Otherwise discover the document governing the changed responsibilities from repository metadata, references, and content. Resolve the branch comparison base from its upstream and the repository default branch, then list implementation files from that merge base through `HEAD`.
+Resolve the Design Doc from `$ARGUMENTS` first. Otherwise discover the document governing the changed responsibilities from repository metadata, references, and content. From the merge base with the default branch through the current working tree, list the implementation, test, schema, build, deployment, and runtime configuration paths changed by this work. Include committed, staged, unstaged, and untracked changes, including deletions and renames.
 
 ### 2. Execute code-reviewer
 Invoke code-reviewer using Agent tool:
 - `subagent_type`: "code-reviewer"
 - `description`: "Completed implementation review"
-- `prompt`: "Review the completed implementation. governingDocuments: [\"[path]\"]. implementationFiles: [git diff file list]. Return the initial review JSON."
+- `prompt`: "Review the completed implementation. governingDocuments: [\"[path]\"]. implementationFiles: [Step 1 paths]. Return the initial review JSON."
 
 **Store output as**: `$STEP_2_OUTPUT`
 
@@ -39,7 +39,7 @@ Invoke code-reviewer using Agent tool:
 In Normal Mode, or when security review is itself the user-requested outcome, invoke security-reviewer using Agent tool:
 - `subagent_type`: "security-reviewer"
 - `description`: "Security review"
-- `prompt`: "governingDocuments: [\"[path]\"]. implementationFiles: [git diff file list]. Review security compliance."
+- `prompt`: "governingDocuments: [\"[path]\"]. implementationFiles: [Step 1 paths]. Review security compliance."
 
 **Store output as**: `$STEP_3_OUTPUT`
 

@@ -75,6 +75,8 @@ description: 使用仓库已配置的 React 测试与浏览器测试工具（包
 
 ## 测试设计模式
 
+当支持的状态转换可能破坏必要的状态保证时，在能暴露该故障的最小范围内执行该转换并验证用户可见的结果。
+
 测试用户可见的结果，而不是实现细节。按用户感知的 role 和可访问名称查询（`getByRole`/`getByLabelText`/`getByText`），而不是 `getByTestId` 或 `container.querySelector`。通过 `userEvent` 驱动交互，每个测试使用 `userEvent.setup()`，而不是触发原始事件，使测试重现浏览器的事件序列。对每个交互和异步断言都使用 `await`——未 await 的交互会针对更新前的渲染结果进行断言，因此异步 UI 应使用 `findBy*`。
 
 覆盖组件会渲染、或已接受的行为所定义的空状态、错误状态和加载/异步状态，而不仅是正常路径。通过为单个测试覆盖 MSW handler 来产生错误状态，而不是修改共享的 handler 集合。
