@@ -14,6 +14,7 @@ Workflow changes apply across English, Japanese, and Simplified Chinese.
 
 ### Changed
 
+- New projects use pnpm 12.29.0 and updated development tools, including Biome 2.6.11, Vite 8.4.4, and Vitest 5.1.2.
 - The workflow distinguishes user decisions from agent assumptions and asks about newly discovered recurring costs when existing behavior covers part of a request.
 - Test review results no longer include the per-file `reviewBasis` field. Document versions and history entries follow the applicable template and project conventions.
 
