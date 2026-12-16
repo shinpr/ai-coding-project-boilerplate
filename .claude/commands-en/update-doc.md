@@ -163,7 +163,7 @@ Follow Review Resolution convergence and escalation conditions.
 
 For PRD or ADR, proceed from the passed document review to the final approval below.
 
-For Design Doc in Normal Mode, invoke design-sync. In Lite Mode proceed to final approval with consistency verification reported as omitted:
+For Design Doc in Normal Mode, invoke design-sync once. In Lite Mode proceed to final approval with consistency verification reported as omitted:
 ```
 subagent_type: design-sync
 description: "Verify consistency"
@@ -171,12 +171,11 @@ prompt: |
   Verify consistency of the updated Design Doc with other design documents.
 
   source_design: [path from Step 1]
-  prior_feedback (rerun only): [previous complete result, its dispositions, and the correction diff or changed paths]
 ```
 
 **On consistency result**:
 - No conflicts → include the result in the final approval summary
-- Conflicts detected → Apply Review Resolution, pass `apply` conflicts to the Step 4 update for the owning document, then rerun design-sync under Review Resolution's bounded-verifier handoff and convergence rules
+- Conflicts detected → Apply Review Resolution. Use Step 4 to correct `apply` conflicts in each affected document, then return directly to final approval here.
 
 Present the reviewed update and, for a Design Doc, its consistency result for one final user approval. This is the command's single approval gate.
 

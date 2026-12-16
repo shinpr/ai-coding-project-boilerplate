@@ -89,12 +89,11 @@ decline: [ID] — [出典ソース上の理由]
    - `prompt`: "doc_type: DesignDoc。review_context: update。[path]の更新後Design Docの整合性と完成度をレビュー。"
    - レビュー対応を、修正後の再レビューから収束まで進める。差し戻す修正には technical-designer-frontend を用いる。収束条件に達したときのみ先へ進む
 
-3. Normalモードで、レビュー対象の変更が触れる責務または契約を別のDesign Docも統制する場合、design-syncを呼び出す:
+3. Normalモードで、レビュー対象の変更が触れる責務または契約を別のDesign Docも統制する場合、design-syncを1回だけ呼び出す:
    - `subagent_type`: "design-sync"
    - `description`: "DD間整合性チェック"
    - `prompt`: "source_design: [更新後DDのパス]。更新後ドキュメントの契約を共有するDesign Docとの矛盾を検出。"
-   - `prior_feedback`（再実行時のみ）: 前回の完全な結果・その処理方針・修正差分または変更パス
-   - `sync_status: CONFLICTS_FOUND` の場合: レビュー対応を適用し、その「範囲を限定したverifier」のハンドオフと収束の規則に従って、`apply`の矛盾を担当するtechnical-designer-frontendで修正する
+   - `sync_status: CONFLICTS_FOUND` の場合: レビュー対応を適用し、`apply`の矛盾を各文書の担当technical-designer-frontendに渡す。修正が完了したらそのまま項目4へ進む
 
 4. 承認済みの `apply` 検出事項を更新後の Design Doc に対して再評価し、改訂で既に満たされたものは除外する。削減に伴う実装の除去は、Design Docの改訂だけでは満たされない。残りがない場合はコード側の修正パスをスキップして最終レポートへ進む。
 

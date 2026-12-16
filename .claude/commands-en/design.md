@@ -94,7 +94,7 @@ Invoke `document-reviewer` with `doc_type: DesignDoc`, `target`, `review_context
 - `needs_revision`: apply Review Resolution, update through a fresh technical-designer invocation using the existing path and complete findings with an `apply` disposition, then re-review with `prior_feedback`
 - `rejected`: resolve technical governing-source conflicts through Review Resolution; ask the user only when the outcome, desired-future requirements, and non-goals cannot all remain true and the user must choose which changes
 
-In Normal Mode, invoke `design-sync` with the Design Doc path as `source_design` and apply Review Resolution to actionable conflicts. Report the result's compared and carried-forward documents and any `access_limitations`. Report consistency verification as skipped only when `analyzed_docs` and `carried_forward_docs` are both 0 and no access limitation is recorded.
+In Normal Mode, invoke `design-sync` once with the Design Doc path as `source_design` and apply Review Resolution to actionable conflicts. Once the document owners complete all `apply` corrections, proceed directly to design approval. Report `analyzed_docs` and any `access_limitations`. Report consistency verification as skipped only when `analyzed_docs` is 0 and no access limitation is recorded.
 
 Present the Design Doc, the quality levels it selected where the requirements left them unset, accepted ADR paths, recorded declines, and the design-sync result or its omission in Lite Mode. `[Stop: Design approval]`.
 

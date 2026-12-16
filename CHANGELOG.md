@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.2.22] - 2026-12-16
+
+Workflow changes apply across English, Japanese, and Simplified Chinese.
+
+### Fixed
+
+- `design-sync` runs once per consistency check. After the document owners correct accepted conflicts, the workflow continues without repeating the comparison. Unresolved corrections are reported as incomplete.
+- Review Resolution treats a design choice as binding only where narrowing or removing it would violate a requirement, a preserved contract, or a repository rule.
+
+### Changed
+
+- The `design-sync` report drops `carried_forward_docs`. It still reports how many documents were compared and which sources could not be read.
+
 ## [2.2.21] - 2026-12-13
 
 Workflow changes apply across English, Japanese, and Simplified Chinese.

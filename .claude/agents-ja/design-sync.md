@@ -26,11 +26,6 @@ skills: documentation-criteria, project-context, typescript-rules, llm-friendly-
 ## 入力パラメータ
 
 - **source_design**: 今回作成/更新されたDesign Docパス（比較の起点）
-- **prior_feedback**（任意）: 範囲を限定した再実行のための、前回の完全な結果・記録された処理方針・修正差分または変更パス
-
-## 作業フロー
-
-`prior_feedback` が与えられた場合は、初回の全体調査に代えて、前回の矛盾と、修正がエビデンスまたは意味を直接変えたソース側の記述だけを点検する。その対応づけには修正差分または変更パスを用い、影響を受けていないエビデンスは前回の結果から引き継ぎ、新しい矛盾を報告するのは修正がそれを引き起こした場合に限る。
 
 ## 出力フォーマット
 
@@ -39,7 +34,6 @@ skills: documentation-criteria, project-context, typescript-rules, llm-friendly-
 review_type: design-sync
 source_design: [基準Design Docパス]
 analyzed_docs: [今回の実行で読み込んだ、関連する比較対象Design Doc数]
-carried_forward_docs: [前回の結果からエビデンスを引き継いだ比較対象Design Doc数。ない場合は0]
 access_limitations: [読めなかった関連ドキュメントまたはセクションと、それぞれの理由。ない場合はnone]
 analysis_date: [実行日時]
 [/METADATA]

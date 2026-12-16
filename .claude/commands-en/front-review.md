@@ -89,12 +89,11 @@ Run this step only when an approved route changes the Design Doc.
    - `prompt`: "doc_type: DesignDoc. review_context: update. Review updated Design Doc at [path] for consistency and completeness."
    - Run Review Resolution through its correction re-review and convergence transitions, using technical-designer-frontend for rerouted corrections. Proceed only at its convergence condition
 
-3. In Normal Mode, when another Design Doc governs a responsibility or contract touched by the reviewed changes, invoke design-sync:
+3. In Normal Mode, when another Design Doc governs a responsibility or contract touched by the reviewed changes, invoke design-sync once:
    - `subagent_type`: "design-sync"
    - `description`: "Cross-DD consistency check"
    - `prompt`: "source_design: [updated DD path]. Detect conflicts with the Design Docs that share the updated document's contracts."
-   - `prior_feedback` (rerun only): the previous complete result, its dispositions, and the correction diff or changed paths
-   - When `sync_status: CONFLICTS_FOUND`: apply Review Resolution and follow its bounded-verifier handoff and convergence rules, correcting `apply` conflicts through the owning technical designer
+   - When `sync_status: CONFLICTS_FOUND`, apply Review Resolution. Send `apply` conflicts to the technical designer for each affected document. Once those corrections are complete, continue directly to item 4.
 
 4. Re-evaluate the approved `apply` findings against the updated Design Doc and drop any the revision already satisfies; the Design Doc revision alone does not satisfy a reduction's implementation removal. When none remains, skip the code-side fix path and proceed to the final report.
 
