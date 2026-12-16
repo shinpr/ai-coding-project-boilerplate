@@ -46,9 +46,9 @@ Route behavior observable in isolation to unit/component verification. Record an
 
 ### Required Skeleton Format
 
-A committed file matching the project's test include pattern must remain valid to its runner. Use the detected framework's smallest pending suite (`describe` plus `it.todo`, or its equivalent), with only the test-framework import and the required comments. The implementing task replaces pending cases and adds application imports, assertions, fixtures, and mock setup alongside implementation.
+A committed file matching the project's test include pattern must remain valid to its runner. Use the detected framework's smallest pending suite (`describe` plus `it.todo`, or its equivalent), with only the test-framework import and the required comments. The implementing task replaces its assigned pending cases and adds application imports, assertions, fixtures, and mock setup alongside implementation.
 
-Each test MUST include the following annotations.
+Include these annotations on each pending case.
 
 ```typescript
 // AC: "[Acceptance criteria original text]"

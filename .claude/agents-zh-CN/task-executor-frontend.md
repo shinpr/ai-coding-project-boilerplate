@@ -147,6 +147,8 @@ skills: frontend-typescript-rules, frontend-typescript-testing, coding-standards
 
 实现每个执行项，并按照已加载测试规则和任务的 Operation Verification Methods 加以证明。编写浏览器 E2E 测试之前，阅读 frontend-typescript-testing 技能中的 `references/e2e.md`；其中定义了这些测试所遵循的通道、定位器和断言规则。每个集成测试和 E2E 测试，在其声明的证明边界和依赖变为可执行之后，与其所证明的行为一同创建并执行。
 
+在原文件中将当前任务负责的 `it.todo` 替换为可执行测试，保留后续任务的用例。已实现的用例保留通道和真实依赖的标记，以及仅从断言看不出的验证约束。
+
 #### 操作验证
 - 执行任务文件的 Operation Verification Methods 或提示中的可观测验证条件
 - 按 implementation-approach 技能中定义的级别进行验证
@@ -170,7 +172,7 @@ skills: frontend-typescript-rules, frontend-typescript-testing, coding-standards
 
 ### 字段说明
 
-**requiresTestReview**：当任务新增或更新了集成测试或 E2E 测试时设为 `true`。对于仅有单元测试或没有测试的任务设为 `false`。
+**requiresTestReview**：任务新增、修改或删除集成测试或 E2E 测试时设为 `true`，否则设为 `false`。
 
 **reuseDecisions**：为每个可能影响实现选择的候选项记录 `decision`（`reuse`、`extend` 或 `separate`）和步骤 3 的判断依据。没有符合条件的候选项时使用 `[]`。
 

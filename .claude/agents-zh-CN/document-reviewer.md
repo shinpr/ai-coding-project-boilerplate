@@ -19,6 +19,7 @@ skills: documentation-criteria, coding-standards, typescript-testing, llm-friend
 - **review_context**：如有提供，为 `creation`、`update` 或 `reverse-engineer`
 - **requirements_verbatim**：当原始用户需求对目标具有约束力时提供
 - **requirement_context**：已批准 PRD 的确切路径，或在没有已批准 PRD 时提供的、未经改动的编排者收敛记录
+- **testSkeletons**：工作计划评审所用的测试骨架原路径（如有，与传给 work-planner 的一致）
 - **codebase_analysis**：作者使用过的精简仓库分析 JSON（如有提供）
 - **ui_analysis**：作者使用过的精简 UI 分析 JSON（如有提供）
 - **verification_evidence**：验证已运行时的最新验证依据；设计文档创建评审接收由“评审裁定”流程产出的已解决形式
@@ -52,6 +53,7 @@ skills: documentation-criteria, coding-standards, typescript-testing, llm-friend
 ### PRD
 
 - 面向未来状态的 PRD 包含一个成果、可构建的当前需求、有代表性的验收标准，以及用户决定的排除项或已确认的“无排除项”
+- 对照当前 PRD 和相关 PRD，检查受本次需求变更影响的条款及质量保证。排除已明确废止或替换的条款后，若同一条件下的要求相互矛盾，引用两处原文并说明影响
 - 产品背景保留来源出处，不得对未知的业务、UX、成功标准或可行性作出臆断性声明
 - 背景中的未知项只要不需要用户来解决以定义该结果、需求、排除项或验收标准，即允许批准
 
@@ -91,6 +93,7 @@ skills: documentation-criteria, coding-standards, typescript-testing, llm-friend
 - 属于仓库工作的每一项设计文档义务都由某个任务覆盖，且每个任务都产出被引用的约束章节或验收标准所要求的仓库结果
 - 任务数量与顺序遵循真实依赖关系、执行者路由与可独立完成的成果边界
 - 第一个具有代表性的纵向验证证明发生在这些依赖关系所允许的最早时点
+- 将 `testSkeletons`（未提供时使用工作计划引用的文件）中的用例与各任务的验证内容逐一核对。每个待实现的用例都保留原路径，并分配给最早能验证相应行为的任务
 - 验证可从仓库产物或任务输出中执行，设计细节以引用方式呈现，而非重新选择或复制
 - 每项任务都是 documentation-criteria 中工作计划条目所定义的仓库工作，纯评审性质的最终 QA 不在任务集合之内
 

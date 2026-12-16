@@ -87,9 +87,9 @@ Normal 模式遵循步骤 1-4。Lite 模式受理步骤 2 的结果后进入步�
 1. **执行**：调用 **Agent 工具**（subagent_type: "task-executor-frontend"）→ 在提示词中传入任务文件路径，接收结构化响应
 2. **根据执行者结果分支**：
    - `status: "escalation_needed"` 或 `"blocked"` → 应用 subagents-orchestration-guide 的“专家结果受理”
-   - `requiresTestReview` 为 `true` → 执行 **integration-test-reviewer**，将已变更的集成/E2E 测试路径作为 `testFile` 传入，`taskFiles: [当前任务文件路径]`（以便评审者可以读取该任务的 Operation Verification Methods 和 Verification Focus），`diffBase: HEAD`（此时该任务的更改尚未提交，因此 HEAD 是其 diff 的基点）。然后根据其 `status` 分支
+   - `requiresTestReview` 为 `true` → 执行 **integration-test-reviewer**，将集成/E2E 测试的变更路径（含删除的文件）作为 `testFile` 传入，`taskFiles: [当前任务文件路径]`（以便评审者可以读取该任务的 Operation Verification Methods 和 Verification Focus），`diffBase: HEAD`（此时该任务的更改尚未提交，因此 HEAD 是其 diff 的基点）。然后根据其 `status` 分支
      - `needs_revision` → 应用“评审裁定”，并带着相同的 `task_file` 以及作为 `correction_findings` 逐字传入的完整 `apply` 质量问题对象返回步骤 1
-     - `blocked` → 从当前差异中解析被移动或重命名的测试路径，并在解析后的输入改变了评审目标时重新运行。如果尽管 `requiresTestReview: true` 却不存在可读的已变更测试，则将该执行者输出缺陷作为 `correction_findings` 返回步骤 1；否则将该评审记录为未运行并附上其 `blockingReason`，然后进入下一个适用步骤
+     - `blocked` → 从当前差异中解析被移动或重命名的测试路径，并在解析后的输入改变了评审目标时重新运行。若执行者返回 `requiresTestReview: true`，但在工作树和 `diffBase` 中都读不到目标测试，将此问题作为 `correction_findings` 交回步骤 1 处理；否则将该评审记录为未运行并附上其 `blockingReason`，然后进入下一个适用步骤
      - `pass` → 进入下一个适用步骤
    - 其他情况 → 进入下一个适用步骤
 3. **质量修复（Normal 模式）**：针对当前完整的未提交工作树调用 quality-fixer-frontend，包括未跟踪、已删除和已重命名的路径。传入当前的 `task_file`、实现步骤的 `runnableCheck`，以及当 frontend-technical-spec 或仓库约定指明了某个命令时的 `qualityCommand`。然后依据其响应分支：

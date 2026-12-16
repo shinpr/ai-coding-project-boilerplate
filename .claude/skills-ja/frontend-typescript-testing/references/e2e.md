@@ -91,7 +91,7 @@ UI Specでレスポンシブ動作が定義されている場合、UI Specが挙
 
 ## スケルトンコメント形式
 
-E2Eテストスケルトンは保留スイートであり、`AC`・`Behavior`・`@lane`・`@dependency`・`Primary failure mode`・`Proof obligation` のコメントが、実装するテストが証明すべき内容を定める。これらのコメントを残したまま、保留中の各ケースを実装したテストに置き換える。`@lane` は `fixture-e2e` または `service-integration-e2e` である（上記「レーン選択」参照）。
+担当する保留中のケースについて、指定された検証項目を満たすテストを実装する。`@lane`（`fixture-e2e` または `service-integration-e2e`）と実物を使う依存先の注釈、テストから読み取れない検証上の制約を残す。
 
 **レーン別の `@dependency` 選択**:
 - `fixture-e2e` → `@dependency: full-ui (mocked backend)`（ライブサービスなし、`page.route()` またはフィクスチャローダーでネットワークを傍受）

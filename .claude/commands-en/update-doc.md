@@ -107,7 +107,7 @@ prompt: |
   [Changes clarified in Step 3]
 
   Update the document to reflect the specified changes.
-  Add change history entry.
+  Maintain versions and history only when required by the document template or project conventions.
 ```
 
 ### Step 5: Document Review
@@ -140,14 +140,14 @@ prompt: |
   review_context: update
   target: [path from Step 1] (DesignDoc or PRD)
   targets: [[path from Step 1]] (ADRBatch only)
-  requirements_verbatim: [Step 3 requested changes, verbatim] (Design Doc only)
+  requirements_verbatim: [Step 3 requested changes, verbatim] (Design Doc or PRD)
   requirement_context: [approved PRD path governing the Design Doc, when one exists] (Design Doc only)
   verification_evidence: $CODE_VERIFICATION_OUTPUT (only when code-verifier ran)
 
   Focus on:
   - Consistency of updated sections with rest of document
   - No contradictions introduced by changes
-  - Completeness of change history
+  - Applicable document conventions
 ```
 
 **Store output as**: `$STEP_5_OUTPUT`

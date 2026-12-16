@@ -86,9 +86,9 @@ description: 编排从需求到部署的完整实现生命周期
 1. **调用 task-executor**：执行实现（跨层时参见“分层感知智能体路由”）。Medium/Large 传递任务文件。Small 不产生任务文件，因此直接将已批准的成果、约束来源和验证条件作为执行范围传递。
 2. **检查 task-executor 的响应**：
    - `status: "escalation_needed"` 或 `"blocked"` → 应用 subagents-orchestration-guide 的“专家结果受理”
-   - `requiresTestReview` 为 `true` → 执行 **integration-test-reviewer**，传递已变更的集成/E2E 测试路径和 `diffBase: HEAD`。对于 Medium/Large 还需传递 `taskFiles: [当前任务文件路径]`；对于 Small 则改为传递直接范围的验证主张。然后依据其 `status` 分支
+   - `requiresTestReview` 为 `true` → 执行 **integration-test-reviewer**，传递集成/E2E 测试的变更路径（含删除的文件）和 `diffBase: HEAD`。对于 Medium/Large 还需传递 `taskFiles: [当前任务文件路径]`；对于 Small 则改为传递直接执行范围内的成果、约束来源和验证条件。然后依据其 `status` 分支
      - `needs_revision` → 应用评审裁定，并带着原有的执行范围以及作为 `correction_findings` 逐字传递的完整 `apply` 质量问题对象返回步骤 1
-     - `blocked` → 从当前差异中解析被移动或重命名的测试路径，并在解析后的输入改变了评审目标时重新运行。如果尽管 `requiresTestReview: true` 却不存在可读的已变更测试，则将该执行者输出缺陷作为 `correction_findings` 返回步骤 1；否则将该评审记录为未运行并附上其 `blockingReason`，然后进入下一个适用步骤
+     - `blocked` → 从当前差异中解析被移动或重命名的测试路径，并在解析后的输入改变了评审目标时重新运行。若执行者返回 `requiresTestReview: true`，但在工作树和 `diffBase` 中都读不到目标测试，将此问题作为 `correction_findings` 交回步骤 1 处理；否则将该评审记录为未运行并附上其 `blockingReason`，然后进入下一个适用步骤
      - `pass` → 进入下一个适用步骤
    - 其他情况 → 进入下一个适用步骤
 3. **调用 quality-fixer（Normal 模式或 Small）**：针对当前完整的未提交工作树执行所有质量检查与修复，包括未跟踪、已删除和已重命名的路径（跨层时参见“分层感知智能体路由”）。Medium/Large 还需传递当前的 `task_file`；Small 传递直接的执行范围。当约束来源或仓库惯例指明时，传递实现步骤的 `runnableCheck` 和 `qualityCommand`。

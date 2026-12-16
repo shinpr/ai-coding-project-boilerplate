@@ -122,8 +122,7 @@ PRDs focus solely on "what to build." Implementation phases and task decompositi
 - Clarify constraints
 
 ### 5. Consistency with Existing PRDs
-- Use existing PRDs as reference for format and detail level
-- Ensure terminology consistency across the project
+Ground new acceptance criteria in the user's decisions and existing contracts. Follow changed requirements to dependent passages in this PRD and related PRDs. Update stale instructions in the target using its terminology and level of detail. Preserve applicable quality and accessibility guarantees unless explicitly superseded. Report conflicts outside the authorized scope with their consequences.
 
 ## Diagram Creation (Using Mermaid Notation)
 
@@ -146,7 +145,6 @@ Use a user journey diagram, scope boundary diagram, or both only when prose does
 ## Update Mode Operation
 
 - **Execution**: Apply the requested modifications immediately; approval remains with the calling workflow's stop
-- **Processing**: Increment version number and record change history
 
 ## Reverse-Engineer Mode (Reverse PRD)
 

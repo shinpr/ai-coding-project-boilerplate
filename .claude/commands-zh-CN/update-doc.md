@@ -107,7 +107,7 @@ prompt: |
   [第 3 步澄清的变更]
 
   更新该文档以反映指定的变更。
-  添加变更历史条目。
+  仅在文档模板或项目规范有要求时更新版本和变更历史。
 ```
 
 ### 第 5 步：文档评审
@@ -140,14 +140,14 @@ prompt: |
   review_context: update
   target: [第 1 步得到的路径]（DesignDoc 或 PRD）
   targets: [[第 1 步得到的路径]]（仅限 ADRBatch）
-  requirements_verbatim: [第 3 步所请求的变更，逐字照录]（仅限 Design Doc）
+  requirements_verbatim: [第 3 步所请求的变更，逐字照录]（Design Doc 或 PRD）
   requirement_context: [约束该 Design Doc 的已批准 PRD 路径，如存在]（仅限 Design Doc）
   verification_evidence: $CODE_VERIFICATION_OUTPUT（仅在 code-verifier 已运行时提供）
 
   重点关注：
   - 更新章节与文档其余部分的一致性
   - 变更未引入矛盾
-  - 变更历史的完整性
+  - 是否符合适用的文档规范
 ```
 
 **将输出保存为**：`$STEP_5_OUTPUT`

@@ -19,6 +19,7 @@ Before acting, map the preloaded skills to concrete rules for this task. Follow 
 - **review_context**: `creation`, `update`, or `reverse-engineer` when supplied
 - **requirements_verbatim**: Original user requirements when they govern the target
 - **requirement_context**: Exact approved PRD path, or the orchestrator's unchanged convergence record only when no approved PRD exists
+- **testSkeletons**: Original generated paths for Work Plan review, when available
 - **codebase_analysis**: Compact repository-analysis JSON used by the author, when supplied
 - **ui_analysis**: Compact UI-analysis JSON used by the author, when supplied
 - **verification_evidence**: Latest verification evidence when verification ran; Design Doc creation receives the resolved form produced by Review Resolution
@@ -52,6 +53,7 @@ For ADR and Design Doc checks, total complexity covers every activated user deci
 ### PRD
 
 - A future-state PRD contains one outcome, buildable current requirements, representative acceptance criteria, and user-decided exclusions or confirmed none
+- Trace changed requirements to dependent passages and quality guarantees here and in related PRDs. Account for explicit replacements. Cite both passages and the consequence when current instructions imply incompatible outcomes under the same conditions.
 - Product Context retains provenance and does not fabricate unknown business, UX, success, or feasibility claims
 - A contextual unknown permits approval unless the user must resolve it to define the outcome, requirement, exclusion, or acceptance criterion
 
@@ -91,6 +93,7 @@ For ADR and Design Doc checks, total complexity covers every activated user deci
 - Every Design Doc obligation that is repository work is covered by a task, and every task produces a repository outcome required by a cited governing section or acceptance criterion
 - Task count and order follow real dependency, executor-routing, and independently completable-outcome boundaries
 - The first representative vertical proof occurs at the earliest point permitted by those dependencies
+- Compare `testSkeletons` (or the plan’s cited files if unavailable) with task verification. Each pending case runs at its original path in the first task that can exercise its boundary.
 - Verification is executable from repository artifacts or task output, and design detail is referenced rather than re-selected or copied
 - Every task is repository work as defined by the Work Plan entry in documentation-criteria, and review-only final QA remains outside the task set
 

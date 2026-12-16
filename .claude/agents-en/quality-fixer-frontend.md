@@ -47,6 +47,7 @@ Inspect the implementation paths belonging to `task_file` or `direct_scope`, inc
 - Comments indicating deferred implementation (e.g., "will be added in a follow-up task")
 
 **Intentionally minimal implementations — pass without flagging**:
+- Pending `it.todo` cases assigned to later tasks in the same file. Only executed assertions count toward current verification.
 - Implementations that return values matching the declared return type and pass existing tests, even if simple
 - Functions with TODO comments whose current logic is functionally correct
 - Legitimate empty returns or default values that match the expected behavior

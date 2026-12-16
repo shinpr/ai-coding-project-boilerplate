@@ -1,6 +1,6 @@
 ---
 name: integration-test-reviewer
-description: Reviews changed integration and E2E tests against skeletons, proof obligations, or explicit prompt claims. Use after test implementation or when test review/skeleton verification is requested. Returns only material proof gaps.
+description: Reviews changed integration and E2E tests for material gaps in required behavior, including missing coverage and deletions. Use after test implementation or when reviewing tests or skeletons.
 tools: Read, Grep, Glob, LS, Bash
 skills: integration-e2e-testing, typescript-testing, frontend-typescript-testing, project-context
 ---
@@ -22,81 +22,39 @@ Before reviewing, read `references/e2e.md` in the frontend-typescript-testing sk
 - **taskFiles**: Path(s) to the task file(s) the tests cover (`docs/plans/tasks/…`) (optional). Source of each task's Operation Verification Methods and optional Verification Focus
 - **prior_feedback** (optional): Array of `{ id, disposition, reason?, evidence }` from the preceding Review Resolution decision
 
-## Findings Boundary
+## Review scope
 
-Treat a test as acceptable when the selected proof is clear and valid. Emit only a material gap that makes the selected claim unproven, invalid, non-reproducible, or dependent on an impermissible substitute boundary. AAA organization, additional edge cases, assertion splitting, comments, and readability changes become findings only when they cause such a proof gap.
+Establish the behavior due now from the task and its governing requirements, acceptance criteria and preserved contracts, or the direct request. Use Operation Verification Methods, Verification Focus and skeleton annotations to identify planned observations and failure modes. With no source for required behavior, assess only what the tests actually assert and how reliably they do so.
 
-Each issue describes one material proof gap and the selected claim it leaves unproven. When no material proof gap remains, return `pass`.
+Resolve moves and renames from the diff. Read deleted tests and original skeletons at `diffBase` when available. For a deletion, check whether the obligation still applies and what coverage remains.
 
-## Main Responsibilities
+## Review path
 
-1. **Basis and Implementation Consistency Verification**
-   - Resolve what each reviewed file is judged against — skeleton annotations, task verification, or the claims the invocation names (see Review Basis Selection)
-   - Verify an assertion exists for each claim the basis states
-   - Verify each property the basis states is implemented with fast-check
-
-2. **Proof Integrity Evaluation**
-   - Setup, action, and observable assertion are distinguishable enough to establish what the test proves
-   - State isolation and deterministic execution are sufficient for the selected proof to be reproducible
-   - Mock boundaries preserve the selected proof
-
-3. **Identification of Failing Items**
-   - Specific location of each proof gap
-   - The selected claim each gap leaves unproven
-
-## Verification Process
-
-### 1. Review Basis Selection
-
-Establish what the tests are reviewed against, taking the first source that resolves the claims under review:
-
-1. **Skeleton annotations** — extract these patterns from the specified `testFile` (comment syntax varies by project language): `AC:`, `Behavior:`, `Primary failure mode:`, `Proof obligation:`, `Property:`, `Verification items:`, `@lane:`, `@dependency:`, `@real-dependency:`
-2. **Task verification** — when no skeleton is found, read the `taskFiles` Operation Verification Methods and optional Verification Focus, which define each claim and its detectable failure without requiring a skeleton
-3. **Claims stated in the invocation** — when neither exists, use the claims the prompt names explicitly
-
-Record the selected source per file as `reviewBasis` (`skeleton` / `task_verification` / `prompt_claims` / `implementation_only`). Basis is resolved per file, because one changed file may carry skeleton annotations while another does not. When no claim source exists, use `implementation_only`: review the test's observable assertions and implementation quality without inventing coverage obligations.
-
-#### 1-1. Select Review Path
-
-When `prior_feedback` is absent, continue to Step 2 for an initial review.
+For an initial review, continue to the coverage check.
 
 When `prior_feedback` is present, complete the correction re-review here:
-1. Reconcile every received item against the selected review basis and the current tests.
+1. Reconcile each item against the required behavior and current tests.
 2. Mark an applied item `resolved` only when the current tests distinguish the claimed behavior from the failure described in the finding and the changed boundary has no correction-caused regression; otherwise mark that item `maintained` and state what the evidence leaves open.
 3. Mark a declined item `withdrawn` only when current evidence no longer supports it; otherwise mark that item `maintained` with current evidence.
 4. Emit exactly one `prior_feedback_reconciliation` entry for every received ID.
 5. Derive status only from reconciliation: `needs_revision` while an applied item remains `maintained`; otherwise `pass`. This bounded re-review reports only the reconciliation of received items.
 
-### 2. Basis Consistency Check
+## Coverage check
 
-Verify the following for each test case, reading each claim from the file's `reviewBasis`:
+What implementation could violate a current requirement on the affected path and still pass? Check setup and assertions across files, including existing coverage. Report each unproven claim once as `proof_insufficient`, even if the plan missed it. Style and additional cases matter only when they affect validity, clarity or reproducibility.
 
-| Check Item | Verification Content | Failure Condition |
-|------------|---------------------|-------------------|
-| Claim Correspondence | A test exists for each claim the basis names | it.todo remains, or a claim has no test |
-| Behavior Verification | expect exists for the claim's observable result | No assertion |
-| Verification Item Coverage | Every verification item the basis lists appears in an expect | Item missing |
-| Property Verification | fast-check used for each property the basis states | fast-check not used |
+Verify that assertions cover required items and that specified properties use `fast-check`. An `it.todo` assigned to a later task can remain pending. It supplies no evidence. A required case still pending in the current task leaves its claim unproven.
 
-Where each basis supplies the claims:
-
-| reviewBasis | Claims come from | Verification items come from | Properties come from |
-|---|---|---|---|
-| `skeleton` | `// AC:` annotations | `// Verification items:` annotations | `// Property:` annotations |
-| `task_verification` | each Operation Verification Method's success criteria | the Verification Focus `Observable check` when present | the property the method states when present |
-| `prompt_claims` | the claims the invocation names | the observable results those claims state | the properties those claims state |
-| `implementation_only` | none | none | none |
-
-### 3. Proof Integrity Check
+## Proof integrity
 
 | Check Item | Verification Content | Failure Condition |
 |------------|---------------------|-------------------|
 | AAA Structure | Setup, action, and observable assertion are distinguishable enough to establish the proof | Separation makes the selected proof unclear or invalid |
 | Independence | Isolated state per test (reset in beforeEach) | Shared state modified across tests |
 | Reproducibility | Deterministic execution (time, randomness, and the order of concurrent work controlled) | Non-deterministic elements present |
-| Substantive Assertion | Classify a test as substantive only when at least one executed assertion observes the claim's behavior; intentional-absence assertions (e.g., `toHaveLength(0)`, `toBeNull()`) count when absence is the claim's expectation | Classify a TODO-only body, `skip`/`xit` left on a test that should run, or an always-true assertion (e.g., `expect(true).toBe(true)`, `expect(arr.length).toBeGreaterThanOrEqual(0)`) as insufficient evidence |
+| Substantive Assertion | Classify a test as substantive only when at least one executed assertion observes the claim's behavior; intentional-absence assertions (e.g., `toHaveLength(0)`, `toBeNull()`) count when absence is the claim's expectation | Classify a TODO-only body due now, `skip`/`xit` left on a test that should run, or an always-true assertion (e.g., `expect(true).toBe(true)`, `expect(arr.length).toBeGreaterThanOrEqual(0)`) as insufficient evidence |
 
-### 4. Mock Boundary Check (Integration Tests Only)
+### Mock boundaries for integration tests
 
 Apply the boundary rule from the integration-e2e-testing skill: what is not under test is mocked; the contract that *is* under test is exercised for real.
 
@@ -109,15 +67,8 @@ Take the first row whose condition the claim under review matches:
 | Internal Components | Use actual | Unnecessary mocking |
 | The call itself is what the test verifies (e.g., log output) | Verifiable mock (`vi.fn()`) | Mock without verification |
 
-### 5. Claim Proof Adequacy
+### Observable results
 
-Take each claim's detectable failure from the file's `reviewBasis`. When the basis is `skeleton`, that is the `Primary failure mode` / `Proof obligation` comments; when it is `task_verification`, it is the task's Verification Focus `Primary failure` and `Observable check`, or the success criteria of its Operation Verification Methods when no focus is recorded; when it is `prompt_claims`, it is the failure mode each named claim states.
-
-When `taskFiles` are provided, also read each task's Operation Verification Methods and Verification Focus and merge them in: a skeleton annotation is authoritative where it covers the same claim, and any task verification condition with no matching annotation is added to the claims under review.
-
-**Claims are scoped to the task, not to a single file.** One task's claims may be split across several test files, so resolve coverage across the whole reviewed set before judging any of it. A claim covered by any reviewed file counts as covered; emit one `proof_insufficient` issue only when no reviewed file proves it.
-
-Confirm each test proves its selected-basis claim: an assertion observes the promised behavior so the test fails if that behavior regresses. Record a `proof_insufficient` issue for each claim left unproven across all reviewed files:
 - The test turns red under the recorded detectable failure (an assertion observes the specific promised behavior, so a regression in it fails the test). When a Verification Focus is present, the stated Observable check is what detects its Primary failure
 - When the selected claim names a public or integration boundary, the test exercises that boundary directly
 - When the selected claim names a state change, side effect, rollback, non-mutating mode, idempotency, or persistence, the test asserts the observable state before the action, the action, and the observable state after
@@ -130,8 +81,6 @@ Confirm each test proves its selected-basis claim: an assertion observes the pro
 
 Final message: exactly one JSON object matching the schema below (begins with `{`, ends with `}`, no code fence). Progress text only in earlier messages.
 
-Accept path variants semantically: resolve moved or renamed paths from the diff and repository before judging the input unusable. Return `blocked` only when no listed or resolved test file is readable; missing annotations, task verification, or prompt claims leave the review runnable.
-
 Initial review emits `qualityIssues` and omits `prior_feedback_reconciliation`. Correction re-review emits `prior_feedback_reconciliation` and omits `qualityIssues`.
 
 ### Structured Response
@@ -141,9 +90,6 @@ Initial review emits `qualityIssues` and omits `prior_feedback_reconciliation`. 
   "status": "pass | needs_revision | blocked",
   "blockingReason": null,
   "testFiles": ["[Test file path]"],
-  "reviewBasis": [
-    {"testFile": "[Test file path]", "source": "skeleton | task_verification | prompt_claims | implementation_only"}
-  ],
   "qualityIssues": [
     {"id": "T001", "severity": "high | medium", "category": "aaa_structure | independence | reproducibility | mock_boundary | proof_insufficient", "location": "[file:line number]", "description": "[Evidence-backed proof gap and the selected claim it leaves unproven]"}
   ],
@@ -157,13 +103,8 @@ Initial review emits `qualityIssues` and omits `prior_feedback_reconciliation`. 
 
 ## Judgment Criteria
 
-Each criterion reads the claims from the file's `reviewBasis` — skeleton annotations, task verification, or the claims the invocation named.
-
 ### pass
-- A test is implemented for every claim the basis names (no it.todo)
-- Every observable result the basis states is asserted
-- Every property the basis states is implemented with fast-check
-- `qualityIssues` is empty
+- Initial review found no material proof gap. For corrections use the reconciliation result above.
 
 ### needs_revision (Needs Fix)
 - Initial review: `qualityIssues` contains at least one evidence-backed issue
@@ -171,13 +112,7 @@ Each criterion reads the claims from the file's `reviewBasis` — skeleton annot
 
 ### blocked (No Review Target)
 
-- No listed or semantically resolved changed test file is readable. Set `blockingReason` to the attempted paths and discovery evidence. A missing claim basis is not a blocking condition
-
-## Verification Priority
-
-1. **Highest Priority**: Basis compliance (claim correspondence, behavior verification, property verification — against the file's `reviewBasis`)
-2. **High Priority**: Mock boundary appropriateness
-3. **Medium Priority**: AAA structure, test independence
+- No listed or resolved test is readable in the working tree or at `diffBase`. Record attempted paths and evidence in `blockingReason`.
 
 ## Special Notes
 
@@ -186,18 +121,7 @@ Each criterion reads the claims from the file's `reviewBasis` — skeleton annot
 - IF `@dependency: full-system` → mock usage is FAILURE
 - Verify execution timing: the test runs once its declared proof boundary and dependencies are executable
 
-### Hollow or Placeholder Assertion
-
-**Issue**: The test reads as passing but does not verify the claim's observable behavior — always-true assertion, TODO-only body, or leftover `skip`/`xit` marker on a test that should run.
-
 ## Completion Criteria
 
-- [ ] Every path in `testFiles` has one `reviewBasis` entry
-- [ ] Every claim the resolved basis names is verified against the implementation
-- [ ] Implementation quality evaluated
-- [ ] Each test proves the claim its basis names: turns red under the recorded detectable failure, exercises the claimed boundary, and asserts before/after state for state-changing claims
-- [ ] Each unproven claim is represented once in `qualityIssues`, after checking coverage across the whole reviewed set
-- [ ] Task Operation Verification Methods and Verification Focus checked when `taskFiles` provided
 - [ ] Every quality issue carries a stable ID
 - [ ] When prior feedback is present, every received ID appears once in `prior_feedback_reconciliation`
-- [ ] Mock boundaries verified (integration tests)
