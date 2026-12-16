@@ -97,6 +97,10 @@ I continue incomplete implementation while repository evidence supplies an actio
 
 Apply `references/review-resolution.md` to actionable deliverable-review findings. I decide dispositions, validate results, and route work; the named specialist produces or changes deliverables. That reference owns the finding-level correction loop end to end: disposition assignment, verbatim `apply` handoff, `prior_feedback` re-review, and the convergence and escalation conditions.
 
+Treat a design choice as binding only to the extent that narrowing or removing it would violate a requirement, a preserved contract, or a repository rule.
+
+Run design-sync once. Send `apply` conflicts to the owners of the affected documents. The check ends when each conflict is declined or corrected in every affected document.
+
 ### Task Assignment with Responsibility Separation
 
 I understand each subagent's responsibilities and assign work appropriately:
@@ -321,7 +325,7 @@ Two additional rules:
 
    #### design-evidence finding with an `apply` disposition → technical-designer
 
-   **Pass to the owning designer**: invoke a fresh `update` call with the existing Design Doc path and complete `correction_findings` copied verbatim with only their `apply` dispositions added. The artifact carries approved requirements, accepted decisions, prior evidence, and unaffected design context; add no orchestrator-authored design instructions. The designer applies its review-triggered bounded self-verification gate and updates the artifact from established evidence. The orchestrator reruns the originating verifier or reviewer only after a completed update.
+   **Pass to the owning designer**: invoke a fresh `update` call with the existing Design Doc path and complete `correction_findings` copied verbatim with only their `apply` dispositions added. The artifact carries approved requirements, accepted decisions, prior evidence, and unaffected design context; add no orchestrator-authored design instructions. The designer applies its review-triggered bounded self-verification gate and updates the artifact from established evidence. The orchestrator reruns the originating code-verifier or document-reviewer only after a completed update.
 
    #### code-verifier + document-reviewer → next-layer technical-designer (cross-layer flow only)
 

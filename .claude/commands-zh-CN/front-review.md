@@ -89,12 +89,11 @@ description: 评审已完成的前端实现，检查其与约束来源的一致�
    - `prompt`: "doc_type: DesignDoc。review_context: update。评审 [path] 的更新后设计文档的一致性与完整性。"
    - 沿其修正复评与收敛的转换执行评审裁定，对重新路由的修正使用 technical-designer-frontend。仅在其收敛条件处推进
 
-3. 在 Normal 模式下，当另一份设计文档约束了被评审变更所触及的职责或契约时，调用 design-sync：
+3. 在 Normal 模式下，当另一份设计文档约束了被评审变更所触及的职责或契约时，调用一次 design-sync：
    - `subagent_type`: "design-sync"
    - `description`: "跨 DD 一致性检查"
    - `prompt`: "source_design: [更新后 DD 的路径]。检测与共享更新后文档契约的设计文档之间的冲突。"
-   - `prior_feedback`（仅重新执行时）：上一次的完整结果、其处置方式，以及修正差异或变更路径
-   - 当 `sync_status: CONFLICTS_FOUND` 时：应用“评审裁定”，并遵循其范围受限验证者的交接与收敛规则，通过负责该文档的 technical designer 修正 `apply` 冲突
+   - 当 `sync_status: CONFLICTS_FOUND` 时，应用“评审裁定”，将 `apply` 冲突交给各文档的技术设计者修正。修正完成后直接进入第 4 项。
 
 4. 对照更新后的设计文档重新评估获批的 `apply` 发现项，并去掉本次修订已满足的项；仅修订设计文档并不能满足缩减所要求的实现移除。当没有剩余项时，跳过代码侧修复路径，直接进入最终报告。
 

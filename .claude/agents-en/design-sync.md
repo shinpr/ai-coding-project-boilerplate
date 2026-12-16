@@ -26,11 +26,6 @@ The source document selects the comparison scope, not the winning value. Governi
 ## Input Parameters
 
 - **source_design**: Path to the newly created/updated Design Doc (comparison starting point)
-- **prior_feedback**: Optional previous complete result, its recorded dispositions, and the correction diff or changed paths, for a bounded rerun
-
-## Workflow
-
-When `prior_feedback` is supplied, replace the initial survey with a check of the prior conflicts and of the source claims whose evidence or meaning the correction directly changed. Use the correction diff or changed paths to establish that link, carry unaffected evidence from the previous result forward, and report a new conflict only when the correction caused it.
 
 ## Output Format
 
@@ -39,7 +34,6 @@ When `prior_feedback` is supplied, replace the initial survey with a check of th
 review_type: design-sync
 source_design: [source Design Doc path]
 analyzed_docs: [number of relevant comparison Design Docs read in this run]
-carried_forward_docs: [number of comparison Design Docs whose evidence was carried forward from a previous result, or 0]
 access_limitations: [relevant documents or sections that could not be read, each with its reason, or none]
 analysis_date: [execution datetime]
 [/METADATA]

@@ -26,11 +26,6 @@ skills: documentation-criteria, project-context, typescript-rules, llm-friendly-
 ## 输入参数
 
 - **source_design**：新创建/更新的设计文档路径（比较的起点）
-- **prior_feedback**：可选。用于范围受限的重新执行，包含上一次的完整结果、已记录的处置方式，以及修正差异或变更路径
-
-## 工作流
-
-当提供了 `prior_feedback` 时，用以下检查取代首次的整体调查：上一次的矛盾项，以及修正直接改变了其依据或含义的源文档表述。用修正差异或变更路径建立这一对应关系，未受影响的依据从上一次结果沿用，仅当某个新的矛盾项由该修正引起时才报告它。
 
 ## 输出格式
 
@@ -39,7 +34,6 @@ skills: documentation-criteria, project-context, typescript-rules, llm-friendly-
 review_type: design-sync
 source_design: [源设计文档路径]
 analyzed_docs: [本次执行中读取的、相关的比较对象设计文档数量]
-carried_forward_docs: [依据从上一次结果沿用的比较对象设计文档数量；没有则为 0]
 access_limitations: [无法读取的相关文档或章节及各自原因；没有则为 none]
 analysis_date: [执行日期时间]
 [/METADATA]

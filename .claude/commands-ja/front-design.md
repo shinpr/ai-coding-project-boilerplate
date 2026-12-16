@@ -108,7 +108,7 @@ Normalモードで、`code-verifier` を `doc_type: design-doc` と返却され�
 - `needs_revision`: レビュー対応を適用し、既存パスと apply 対象の finding 全体を渡した新しい technical-designer-frontend 呼び出しで更新した上で、`prior_feedback` を添えて再レビューする
 - `rejected`: 技術上の正典の衝突はレビュー対応で解消する。ユーザーに尋ねるのは、成果、将来状態の要件、対象外を同時には維持できず、どれを変更するか選ぶ必要がある場合に限る
 
-Normalモードで、返却された Design Doc のパスを `source_design` として `design-sync` を呼び出し、対応可能な矛盾にはレビュー対応を適用する。結果のうち、比較したドキュメント、エビデンスを引き継いだドキュメント、および `access_limitations` があればそれを報告する。整合性検証を省略したと報告するのは、`analyzed_docs` と `carried_forward_docs` がいずれも0で、アクセス制約が記録されていない場合に限る。Liteモードでは、以下の承認停止点を維持し、整合性検証の省略を報告する。
+Normalモードで、返却された Design Doc のパスを `source_design` として `design-sync` を1回だけ呼び出し、対応可能な矛盾にはレビュー対応を適用する。各文書の担当者が `apply` の矛盾をすべて修正したら、そのまま設計承認へ進む。比較した文書数（`analyzed_docs`）と、該当する `access_limitations` を報告する。整合性検証を省略したと報告するのは、`analyzed_docs` が0で、アクセス制約が記録されていない場合に限る。Liteモードでは、以下の承認停止点を維持し、整合性検証の省略を報告する。
 
 該当するUI Spec、Design Doc、要件が水準を定めていない箇所で Design Doc が選択した品質水準、承認済みADRのパス、記録した decline、sync 結果またはLiteモードで省略したことを提示する。`[停止: 設計承認]`。
 

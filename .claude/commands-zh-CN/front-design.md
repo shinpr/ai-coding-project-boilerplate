@@ -108,7 +108,7 @@ description: 从仓库依据出发，经由适用的 UI 规范和可选的 ADR �
 - `needs_revision`：应用评审裁定，通过一次全新的 technical-designer-frontend 调用（使用现有路径和完整的、处置为 `apply` 的发现项）进行更新，然后带上 `prior_feedback` 重新评审
 - `rejected`：技术性的约束来源冲突通过评审裁定解决；仅当成果、目标状态需求和非目标无法同时全部成立、且必须由用户选择改变其中哪一项时，才询问用户
 
-在 Normal 模式下，以返回的设计文档路径作为 `source_design` 调用 `design-sync`，并对可处理的冲突应用评审裁定。报告结果中已比较的文档、沿用依据的文档以及任何 `access_limitations`。仅当 `analyzed_docs` 与 `carried_forward_docs` 均为 0、且未记录任何访问局限时，才报告一致性验证已跳过。Lite 模式保留下方的批准停止点，并报告一致性验证被省略。
+在 Normal 模式下，以返回的设计文档路径作为 `source_design` 调用一次 `design-sync`，并对可处理的冲突应用评审裁定。各文档作者修正所有 `apply` 冲突后，直接进入设计批准。报告已比较的文档数量 `analyzed_docs` 以及任何 `access_limitations`。仅当 `analyzed_docs` 为 0、且未记录任何访问局限时，才报告一致性验证已跳过。Lite 模式保留下方的批准停止点，并报告一致性验证被省略。
 
 呈现适用的 UI 规范、设计文档、在需求未设定水平之处由其选定的质量水平、已接受的 ADR 路径、已记录的拒绝项，以及同步结果或其在 Lite 模式下被省略的说明。`[停止：设计批准]`。
 
