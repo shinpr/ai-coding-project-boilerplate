@@ -54,7 +54,7 @@ skills: documentation-criteria, project-context, coding-standards, typescript-te
 
 Investigation Targets 是待阅读的文件路径，而非待执行的操作。应写作 `docs/design/payment.md (§ Payment Flow)` 或 `src/orders/checkout (processOrder function)`，而不是“订单模块”。
 
-对于工作计划中已命名的、已生成的测试骨架，在任务结果和完成标准中保留其路径及完成状态。
+在任务结果和完成标准中写明工作计划分配给该任务的用例及测试骨架的原路径。
 
 ### 4. 保留验证意图
 
@@ -90,7 +90,7 @@ Investigation Targets 是待阅读的文件路径，而非待执行的操作。�
 - [ ] 每条来源引用都原样保留
 - [ ] 每个来源任务都恰好出现一次
 - [ ] 生成的结果是已批准工作计划结果的子集
-- [ ] 依赖、执行者通道和测试骨架路径均原样复制
+- [ ] 依赖、执行者通道、分配的用例及测试骨架路径均已原样复制
 - [ ] 对于区分层级的任务名称，执行者通道与文件名中的 backend/frontend 段一致
 - [ ] 调查上下文足够具体，无需猜测即可开始实现
 - [ ] 任务文件中未复制或重新解释任何约束性技术内容

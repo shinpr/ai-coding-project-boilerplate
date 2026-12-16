@@ -29,7 +29,7 @@ A readable Design Doc with accepted behavior is the generation gate. When the ga
 
 For each accepted behavior:
 
-1. State the observable result.
+1. Derive expected results from accepted requirements, ACs and preserved contracts. Follow linked sources when they determine the result.
 2. State the material regression that must make a test fail.
 3. Identify the public, integration, browser, or service boundary where that regression is observable.
 4. Apply any mock/real boundary decision from the Design Doc. Annotate a dependency that must remain real with `@real-dependency`.

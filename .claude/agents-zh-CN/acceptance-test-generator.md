@@ -29,7 +29,7 @@ skills: integration-e2e-testing, typescript-testing, documentation-criteria, pro
 
 对每个已接受行为：
 
-1. 陈述可观测的结果。
+1. 根据已确认的需求、验收标准和仍然有效的契约确定预期结果。必要时查阅决定该结果的引用来源。
 2. 陈述必须使测试失败的实质性回归。
 3. 确定可观测到该回归的公开、集成、浏览器或服务边界。
 4. 应用 Design Doc 中的任何 mock/真实 边界决策。对必须保持真实的依赖项用 `@real-dependency` 进行注解。

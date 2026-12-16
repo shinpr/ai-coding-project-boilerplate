@@ -32,7 +32,9 @@ The flows below describe Normal Mode. For Lite Mode, read `references/lite-mode.
 
 Treat a proposed change to the outcome, desired-future requirements, or non-goals as a requirement change. When evidence shows those value boundaries cannot all remain true, stop at the requirements gate and ask the user which boundary changes. A technical design or implementation correction that preserves them is not a requirement change, including removal of a working technical choice that is no longer needed; passing an earlier phase does not establish that its means remain necessary. Update each affected technical artifact and resume from the earliest affected technical gate while preserving outputs that remain valid.
 
-**Requirement reopening after codebase analysis**: When the first codebase-analyzer result after the requirements are selected shows existing behavior that serves a requirement's need and falls short only of extra behavior that requirement specifies, whichever field reports it, compare that evidence with the scope facts the requirements stop presented. Continue without a stop when that stop already presented the same difference. When the evidence is new, or more specific in a way that could change the user's selection, present it with its cost effect at one requirements stop before UI Spec, ADR, or Design Doc work, and let the user keep or change the requirement. When the workflow's scope confirmation stop directly follows that result, present it there instead of adding a stop. Requirements are selected from shallow scope evidence, and every later phase builds and reviews against them, so this first design-depth analysis is the one point where repository evidence can reduce them. Apply the answer through Requirement Change Detection and continue; later analyses do not reopen requirements this way.
+**Requirement reopening after codebase analysis**: Check disputed scope against the user's wording and existing commitments. Have the author correct unsupported assumptions, even in acceptance criteria. Passing a phase alone does not make an assumption a user decision.
+
+When the first codebase analysis shows that existing behavior satisfies part of a request, ask about the remainder only if new evidence reveals an ongoing cost the user has not weighed. Explain what works, what users would lose and what upkeep they would avoid. Ask once before dependent work, using the next scope confirmation if it immediately follows. Apply the answer through Requirement Change Detection. Otherwise preserve the requested experience.
 
 ## Subagents I Can Utilize
 
@@ -40,7 +42,7 @@ Treat a proposed change to the outcome, desired-future requirements, or non-goal
 1. **quality-fixer**: Self-contained processing for overall quality assurance and fixes until completion
 2. **task-decomposer**: Materialize each approved work plan implementation item as one task-template file, preserving its declared boundary and dependencies
 3. **task-executor**: Individual task execution and structured response
-4. **integration-test-reviewer**: Review integration/E2E tests for skeleton compliance
+4. **integration-test-reviewer**: Check whether changed integration/E2E tests prove required behavior
 5. **security-reviewer**: Security compliance review against Design Doc and project coding standards after all tasks complete
 
 ### Document Creation Agents
@@ -305,6 +307,7 @@ Two additional rules:
 
    **Pass**: the orchestrator's judged `convergence` record to whichever agent carries it forward. Pass it unchanged; each field's readiness label travels with it.
    - **prd-creator** (when a PRD is created or updated): persists `outcome` to `Success Criteria` and user-authored `nonGoals` to `Out of Scope`; the PRD contains the user-selected requirements and boundaries while evaluation requests, speculative ideas, and unselected mechanisms remain only in active convergence context
+   - **document-reviewer**: For PRD review before approval, pass the same convergence record as `requirement_context`.
    - **technical-designer / technical-designer-frontend**: persists the same to the Design Doc's `Requirement Convergence` when no PRD exists, and always records the fields left `weak-but-explicit` there
    - **ui-spec-designer** (frontend/fullstack): receives the UI requirements and user-authored `nonGoals`; unselected candidates create no UI Spec content
      - When `prototype_path` is present, pass `prototype_reference_strength`: `binding` when implementation follows the prototype's rendering, or `reference` when only what the UI Spec records reaches implementation. Resolve it from what the user already stated about the prototype; ask only when neither reading is supported
@@ -315,7 +318,7 @@ Two additional rules:
    **Pass to codebase-analyzer**: exactly one governing source — the approved PRD path when one exists, otherwise the convergence record's requirements
    **Pass to technical-designer**: codebase-analyzer JSON output as additional context in the Design Doc creation prompt. Required downstream uses:
    - `focusAreas` → canonical disposition-target list for the Fact Disposition Table (one row per focusArea, carrying through `fact_id` and `evidence` verbatim)
-   - `simplifications` → each entry whose recorded condition holds reduces new implementation surface; an entry that would remove behavior a requirement specifies goes to requirement reopening. Pass the set unchanged
+   - `simplifications` → Apply reductions whose conditions hold within confirmed scope. Use Requirement reopening above for proposals that would drop requested behavior. Pass the set unchanged
    - `dataModel`, `dataTransformationPipelines`, `qualityAssurance` → Existing Codebase Analysis and Verification Strategy sections
 
    #### code-verifier → document-reviewer (Design Doc review)
@@ -341,7 +344,7 @@ Two additional rules:
 
    **Orchestrator verification**: Every path in `generatedFiles[]` exists on disk. An empty list is a valid generation result.
 
-   **Pass to work-planner**: generated paths. Work-planner assigns each skeleton to the earliest task where it becomes executable.
+   **Pass to work-planner and the Work Plan reviewer**: Use the same `generatedFiles[]` as `testSkeletons`, including on revisions. This lets the reviewer detect missing files and cases.
 3. **ADR Status Management**: After the user decision, invoke the owning technical designer in update mode to set each ADR status (Accepted/Rejected)
 
 ## Important Constraints

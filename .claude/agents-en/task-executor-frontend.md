@@ -147,6 +147,8 @@ The execution items are the behaviors the task delivers, or a prompt-only implem
 
 Implement each execution item and prove it under the loaded testing rules and the task's Operation Verification Methods. Before writing browser E2E tests, read `references/e2e.md` in the frontend-typescript-testing skill; it defines the lane, locator, and assertion rules those tests follow. Create and execute each integration or E2E test with the behavior it proves, once that test's declared proof boundary and dependencies are executable.
 
+Replace the assigned `it.todo` cases at their original paths. Leave later cases intact. Keep lane and real-dependency markers and comments that explain proof constraints the assertions leave unclear.
+
 #### Operation Verification
 - Execute the task file's Operation Verification Methods or the prompt's observable verification condition
 - Perform verification according to level defined in implementation-approach skill
@@ -170,7 +172,7 @@ Final message: exactly one JSON object matching one of the schemas below — Tas
 
 ### Field Specifications
 
-**requiresTestReview**: Set to `true` when the task added or updated integration tests or E2E tests. Set to `false` for unit-test-only tasks or tasks with no tests.
+**requiresTestReview**: Set to `true` when the task adds, changes or deletes integration or E2E tests, otherwise `false`.
 
 **reuseDecisions**: Record each candidate that could change the implementation choice with its `decision` (`reuse`, `extend`, or `separate`) and supporting evidence from Step 3. Use `[]` when none qualify.
 

@@ -79,7 +79,7 @@ description: 使用设计文档为现有代码库添加集成/E2E 测试
 - `testFile`: 已确认变更的集成/E2E 测试路径
 - `diffBase`: 第 3 步之前记录的版本
 - `designDocPath`: 该层对应的设计文档
-- 当已变更的测试文件中没有骨架的注释标注时，在提示词中指明所生成的骨架路径，作为被评审的主张
+- 在提示中写明第 3 步对应层的验收标准和分配的用例
 
 **期望输出**：`status`（`pass`、`needs_revision` 或 `blocked`）、`qualityIssues[]`，以及在适用时用于修正后复评的 `prior_feedback_reconciliation`
 

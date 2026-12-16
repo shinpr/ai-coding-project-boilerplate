@@ -92,9 +92,9 @@ Consumed Task Set 内の各タスクで必須：
 1. **EXECUTE**: task-executor を呼び出してタスク実装を実行（レイヤー横断 の場合は subagents-orchestration-guide の レイヤー別エージェントルーティング 参照）
 2. **実行結果で分岐**:
    - `status: "escalation_needed"` または `"blocked"` → subagents-orchestration-guideの「専門エージェントの結果の受理」を適用する
-   - `requiresTestReview` が `true` → **integration-test-reviewer** を実行。変更された統合/E2Eテストのパスを `testFile` として、`taskFiles: [現在のタスクファイルパス]`（レビュアーがタスクの Operation Verification Methods と Verification Focus を読めるようにする）、`diffBase: HEAD`（この時点でタスクの変更は未コミットのため HEAD がその差分の基点）を渡す。その後 `status` で分岐する
+   - `requiresTestReview` が `true` → **integration-test-reviewer** を実行。削除分を含む統合/E2Eテストの変更パスを `testFile` として、`taskFiles: [現在のタスクファイルパス]`（レビュアーがタスクの Operation Verification Methods と Verification Focus を読めるようにする）、`diffBase: HEAD`（この時点でタスクの変更は未コミットのため HEAD がその差分の基点）を渡す。その後 `status` で分岐する
      - `needs_revision` → レビュー対応を適用し、同じ`task_file`に、`apply`のquality-issueオブジェクト一式を`correction_findings`として逐語で加えてステップ1に戻る
-     - `blocked` → 現在のdiffから移動・リネームされたテストパスを解決し、その入力によってレビュー対象が変わる場合は再実行する。`requiresTestReview: true`にもかかわらず読み取り可能な変更テストが存在しない場合は、そのexecutor出力の欠陥を`correction_findings`としてステップ1に差し戻す。それ以外はレビューを未実行として`blockingReason`を記録し、次の適用可能なステップへ進む
+     - `blocked` → 現在のdiffから移動・リネームされたテストパスを解決し、その入力によってレビュー対象が変わる場合は再実行する。`requiresTestReview: true`にもかかわらずワーキングツリーと`diffBase`のどちらからも対象のテストを読み取れない場合は、そのexecutor出力の欠陥を`correction_findings`としてステップ1に差し戻す。それ以外はレビューを未実行として`blockingReason`を記録し、次の適用可能なステップへ進む
      - `pass` → 次の適用可能なステップへ
    - それ以外 → 次の適用可能なステップへ
 3. **QUALITY-FIX（Normalモード）**: 未追跡・削除・リネームを含む現在の未コミットのワークツリー全体に対して quality-fixer を呼び出す（レイヤー横断の場合は レイヤー別エージェントルーティング 参照）。現在の `task_file`、実装ステップの `runnableCheck`、および technical-spec またはリポジトリの規約が正となる品質コマンドを定めている場合は `qualityCommand` を渡す。その後レスポンスで分岐する:

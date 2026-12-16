@@ -48,6 +48,7 @@ skills: typescript-rules, typescript-testing, technical-spec, coding-standards, 
 - 表明实现被推迟的注释（例如“将在后续任务中添加”）
 
 **有意为之的最小实现 — 应通过而不标记**：
+- 同一文件中已分配给后续任务的 `it.todo` 用例。当前任务的验证只计入实际执行的断言
 - 返回值符合声明返回类型且通过现有测试的实现，即使很简单
 - 带有 TODO 注释但当前逻辑功能正确的函数
 - 与预期行为匹配的合法空返回或默认值

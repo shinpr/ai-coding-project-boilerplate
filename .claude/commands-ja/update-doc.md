@@ -107,7 +107,7 @@ prompt: |
   [ステップ3で確認した変更内容]
 
   指定された変更を反映するようドキュメントを更新する。
-  変更履歴エントリを追加する。
+  バージョンと変更履歴は、文書テンプレートまたはプロジェクトの規約で必要な場合のみ更新する。
 ```
 
 ### ステップ5: ドキュメントレビュー
@@ -140,14 +140,14 @@ prompt: |
   review_context: update
   target: [ステップ1のパス]（DesignDoc または PRD）
   targets: [[ステップ1のパス]]（ADRBatch のみ）
-  requirements_verbatim: [ステップ3の変更要求（原文）]（Design Docのみ）
+  requirements_verbatim: [ステップ3の変更要求（原文）]（Design DocまたはPRD）
   requirement_context: [Design Docを規定する承認済みPRDのパス。存在する場合]（Design Docのみ）
   verification_evidence: $CODE_VERIFICATION_OUTPUT（code-verifierを実行した場合のみ）
 
   注力ポイント:
   - 更新セクションとドキュメント全体の整合性
   - 変更による矛盾が発生していないこと
-  - 変更履歴の完全性
+  - 対象文書に適用される規約との整合性
 ```
 
 **出力を保存**: `$STEP_5_OUTPUT`

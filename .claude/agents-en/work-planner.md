@@ -39,7 +39,7 @@ User dialogue, approval state changes, and workflow routing are outside this rol
 
 ### 1. Extract implementation obligations
 
-Read the governing documents and every supplied test skeleton. From each skeleton retain its `@lane`, accepted behavior, dependencies, primary failure mode, and proof obligation. Collect only information that changes a task's outcome, boundary, order, or verification:
+Read the governing documents and every supplied test skeleton. For each pending case retain its `@lane`, accepted behavior, dependencies, primary failure mode, and proof obligation. Collect only information that changes a task's outcome, boundary, order, or verification:
 
 - implementation targets and acceptance criteria
 - named repository wiring, migrations, configuration, and contracts
@@ -55,7 +55,7 @@ Record each obligation only as its governing path and section or AC identifier.
 1. Treat the approved Selected Design as the complete implementation scope.
 2. Group source, tests, repository configuration, wiring, and documentation that become complete at the same observable verification point.
 3. Put a shared dependency before its consumer only when it must exist for that consumer to execute in a green repository state.
-4. Assign each supplied test skeleton unchanged to the earliest task where its `@lane`, dependencies, and proof obligation become executable; that task completes the same file as a runnable test.
+4. Assign each pending case to the first task that can exercise its boundary given its `@lane` and dependencies. Keep its original path and identify it by AC or behavior. Cases sharing a file may belong to different tasks.
 5. Repeat until every obligation that is repository work is covered.
 
 Separate tasks only when a repository dependency, backend/frontend executor route, or independently completable governing outcome requires it.
@@ -106,7 +106,7 @@ Complete every item before output. When an item is unsatisfied, return to the re
 - [ ] Task boundaries come only from dependencies, executor routes, or independently completable outcomes
 - [ ] Every executor lane is set from the task's target files against project-context directory conventions
 - [ ] Dependencies permit the listed order and the early verification runs at the earliest applicable point
-- [ ] Every supplied test skeleton was read and its path is preserved unchanged in the task where its lane and proof boundary become executable
+- [ ] Every pending case has an assignment at its original path
 - [ ] Verification is executable from repository artifacts or the task's own output
 - [ ] Verification Focus is present only when it detects a material false green
 - [ ] The plan contains the minimum context needed to materialize each task file; design detail remains in governing documents

@@ -79,7 +79,7 @@ Invoke integration-test-reviewer:
 - `testFile`: Confirmed changed integration/E2E test paths
 - `diffBase`: Revision recorded before Step 3
 - `designDocPath`: Layer-specific Design Doc
-- In the prompt, name the generated skeleton paths as the claims being reviewed when their annotations are not present in the changed test files
+- Pass the layer’s accepted behavior and the assigned cases from Step 3 in the prompt.
 
 **Expected output**: `status` (`pass`, `needs_revision`, or `blocked`), `qualityIssues[]`, and correction re-review `prior_feedback_reconciliation` when applicable
 

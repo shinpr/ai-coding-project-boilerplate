@@ -79,7 +79,7 @@ integration-test-reviewerを呼び出す:
 - `testFile`: 変更を確認した統合テスト/E2Eテストのパス
 - `diffBase`: Step 3の前に記録したリビジョン
 - `designDocPath`: 該当レイヤーのDesign Doc
-- 変更されたテストファイル内にスケルトンの注釈がない場合は、レビュー対象の主張として生成されたスケルトンのパスをプロンプトに記載する
+- Step 3で対象としたレイヤーの受入条件と担当ケースをプロンプトに含める
 
 **期待出力**: `status`（`pass`、`needs_revision`、`blocked`）、`qualityIssues[]`。修正後の再レビューでは、該当する場合に`prior_feedback_reconciliation`も返す。
 

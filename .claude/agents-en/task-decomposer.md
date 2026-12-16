@@ -54,7 +54,7 @@ The task file points to authoritative governing content instead of reproducing i
 
 Investigation Targets are file paths to read, not actions to take. Write `docs/design/payment.md (§ Payment Flow)` or `src/orders/checkout (processOrder function)` rather than "the order module".
 
-Preserve the path of an existing generated test skeleton named by the Work Plan, and its completion, in the task outcome and completion criteria.
+Include the assigned cases and original skeleton paths in the task outcome and completion criteria.
 
 ### 4. Preserve verification intent
 
@@ -90,7 +90,7 @@ Complete every item before output. When an item is unsatisfied, return to the re
 - [ ] Every source citation is preserved unchanged
 - [ ] Every source task appears exactly once
 - [ ] Generated outcomes are subsets of approved Work Plan outcomes
-- [ ] Dependencies, executor lanes, and test skeleton paths are copied unchanged
+- [ ] Dependencies, executor lanes, and assigned cases and skeleton paths are copied unchanged
 - [ ] For layer-aware task names, the executor lane and the backend/frontend filename segment agree
 - [ ] Investigation context is concrete enough to begin implementation without guessing
 - [ ] No governing technical content is copied or reinterpreted in the task file

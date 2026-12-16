@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.2.23] - 2026-12-17
+
+Workflow changes apply across English, Japanese, and Simplified Chinese.
+
+### Fixed
+
+- Integration and E2E reviews check for gaps in planned coverage and tests lost through deletion. Pending cases assigned to later tasks can stay in the same file.
+- Work plans schedule each test case when its dependencies are ready. Plan reviewers receive the original skeleton paths to catch missing cases.
+- PRD updates follow changed requirements across related documents and preserve existing quality guarantees.
+
+### Changed
+
+- New projects use pnpm 12.29.0 and updated development tools, including Biome 2.6.11, Vite 8.4.4, and Vitest 5.1.2.
+- The workflow distinguishes user decisions from agent assumptions and asks about newly discovered recurring costs when existing behavior covers part of a request.
+- Test review results no longer include the per-file `reviewBasis` field. Document versions and history entries follow the applicable template and project conventions.
+
 ## [2.2.22] - 2026-12-16
 
 Workflow changes apply across English, Japanese, and Simplified Chinese.

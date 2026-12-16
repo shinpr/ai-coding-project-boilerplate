@@ -32,15 +32,7 @@ Judgment rules per field: [references/criteria.md](references/criteria.md).
 
 Use the available scope and cost evidence for both elicitation and judgment, then ask only for product choices that the repository cannot answer. Build `requirements[]` and the exclusion hearing from capabilities the user requested; an adjacent capability noticed during analysis stays out of both, so the user need not reject a capability they did not request. Repeat scope and cost analysis only when an answer changes the analysis target or required scope evidence.
 
-Register these steps before starting and record each step's evidence as it completes:
-
-| Step | Action | Completion evidence |
-|------|--------|---------------------|
-| 1 | State the available scope facts, then separately what they imply for the requirement | Facts listed with their analysis evidence |
-| 2 | Ask about the fields below `ready`, at most two questions per message | One question per field below `ready` |
-| 3 | Record each answer as that field's value | The value is the option the user explicitly selected or the wording the user supplied |
-| 4 | Re-ask once when a recorded value still fails its pass condition, then mark the field `weak-but-explicit` when the user agrees to leave the second answer as it stands | Two recorded answers, or the user's agreement to stop |
-| 5 | Judge each field against its pass condition and finalize the completed record | A convergence record with every field labeled |
+Present observed facts with their sources separately from working assumptions. When redesign scope affects the outcome, distinguish what must stay from what may change. Ask once per open user decision, grouping related fields. Record the user's selection or own words. Clarify an insufficient answer once. Only the user's agreement to leave it unresolved permits `weak-but-explicit`. Reassess each field before proceeding.
 
 ## Storage Protocol
 
