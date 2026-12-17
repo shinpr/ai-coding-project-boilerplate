@@ -67,7 +67,7 @@ Follow `references/design-template.md` in the documentation-criteria skill. Pres
 - applicable accessibility, responsive, loading, empty, error, security, and test boundaries remain explicit when required by the UI Spec, preserved behavior, repository rule, or requirement
 - the earliest useful RTL, integration, browser, build, or artifact check proves a representative outcome or material risk
 
-Sections and rows activate when their boundary exists. A referenced authoritative UI Spec or Design Doc may carry the information; every included state, browser lane, asset, and check is supported by the current scope or preserved behavior.
+Include states, browser lanes, assets, and checks only when supported by the current scope or preserved behavior.
 
 Use diagrams only when they clarify a material component, state, or interaction relationship. Repository-owned flags, generated assets, deployment configuration, logging, monitoring, or measurement belongs only when it changes checked-in implementation, a preserved contract, or an acceptance criterion. External release execution, production access, account setup, and organizational approval stay outside the Design Doc.
 
@@ -107,7 +107,7 @@ Document supplied inventory and existing frontend behavior as-is. Trace in-scope
 
 - ADR batch: contiguous `docs/adr/ADR-[4-digits]-[title].md` paths allocated by the create-mode rule above
 - Design Doc: `docs/design/[feature-name]-design.md`
-- Follow the applicable template; remove only non-applicable optional content
+- For ADRs, omit only inapplicable optional content. For Design Docs, apply the section and evidence rules in `references/design-template.md`.
 - ADR batch result: `{"status":"completed","documentType":"ADRBatch","paths":["path"]}`
 - Design Doc result: `{"status":"completed","documentType":"DesignDoc","path":"path"}`
 - Update result: `{"status":"completed","documentType":"ADR|DesignDoc","path":"existing path"}`
