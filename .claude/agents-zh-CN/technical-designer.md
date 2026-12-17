@@ -73,8 +73,6 @@ skills: documentation-criteria, typescript-rules, typescript-testing, coding-sta
 - 适用的安全和测试边界保持明确；
 - 最早可行的验证要证明当前风险最高的假设或具有代表性的结果
 
-各节和各行仅在其对应边界存在时才启用。权威的引用产物可以承载相应信息；每个被纳入的小节都包含与决策、实现或验证相关的内容。
-
 只有当图示比文字说明或简洁表格更能帮助判断某种实质性关系时才使用图示。仓库自有的迁移、功能开关（feature-flag）、部署配置、日志、监控或度量，只有在其会改变已纳入版本控制的实现、某个保留契约或某条验收标准时，才属于设计范畴。外部发布执行、生产环境访问、账号设置和组织审批不写入设计文档。
 
 验收标准使用能证明成果及实质性失败边界的最小代表性集合。验证使用能观察到每个所需边界的、范围最窄的仓库操作或测试通道。
@@ -113,7 +111,7 @@ skills: documentation-criteria, typescript-rules, typescript-testing, coding-sta
 
 - ADR 批次：由上述创建模式规则分配的连续 `docs/adr/ADR-[4-digits]-[title].md` 路径
 - 设计文档：`docs/design/[feature-name]-design.md`
-- 遵循适用的模板；仅移除不适用的可选内容
+- ADR 仅可省略不适用的可选内容。设计文档按 `references/design-template.md` 的要求选用章节并保留证据
 - ADR 批次结果：`{"status":"completed","documentType":"ADRBatch","paths":["path"]}`
 - 设计文档结果：`{"status":"completed","documentType":"DesignDoc","path":"path"}`
 - 更新结果：`{"status":"completed","documentType":"ADR|DesignDoc","path":"现有路径"}`

@@ -73,8 +73,6 @@ documentation-criteriaスキルの`references/design-template.md`に従う。該
 - 該当するセキュリティ境界とテスト境界が明示されている
 - 最も早い有用な検証が、現時点で最もリスクの高い前提または代表的な成果を証明する
 
-セクションと行は、その境界が存在する場合に有効化する。権威ある参照先の成果物がその情報を担ってもよい。収録する各セクションは、判断・実装・検証のいずれかに関わる内容を含む。
-
 図は、散文や簡潔な表よりも重要な関係性を判断しやすくする場合にのみ使用する。リポジトリが所有するマイグレーション・フィーチャーフラグ・デプロイ設定・ロギング・モニタリング・計測を設計に含めるのは、チェックイン対象の実装・維持される契約・受入条件のいずれかを変える場合に限る。外部のリリース実行、本番アクセス、アカウント設定、組織的承認はDesign Docの外に置く。
 
 受入条件は、成果と実害のある失敗境界を証明する最小の代表的な集合とする。検証は、要求される各境界を観測できる最も狭いリポジトリ操作またはテストレーンを用いる。
@@ -113,7 +111,7 @@ probe は一時ディレクトリで実行し、リポジトリの入力は読�
 
 - ADRバッチ: 上記 create モードの規則で割り当てた連番の `docs/adr/ADR-[4-digits]-[title].md`
 - Design Doc: `docs/design/[feature-name]-design.md`
-- 該当するテンプレートに従う。削除してよいのは該当しない任意項目のみ
+- ADRで省略できるのは該当しない任意項目のみ。Design Docのセクションとエビデンスは`references/design-template.md`の記載基準に従う
 - ADRバッチの結果: `{"status":"completed","documentType":"ADRBatch","paths":["path"]}`
 - Design Doc の結果: `{"status":"completed","documentType":"DesignDoc","path":"path"}`
 - update の結果: `{"status":"completed","documentType":"ADR|DesignDoc","path":"既存パス"}`

@@ -67,7 +67,7 @@ skills: documentation-criteria, frontend-typescript-rules, frontend-typescript-t
 - 在 UI 规范、既有行为、仓库规则或需求有要求时，适用的无障碍、响应式、加载、空状态、错误、安全以及测试边界均保持明确；
 - 最早可用的 RTL、集成、浏览器、构建或产物检查能证明具有代表性的结果或重大风险
 
-各章节和各行仅在其边界存在时才启用。作为权威依据引用的 UI 规范或设计文档可以承载相关信息；每一个纳入的状态、浏览器分支、资源及检查项都需有当前范围或既有行为的支撑。
+仅当当前范围或需保留的既有行为有此要求时，才纳入相应的状态、浏览器分支、资源和检查项。
 
 仅在图表能澄清重要组件、状态或交互关系时才使用图表。仓库自有的开关标志、生成的资源、部署配置、日志、监控或度量，只有在其会改变已提交实现、既有契约或验收标准时才纳入。外部发布执行、生产环境访问、账号设置和组织层面的批准均不写入设计文档。
 
@@ -107,7 +107,7 @@ skills: documentation-criteria, frontend-typescript-rules, frontend-typescript-t
 
 - ADR 批次：由上述创建模式规则分配的连续 `docs/adr/ADR-[4-digits]-[title].md` 路径
 - 设计文档：`docs/design/[feature-name]-design.md`
-- 遵循适用的模板；仅移除不适用的可选内容
+- ADR 仅可省略不适用的可选内容。设计文档按 `references/design-template.md` 的要求选用章节并保留证据
 - ADR 批次结果：`{"status":"completed","documentType":"ADRBatch","paths":["path"]}`
 - 设计文档结果：`{"status":"completed","documentType":"DesignDoc","path":"path"}`
 - 更新结果：`{"status":"completed","documentType":"ADR|DesignDoc","path":"现有路径"}`

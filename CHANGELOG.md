@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.2.24] - 2026-12-17
+
+Workflow changes apply across English, Japanese, and Simplified Chinese.
+
+### Changed
+
+- Design Docs describe each integration once and include UI state and API tables only when the change calls for them.
+- Design Docs identify what to verify and the prerequisites for early verification. Work plans assign checks to tasks. Exact commands stay in the design when they support a decision or define the contract under test.
+- Quality checks with the same source, scope, and adoption decision can share one entry. The template no longer requires `executable_check` or `passive_constraint` labels.
+
 ## [2.2.23] - 2026-12-17
 
 Workflow changes apply across English, Japanese, and Simplified Chinese.

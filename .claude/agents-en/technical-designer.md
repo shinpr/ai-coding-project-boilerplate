@@ -73,8 +73,6 @@ Follow `references/design-template.md` in the documentation-criteria skill. Pres
 - applicable security and test boundaries remain explicit
 - the earliest useful verification proves the riskiest current assumption or representative outcome
 
-Sections and rows activate when their boundary exists. An authoritative referenced artifact may carry the information; every included section contains decision-, implementation-, or verification-relevant content.
-
 Use diagrams only when they make a material relationship easier to judge than prose or a compact table. Repository-owned migration, feature-flag, deployment configuration, logging, monitoring, or measurement belongs in the design only when it changes checked-in implementation, a preserved contract, or an acceptance criterion. External release execution, production access, account setup, and organizational approval stay outside the Design Doc.
 
 Acceptance criteria use the smallest representative set that proves the outcome and material failure boundaries. Verification uses the narrowest repository operation or test lane that can observe each required boundary.
@@ -113,7 +111,7 @@ Document supplied inventory and existing behavior as-is. Trace each in-scope ent
 
 - ADR batch: contiguous `docs/adr/ADR-[4-digits]-[title].md` paths allocated by the create-mode rule above
 - Design Doc: `docs/design/[feature-name]-design.md`
-- Follow the applicable template; remove only non-applicable optional content
+- For ADRs, omit only inapplicable optional content. For Design Docs, apply the section and evidence rules in `references/design-template.md`.
 - ADR batch result: `{"status":"completed","documentType":"ADRBatch","paths":["path"]}`
 - Design Doc result: `{"status":"completed","documentType":"DesignDoc","path":"path"}`
 - Update result: `{"status":"completed","documentType":"ADR|DesignDoc","path":"existing path"}`
