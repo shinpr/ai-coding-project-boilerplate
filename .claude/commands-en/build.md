@@ -124,9 +124,10 @@ Before invoking post-implementation reviewers, run the Lite Mode Final Quality R
 
 Resolve the Work Plan's readable Design Doc; missing input blocks review.
 
-Invoke the code-reviewer calls for the subagents-orchestration-guide Post-Implementation Review Units and, in Normal Mode, security-reviewer, then await all:
+Invoke the code-reviewer calls for the subagents-orchestration-guide Post-Implementation Review Units and, in Normal Mode, security-reviewer and scope-reviewer, then await all:
 - code-reviewer (subagent_type: "code-reviewer") → one call per review unit with the resolved `governingDocuments`, the unit's changed files as `implementationFiles`, the unit's tasks as task scope, and the Work Plan path
 - security-reviewer (subagent_type: "security-reviewer") → review the completed implementation against the same `governingDocuments` and the actual files changed by completed tasks as `implementationFiles`
+- scope-reviewer (subagent_type: "scope-reviewer") → one call with the whole-change inputs in Post-Implementation Review Units
 
 Apply subagents-orchestration-guide's Post-Implementation Review status-routing and fix/re-run rules. Present the unified report; proceed to Final Cleanup after the complete review set reaches Review Resolution convergence.
 

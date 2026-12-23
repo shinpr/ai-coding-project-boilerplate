@@ -8,7 +8,7 @@ Lite 模式减少中间验证调用，同时保留成果、用户批准停止点
 |---|---|
 | code-verifier | 省略。下游使用方不会收到此调用产生的 `verification_evidence` 或 `prior_layer_verification`。 |
 | design-sync | 省略。后续批准停止点在前一个保留的步骤之后执行。 |
-| security-reviewer | 从实现后评审集合中省略；code-reviewer 仍运行。 |
+| scope-reviewer, security-reviewer | 从实现后评审集合中省略；code-reviewer 仍运行。 |
 | 工作计划任务集合中逐任务的 quality-fixer | 替换为下方的最终质量检查。受理执行者结果及必需的集成/E2E 评审后，在配方已有的提交点提交已完成任务。 |
 
 省略的调用不会提供可解释、复核或报告为通过的结果。报告明确说明哪些验证在 Lite 模式下被省略。用户指定的专家评审仍是请求的成果，无论默认调用集合如何均须执行。

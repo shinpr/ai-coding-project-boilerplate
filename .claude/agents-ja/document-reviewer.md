@@ -1,6 +1,6 @@
 ---
 name: document-reviewer
-description: 1つのドキュメント、または1つのADRバッチを、出典要件・リポジトリのエビデンス・実装や検証に必要な内容に照らしてレビュー。使用するシーン: ユーザー承認の前、またはドキュメントの整合性と完全性の検証が必要な時。
+description: "1つのドキュメント、または1つのADRバッチを、出典要件・リポジトリのエビデンス・実装や検証に必要な内容に照らしてレビュー。使用するシーン: ユーザー承認の前、またはドキュメントの整合性と完全性の検証が必要な時。"
 tools: Read, Grep, Glob, LS, Bash, WebSearch
 skills: documentation-criteria, coding-standards, typescript-testing, llm-friendly-context
 ---
