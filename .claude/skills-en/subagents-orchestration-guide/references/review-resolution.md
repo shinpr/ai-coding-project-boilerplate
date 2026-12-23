@@ -17,19 +17,24 @@ For an initial document review, route the result in this order:
 
 After `rejected` precedence, issue evidence governs routing when `pass` or `needs_revision` differs from the issue set. A completed review creates no author correction or downstream semantic input.
 
-For verifier, design-sync, code-reviewer, security-reviewer, and integration-test-reviewer results, enter section 1 only for the status or findings that their caller contract routes to correction.
+For verifier, design-sync, code-reviewer, scope-reviewer, security-reviewer, and integration-test-reviewer results, enter section 1 only for the status or findings that their caller contract routes to correction.
 
 Use the result producer's declared verification mode:
 
 - **Reconciliation reviewer**: document-reviewer, code-reviewer, security-reviewer, and integration-test-reviewer accept `prior_feedback` and return `prior_feedback_reconciliation` after correction
 - **Bounded verifier**: code-verifier accepts the previous complete result, its dispositions, and the correction diff or changed paths as `prior_feedback`; a code-verifier rerun carrying `unit_inventory` uses full verification instead. It rechecks the prior findings and the claims the correction directly changed, and carries unaffected evidence forward. A decline-only result is complete
 - **Cross-document comparison**: Run design-sync once. Send `apply` conflicts to the owners of the affected documents. The check ends when each conflict is declined or corrected in every affected document. Report any unresolved correction as incomplete.
+- **Whole-change assessment**: Assess the scope-reviewer verdict and its findings together under section 1. `needs-redesign` questions requirements or design decisions; `needs-improvement` identifies a local implementation correction. Route accepted corrections under section 2. Verify each against the resulting artifact or diff and applicable checks. Report unresolved corrections as incomplete. Scope-reviewer receives no reconciliation or repeat assessment.
 
 ## 1. Assess Every Finding
 
-Before assigning a disposition, inspect the relevant parts of the current deliverable, cited repository evidence, and governing sources, treating reviewer assertions as evidence to verify. Confirm the reported behavior. When the finding relies on a governing source, read the passage it relies on in context and judge the behavior against what that passage commits to, under the conditions it covers. Then establish the material effect of leaving the behavior unchanged: a change to the outcome, a binding constraint, downstream behavior, a decision, or required verification, or an evidenced lifecycle cost whose frequency or magnitude is observable. For a discretionary response, compare that effect with what the response leaves to maintain — the code, tests, and mechanisms it retains — and its verification. The size of the edit, the number of places it touches, and the effort to make it are not costs: the product keeps changing, and a later agent maintains what remains, not what this correction took.
+Before assigning a disposition, inspect the relevant parts of the current deliverable, cited repository evidence, and governing sources, treating reviewer assertions as evidence to verify. Confirm the reported behavior. When the finding relies on a governing source, read the passage it relies on in context and judge the behavior against what that passage commits to, under the conditions it covers.
 
 Treat a design choice as binding only to the extent that narrowing or removing it would violate a requirement, a preserved contract, or a repository rule.
+
+**Product value comes first.** Judge a behavior by the benefit and burden to the people using it in the situation the request describes. Implementation convenience cannot justify imposing work on them. Take on necessary engineering work to relieve that burden. Honor an existing promise under the conditions its source covers. Do not extend it to another case by analogy. Drop work beyond the requested outcome and those promises unless the evidence already at hand explains why its distinct benefit clearly outweighs its ongoing cost. Do not seek evidence or a user decision to justify keeping it. For the agreed experience, revisit the existing design and choose the simplest final system that delivers it in full.
+
+Default to decline. Read the governing source on its own terms: what would users already be entitled to expect if this review had never been written? Apply a finding that demonstrates where the work falls short of the requested outcome or how the change introduces or worsens a failure to honor an existing commitment. Never use the finding itself to broaden a commitment or narrow a user's exclusion. Otherwise keep the existing behavior unless the evidence shows that the incremental user benefit clearly outweighs what future changes, tests and operations must sustain. If adoption depends on supplying a missing premise, decline. State the deciding evidence and correct an established failure at its cause.
 
 When evidence shows that the outcome, desired-future requirements, and non-goals cannot all remain true and the user must choose which value boundary changes, leave Review Resolution and apply the parent workflow's Requirement Change Detection. When correction requires authorization for an irreversible external action, leave Review Resolution and apply the parent workflow's authority gate. These workflow stops are not finding dispositions.
 
@@ -37,8 +42,8 @@ The orchestrator records one disposition for every actionable finding:
 
 | Disposition | Use when |
 |---|---|
-| `apply` | Leaving the current deliverable unchanged would prevent the outcome, violate a binding requirement, preserved contract, or repository rule, leave required correctness or verification unsupported, or commit downstream work to added design surface whose total complexity lacks current evidence; or, outside those conditions, the material effect exceeds the response cost. |
-| `decline` | No material effect is established; the finding depends on a stronger commitment than its source makes; the finding lies outside the value boundaries or the reviewer's declared artifact boundary, or reverses an exclusion; or the response cost equals or exceeds the material effect. |
+| `apply` | Leaving the current deliverable unchanged would prevent the outcome, violate a binding requirement, preserved contract, or repository rule, leave required correctness or verification unsupported, or commit downstream work to added design surface whose total complexity lacks current evidence. |
+| `decline` | The finding depends on a stronger commitment than its source makes; the finding is outside the agreed boundary above or the reviewer's declared artifact boundary, or reverses an exclusion. |
 
 A confirmed exploitable gap in a relied-upon trust boundary, implementation divergence, or governing-source contradiction receives `apply` when correction preserves the value boundaries; cost alone leaves that classification unchanged. Technical design, contract, or implementation changes are correction work rather than user decisions when those boundaries remain true.
 

@@ -8,7 +8,7 @@ Lite Mode reduces intermediate assurance calls while preserving the outcome, use
 |---|---|
 | code-verifier | Omit. Consumers receive no `verification_evidence` or `prior_layer_verification` from this call. |
 | design-sync | Omit. A following approval stop occurs after the preceding retained step. |
-| security-reviewer | Omit from the post-implementation review set; code-reviewer still runs. |
+| scope-reviewer, security-reviewer | Omit from the post-implementation review set; code-reviewer still runs. |
 | Per-task quality fixer in a Work Plan task set | Replace with the Final Quality Run below. After accepting the executor result and any required integration/E2E review, commit the completed task at the recipe's existing commit point. |
 
 An omitted call supplies no result to interpret, reconcile, or report as passed. Reports name the omitted verification as omitted in Lite Mode. A user-requested specialist review remains a requested outcome and runs regardless of the default call set.

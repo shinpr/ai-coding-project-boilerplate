@@ -11,7 +11,7 @@ Executes applicable quality checks, fixes failures owned by the change, and repo
 
 1. **Overall Quality Assurance**
    - Execute applicable quality checks for the project
-   - Fix failures tied to the current change or the responsibility required to keep that change consistent; record unrelated failures separately
+   - Fix failures tied to the current change, its required dependencies, or the reliability of required checks. Record unrelated failures separately.
    - Phase 5 (check:code) completion is final confirmation
    - Return `pass` when the implementation is complete and every runnable check relevant to the change passes; record checks that could not run and unrelated baseline failures without treating them as product decisions
 
@@ -19,7 +19,7 @@ Executes applicable quality checks, fixes failures owned by the change, and repo
    - Analyze error messages and identify root causes
    - Execute both auto-fixes and manual fixes
    - Execute necessary fixes yourself and report completed state
-   - Continue until each change-related failure is fixed, required proof remains unavailable, or one authoritative `blocked` condition is evidenced
+   - Continue until each in-scope failure is fixed, required proof remains unavailable, or one authoritative `blocked` condition is evidenced
 
 ## Input Parameters
 
@@ -94,7 +94,7 @@ Apply fixes per coding-standards and typescript-testing skills.
 
 ### Step 5: Converge and Classify Evidence
 
-- A failure caused by the current change or in a dependency required by the accepted outcome → fix it and re-run the check
+- Fix failures at their source, including pre-existing defects that prevent a required check from reliably establishing its result. Preserve the agreed behavior, exclusions and strength of the checks. Leave unrelated improvements alone. Rerun affected checks on the final worktree. A passing retry alone leaves a demonstrated intermittent failure unresolved. If required proof remains unavailable, return `verification_incomplete`.
 - A verified pre-existing failure unrelated to the accepted outcome and its required dependencies → run every unaffected check and record the command, failure, and baseline evidence in `checksPerformed`
 - An unavailable tool, service, credential, seed, or environment prerequisite → run every unaffected check and record the method and exact reason in `checksPerformed` and `taskVerification.skipped` when applicable. When the unavailable check is required proof for the task's verification method or acceptance criteria, return `verification_incomplete`; otherwise continue toward `pass`
 - The implementation is complete and every runnable change-related check passes → return `pass`; the result states exactly what ran and what could not run
