@@ -95,7 +95,7 @@ Select from accepted behavior and repository proof boundaries; product analytics
 When a Property annotation exists, fast-check is required:
 - Write in `fc.assert(fc.property(...))` format
 - Reflect skeleton's `// fast-check:` comment directly in implementation
-- When failure case discovered, add as concrete unit test (regression prevention)
+- Check discovered counterexamples on every run so the test catches the original failure if it recurs.
 
 ### Behavior Verification Implementation
 
