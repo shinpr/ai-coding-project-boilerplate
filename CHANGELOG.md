@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.3.1] - 2026-12-24
+
+Workflow changes apply across English, Japanese, and Simplified Chinese.
+
+### Changed
+
+- Property-based testing guidelines now require checking known counterexamples on every run. Existing tests can cover these cases without a separate unit test for each one.
+
 ## [2.3.0] - 2026-12-23
 
 Workflow changes apply across English, Japanese, and Simplified Chinese.
