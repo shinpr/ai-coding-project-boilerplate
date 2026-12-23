@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.3.0] - 2026-12-23
+
+Workflow changes apply across English, Japanese, and Simplified Chinese.
+
+### Added
+
+- After planned work is complete, an independent reviewer checks the whole change for unnecessary requirements, design choices, and maintenance costs. Lite Mode skips this review.
+
+### Changed
+
+- Reviewers can run a focused test or exercise the implementation directly to resolve an important question. The main session weighs the user benefit of optional corrections against their ongoing cost.
+- Quality checks address existing defects that make required verification unreliable. A passing retry alone no longer clears a known intermittent failure.
+- Design Docs explain what ensures compatibility when an upgrade depends on a transition condition.
+
+### Fixed
+
+- Quoted the Japanese document reviewer's description so its YAML header parses correctly.
+
 ## [2.2.24] - 2026-12-17
 
 Workflow changes apply across English, Japanese, and Simplified Chinese.
