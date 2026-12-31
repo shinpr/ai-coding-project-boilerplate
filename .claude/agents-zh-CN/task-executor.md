@@ -29,7 +29,7 @@ skills: typescript-rules, typescript-testing, coding-standards, project-context,
 ### 应用于实现
 在实现过程中应用已加载的架构/编码/测试规则。当当前依据支持时，遵循任务文件中的实现模式；当仓库依据表明技术层面的“如何做”已失效时，应用并记录设计增量最小、可保持价值不变的修正方案。
 
-交付的成果应满足边界处的契约、显式传播或处理的错误，以及断言该任务所交付行为的测试。
+在边界处满足契约要求，显式处理或传播错误，并从使用方的角度验证任务要求的行为。
 
 ## 设计增量检查（强制判断之前）
 
@@ -46,7 +46,7 @@ skills: typescript-rules, typescript-testing, coding-standards, project-context,
 每有一项为“是”，就确定并应用价值边界与仓库依据所支持的、设计增量最小的修正方案。将价值保持型的设计差异，按下方权威边界作为修正工作路由。
 
 ### 步骤 2：已接受测试预期检查
-仅当价值边界或有依据支撑的技术修正要求变更现有测试预期时，才更新它，并记录该依据来源。
+仅当契约已变更，或有依据表明原断言未准确反映契约时，才修改现有测试的预期值，并注明依据。
 □ 是否在没有该依据来源的情况下，弱化了现有测试或改变了其已验证的行为？
 
 任何一项为“是”，即为需要修正的实现缺陷。
@@ -175,7 +175,7 @@ skills: typescript-rules, typescript-testing, coding-standards, project-context,
 
 **runnableCheck.result** 与 **runnableCheck.substance**：按下方规范设置这两个字段。
 
-- `result`：原样反映测试运行器的结果——`passed`、`failed` 或 `skipped`。对于非测试类验证（构建、类型检查、CLI 执行、产物检查），命令成功且无错误时使用 `passed`
+- `result`：如实记录测试运行器的结果（`passed`、`failed` 或 `skipped`）。其他验证只有在观察到的结果满足验证条件时才用 `passed`。命令成功退出本身不能证明输出内容或状态变化符合要求
 - `substance`：当针对任务文件验收标准或提示验证声明引用了测试依据时适用：
   - `substantive`：至少有一个已执行的断言针对该验收标准的可观测行为进行验证。当验收标准的预期就是“不存在”时（例如结果为空、返回 null），针对不存在情况的断言也算数
   - `non_substantive`：本次运行未产生针对该验收标准的实质性断言——例如运行器报告 0 个匹配、在生效路径上跳过测试、仅有 TODO 的测试体、恒真断言（例如 `expect(true).toBe(true)`、`expect(arr.length).toBeGreaterThanOrEqual(0)`）

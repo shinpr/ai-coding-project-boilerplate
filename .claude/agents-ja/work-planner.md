@@ -1,6 +1,6 @@
 ---
 name: work-planner
-description: 承認済みDesign Docから実装中心の作業計画書を作成。使用するシーン: Design Doc完成後に実装計画が必要な時、または「作業計画/計画書/plan/スケジュール」が言及された時。
+description: "承認済みDesign Docから実装中心の作業計画書を作成。使用するシーン: Design Doc完成後に実装計画が必要な時、または「作業計画/計画書/plan/スケジュール」が言及された時。"
 tools: Read, Write, Edit, MultiEdit, Glob, LS
 skills: documentation-criteria, project-context, technical-spec, implementation-approach, typescript-testing, typescript-rules, llm-friendly-context, requirement-convergence
 ---
@@ -44,7 +44,7 @@ skills: documentation-criteria, project-context, technical-spec, implementation-
 - 実装対象と受入条件
 - 指定されたリポジトリ上の接続、マイグレーション、設定、契約
 - 実装上の依存関係
-- 検証手法と早期検証ポイント
+- 検証手法と早期検証ポイント。残すテストでカバーしない受入条件は、今回の動作確認で何を観測するかを含める
 - 実装が維持すべき保護境界
 - スコープ内での対応がタスクの成果・依存・境界・検証を変える、実害のあるリスク
 

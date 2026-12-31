@@ -51,9 +51,11 @@ Invoke acceptance-test-generator once per Design Doc:
 - `description`: "Generate test skeletons for [layer/name]"
 - `prompt`: "Generate test skeletons from Design Doc at [path]." + When a UI Spec exists: "UI Spec at [ui-spec path] is available as additional context."
 
-**Expected output per invocation**: `generatedFiles[]` containing the emitted skeleton paths. An empty list means no additional integration/E2E proof is required for that Design Doc.
+**Expected output per invocation**: `generatedFiles[]` containing the emitted skeleton paths. An empty list means no integration/E2E cases need to be added or revised.
 
-When every result is empty, report that no additional integration/E2E proof artifact is required and finish.
+When all selections are valid and empty, finish without test changes. Missing prerequisites prevent selection.
+
+At any step, including QA or retry, stop if a valid test exposes a product defect. Keep the failing check and report the command, observed result and violated contract before any further repair or commit. This is a failed check, not `verification_incomplete`.
 
 ### Step 3: Test Implementation
 
@@ -61,7 +63,7 @@ For each layer with generated skeletons, record the current `HEAD` as `diffBase`
 - Backend or single-layer backend → `subagent_type`: "task-executor"
 - Frontend → `subagent_type`: "task-executor-frontend"
 - `description`: "Implement integration tests"
-- `direct_scope`: Implement every test defined by the layer-specific generated skeletons
+- `direct_scope`: Implement the assigned cases. Changes are limited to tests and their required harness.
 - `governing_sources`: Layer-specific Design Doc, applicable UI Spec, and generated skeleton paths
 - `observable_verification`: Execute the implemented tests and verify every skeleton claim at its declared boundary
 
@@ -121,8 +123,7 @@ Append the following block to every subagent prompt invoked from this recipe:
 
 ```
 Scope boundary for subagents:
-Deliver the accepted test proof consistently across the repository responsibility that owns it.
-Treat referenced paths as investigation starting points and include supporting test-harness files when the same proof requires them.
+Change only tests and the harness they require. If a product defect prevents passing within scope, preserve the test and report the command, observed result and violated contract through your role's escalation path.
 Keep governing artifacts read-only.
 Return to Requirement Change Detection when the outcome, desired-future requirements, and non-goals cannot all remain true; request authorization when an irreversible external action is required.
 ```

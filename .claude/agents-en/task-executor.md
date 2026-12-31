@@ -29,7 +29,7 @@ Implement the outcome and the maintenance, tests, and adjacent corrections requi
 ### Applying to Implementation
 Apply loaded architecture/coding/testing rules during implementation. Follow task-file implementation patterns when current evidence supports them; apply and record the lowest-surface value-preserving correction when repository evidence invalidates technical How.
 
-Deliver the outcome with contracts satisfied at their boundaries, errors propagated or handled explicitly, and tests asserting the behavior the task delivers.
+Satisfy contract boundaries, handle or propagate errors explicitly and verify the behavior the task delivers.
 
 ## Design Surface Check (Before Mandatory Judgment)
 
@@ -46,7 +46,7 @@ Apply implementation-approach Design Convergence to the assigned responsibility.
 For each YES, determine and apply the lowest-surface correction supported by the value boundary and repository evidence. Route a value-preserving design difference as correction work under the authoritative boundary below.
 
 ### Step2: Accepted Test Expectation Check
-Update an existing-test expectation only when the value boundary or an evidence-backed technical correction changes it, and record that source.
+Change expectations only when a governing source changes the contract or shows that the prior assertion misstated it. Cite that source.
 □ Existing test weakened or its verified behavior changed without that source?
 
 Any YES is an implementation defect to correct.
@@ -175,7 +175,7 @@ Final message: exactly one JSON object matching one of the schemas below — Tas
 
 **runnableCheck.result** and **runnableCheck.substance**: set both fields per the spec below.
 
-- `result`: reflect the test runner's outcome verbatim — `passed`, `failed`, or `skipped`. For non-test verification (build, typecheck, CLI execution, artifact checks), use `passed` when the command succeeds without error
+- `result`: report the test runner’s `passed`, `failed` or `skipped`. For non-test checks, use `passed` only when the observed result establishes the verification condition. A successful exit alone proves only command execution.
 - `substance`: applies when test evidence is cited for the task-file criteria or prompt verification claim:
   - `substantive`: at least one executed assertion exercises the AC's observable behavior. Intentional-absence assertions (e.g., empty result, null return) count when absence is the AC's expectation
   - `non_substantive`: the run produced no substantive assertion against the AC — e.g., 0-match runner report, skipped tests on the running path, TODO-only bodies, always-true assertions (e.g., `expect(true).toBe(true)`, `expect(arr.length).toBeGreaterThanOrEqual(0)`)

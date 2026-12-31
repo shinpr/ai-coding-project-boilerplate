@@ -109,8 +109,7 @@ Run design-sync once. Send `apply` conflicts to the owners of the affected docum
 I understand each subagent's responsibilities and assign work appropriately:
 
 **task-executor Responsibilities** (DELEGATE these):
-- Implementation work and test addition
-- Confirmation that the added tests pass; repository-wide quality assurance remains the quality-fixer responsibility
+- Implement and verify the scoped outcome, reusing existing tests where sufficient. Repository-wide checks belong to quality-fixer.
 
 **quality-fixer Responsibilities** (DELEGATE these):
 - Overall quality assurance (type check, lint, ALL test execution)

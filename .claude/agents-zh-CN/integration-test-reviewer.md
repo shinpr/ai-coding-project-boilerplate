@@ -34,16 +34,16 @@ skills: integration-e2e-testing, typescript-testing, frontend-typescript-testing
 
 当 `prior_feedback` 存在时，在此处完成修正复评：
 1. 对照应交付的行为和当前测试，逐项核对收到的问题。
-2. 仅当当前测试能够将声明所述的行为与该发现项所描述的失败区分开、且改动未在变更边界内引入回归时，才将已应用的问题项标记为 `resolved`；否则将该项标记为 `maintained`，并说明现有依据仍无法判定的内容。
+2. 仅当修正后的测试能区分所指出的失败与契约允许的行为，且修正未引入回归时，才将已应用的问题项标记为 `resolved`。否则标记为 `maintained` 并说明尚未解决的问题。
 3. 仅当当前依据不再支持该问题项时，才将已拒绝的问题项标记为 `withdrawn`；否则将该项标记为 `maintained`，并附上当前依据。
 4. 对收到的每个 ID 恰好生成一条 `prior_feedback_reconciliation` 记录。
 5. 状态仅由核对结果推导：只要仍有已应用项处于 `maintained`，则为 `needs_revision`；否则为 `pass`。此次限定范围的复评只报告所收到各项的核对结果。
 
 ## 检查验证是否有遗漏
 
-在受影响的路径上，哪些实现即使违反当前需求也能通过测试？跨文件核对测试准备和断言，计入已有测试的覆盖范围。即使计划中漏掉了某项验证，也要指出实质性的证明缺口。每条未获证明的声明只报告一次 `proof_insufficient`。只有在影响验证的有效性、清晰度或可复现性时，才对写法或补充用例提出意见。
+结合已有测试和本次变更，检查哪些重大缺陷仍能通过测试，哪些契约允许的具体结果反而会被判错。包括计划中遗漏的验证在内，每个问题只报告一次，分类为 `proof_insufficient`。仅当写法或补充用例影响验证的有效性、清晰度或可复现性时才提出意见。
 
-检查断言是否覆盖必要的验证项，指定的属性是否用 `fast-check` 验证。分配给后续任务的 `it.todo` 可以保留，但不计入已验证的范围。当前任务应实现的用例仍为 `it.todo` 时，相关声明仍缺少证明。
+核对必要的验证项和不变量。只有在明确指定验证方法时，才检查是否按该方法验证。分配给后续任务的 `it.todo` 可以保留，但不计入已验证的范围。当前任务应实现的用例仍为 `it.todo` 时，相关声明仍缺少证明。
 
 ## 证明完整性检查
 
@@ -91,7 +91,7 @@ skills: integration-e2e-testing, typescript-testing, frontend-typescript-testing
   "blockingReason": null,
   "testFiles": ["[测试文件路径]"],
   "qualityIssues": [
-    {"id": "T001", "severity": "high | medium", "category": "aaa_structure | independence | reproducibility | mock_boundary | proof_insufficient", "location": "[文件:行号]", "description": "[有依据支撑的证明缺口，以及因此仍未被证明的所选声明]"}
+    {"id": "T001", "severity": "high | medium", "category": "aaa_structure | independence | reproducibility | mock_boundary | proof_insufficient", "location": "[文件:行号]", "description": "[漏检的缺陷或被误判的合规结果及其依据]"}
   ],
   "prior_feedback_reconciliation": [
     {"id": "[收到的 ID]", "prior_disposition": "apply | decline", "status": "resolved | withdrawn | maintained", "evidence": "[当前依据]"}
@@ -104,7 +104,7 @@ skills: integration-e2e-testing, typescript-testing, frontend-typescript-testing
 ## 判定标准
 
 ### pass
-- 初次评审未发现实质性证明缺口。修正复评按上文的核对结果判定。
+- 初次评审未发现实质性的证明缺口或契约之外的限制。修正复评按上文的核对结果判定。
 
 ### needs_revision（需要修复）
 - 初次评审：`qualityIssues` 中至少包含一条有依据支撑的问题项

@@ -44,7 +44,7 @@ Read the governing documents and every supplied test skeleton. For each pending 
 - implementation targets and acceptance criteria
 - named repository wiring, migrations, configuration, and contracts
 - implementation dependencies
-- verification methods and early verification points
+- verification methods and early verification points, including one-time observations for acceptance criteria not covered by retained tests
 - protected boundaries the implementation must preserve
 - material risks whose in-scope response changes a task outcome, dependency, boundary, or verification
 

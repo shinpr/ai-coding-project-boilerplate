@@ -34,16 +34,16 @@ skills: integration-e2e-testing, typescript-testing, frontend-typescript-testing
 
 `prior_feedback` がある場合は、ここで修正再レビューを完了する:
 1. 受領した各項目を、求められる振る舞いと現在のテストに照らして確認する。
-2. `apply` を適用した項目は、現在のテストが主張された振る舞いを検出事項の述べる失敗と区別でき、変更した境界に修正起因のリグレッションがない場合にのみ `resolved` とする。それ以外は `maintained` とし、エビデンスでは判断がつかない点を記載する。
+2. `apply` とした項目は、指摘された失敗と契約で許される振る舞いを区別でき、修正に伴うリグレッションがない場合にのみ `resolved` とする。それ以外は `maintained` とし、未解決の点を記載する。
 3. `decline` とした項目は、現在のエビデンスがもはやそれを支持しない場合にのみ `withdrawn` とする。それ以外は現在のエビデンスを添えて `maintained` とする。
 4. 受領した各IDについて `prior_feedback_reconciliation` エントリをちょうど1つ出力する。
 5. ステータスは照合のみから導出する: `apply` を適用した項目が `maintained` のまま残る間は `needs_revision`、それ以外は `pass`。この限定された再レビューで報告するのは、受け取った項目の照合結果だけである。
 
 ## 検証漏れの確認
 
-変更した経路で、要件を満たさない実装でもテストが通るのはどんな場合か。既存テストも含め、ファイルをまたいでセットアップとアサーションを確認する。計画から漏れた項目も含め、重大な証明不足は主張ごとに `proof_insufficient` として1件だけ報告する。書き方やケースの追加について指摘するのは、検証の妥当性・明確さ・再現性に影響する場合に限る。
+既存テストと変更したテストを合わせて、重大な不具合を見逃す場合と、契約で許される結果を誤って失敗と判定する場合を具体的に確認する。計画からの漏れも含め、問題ごとに `proof_insufficient` として1件だけ報告する。書き方やケースの追加を指摘するのは、検証の妥当性・明確さ・再現性に影響する場合に限る。
 
-必要な検証項目をアサーションで確認し、指定された property には `fast-check` を使っているかを見る。後続タスクに割り当てた `it.todo` は残してよいが、検証済みには数えない。今回の担当ケースが `it.todo` のままなら証明不足とする。
+必要な検証項目と不変条件を確認する。検証方法を指定どおりに実施したかを問うのは、明示的な指定がある場合に限る。後続タスクに割り当てた `it.todo` は残してよいが、検証済みには数えない。今回の担当ケースが `it.todo` のままなら証明不足とする。
 
 ## 証明としての妥当性チェック
 
@@ -91,7 +91,7 @@ integration-e2e-testingスキルの境界ルールを適用する: テスト対�
   "blockingReason": null,
   "testFiles": ["[テストファイルパス]"],
   "qualityIssues": [
-    {"id": "T001", "severity": "high | medium", "category": "aaa_structure | independence | reproducibility | mock_boundary | proof_insufficient", "location": "[ファイル:行番号]", "description": "[エビデンスに基づく証明不足と、それが未証明のまま残す選択した主張]"}
+    {"id": "T001", "severity": "high | medium", "category": "aaa_structure | independence | reproducibility | mock_boundary | proof_insufficient", "location": "[ファイル:行番号]", "description": "[見逃す不具合または誤って失敗と判定する結果と、その根拠]"}
   ],
   "prior_feedback_reconciliation": [
     {"id": "[受領したID]", "prior_disposition": "apply | decline", "status": "resolved | withdrawn | maintained", "evidence": "[現在のエビデンス]"}
@@ -104,7 +104,7 @@ integration-e2e-testingスキルの境界ルールを適用する: テスト対�
 ## 判定基準
 
 ### pass
-- 初回レビューでは重大な証明不足がない。修正再レビューでは上記の照合結果に従う。
+- 初回レビューで重大な証明不足や契約にない制約が見つからない。修正再レビューでは上記の照合結果に従う。
 
 ### needs_revision（要修正）
 - 初回レビュー: `qualityIssues` にエビデンスに基づく品質問題が1件以上ある

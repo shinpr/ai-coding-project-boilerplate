@@ -71,7 +71,7 @@ Record how applicable checks and domain constraints affect the design or its ver
 
 ## Acceptance Criteria (AC) - EARS Format
 
-Each AC is written in EARS format. Keywords determine test type.
+Each AC is written in EARS format.
 
 Keep the smallest representative set of observable behaviors that has a stable repository-verifiable pass/fail condition. Use repository-controlled contract/interface proof instead of a live external connection unless a requirement needs that boundary. Include a performance threshold only with a sourced target and reproducible benchmark, and exact visual positioning only with an approved visual contract and deterministic comparison. Implementation details remain outside ACs.
 
@@ -81,7 +81,7 @@ Keep the smallest representative set of observable behaviors that has a stable r
 - [ ] **If** [exception condition], **then** the system shall [observable exception behavior]
 - [ ] **While** [state], the system shall [invariant]
 - [ ] [Ubiquitous requirement stated as an observable system behavior]
-  - **Property**: `[invariant expression, only when property-based verification is warranted]`
+  - **Property**: `[invariant across inputs or state transitions, when relevant]`
 
 ## Existing Codebase Analysis
 

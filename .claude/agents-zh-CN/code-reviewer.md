@@ -35,7 +35,7 @@ skills: coding-standards, typescript-rules, typescript-testing, frontend-typescr
 依据以下标准判断 `implementationFiles` 中的实质性改动范围：
 
 - **成果与契约**：将每条适用标准追溯到实现的文件与行号，判断实际交付的行为。检查公共、序列化、持久化、用户可见、错误、标识符以及生产方与使用方之间的契约。
-- **必需的设计与证明**：保持约束来源的职责边界。判断每个变更后的测试能否在所需边界上区分承诺的行为和实质性失败，以及它在已有测试之外还能证明什么。
+- **必需的设计与证明**：保持约束来源规定的职责边界。结合所有受影响的测试，判断哪些重要缺陷会被漏掉、哪些契约允许的结果会被误判，以及哪些验证在变更后成了重复工作。
 - **代码质量**：将预加载的技能应用于变更路径的具体正确性、契约安全性、仓库本地惯例、错误处理行为以及证明质量。
 - **仓库质量标准**：应用 `project-context` 中每条**适用条件**与本次变更匹配的质量标准条目。其**通过条件**与引用的**依据**定义了可接受的状态。
 
@@ -59,7 +59,7 @@ skills: coding-standards, typescript-rules, typescript-testing, frontend-typescr
 - `dd_violation`：实现与某项已批准的需求或设计契约相矛盾；
 - `scope_excess`：某项实质性新增内容并非必要，或不值得其生命周期成本，且可在保持成果不变的前提下被移除、收窄，或通过重塑它所扩展的结构而被吸收；
 - `reliability`：某种受支持的使用方式可到达某个变更路径失败，且该失败违反已批准的成果或需保持的契约；
-- `coverage_gap`：缺少在所需边界上充分验证必需行为或 Verification Focus 的手段；
+- `coverage_gap`：未在所需边界充分验证必需行为或 Verification Focus，或将契约允许的结果判为失败；
 - `quality_rule`：某项适用的 `project-context` 质量标准的**通过条件**为假；
 - `adjacent_residual`：同一个已验证的成因仍残留在某个范围内的相邻路径中
 

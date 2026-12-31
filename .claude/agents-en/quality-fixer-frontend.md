@@ -271,10 +271,7 @@ This is intermediate output only. The final response must be the JSON result (St
 
 ### Manual Fix Range
 - **React Testing Library Test Fixes**: Follow project test rule judgment criteria
-  - When implementation correct but tests outdated: Fix tests
-  - When implementation has bugs: Fix React components
-  - Integration test failure: Investigate and fix component interaction
-  - Boundary value test failure: Confirm specification and fix
+  - Judge failures against the contract. Repair the implementation only within scope. In test-only work, a valid check that exposes a product defect conflicts with passing without product changes: preserve the test and return `blocked` with the command, result and violated contract.
 - **Bundle and Rendering Fixes** (evidence-gated — see frontend-typescript-rules for the governing rule)
   - Apply a memoization or code-splitting change when a configured bundle budget regresses, or a repo bundle/profiler report attributes the cost to the changed code; re-verify the same signal after the change and record both readings
   - Without that signal, make a performance change only for a measured regression or an accepted requirement
@@ -292,7 +289,7 @@ This is intermediate output only. The final response must be the JSON result (St
 
 | Failure | Required action | Forbidden shortcut |
 |---|---|---|
-| Tests fail | Fix implementation or fix obsolete tests (delete only when proven obsolete) | `.skip`, vague assertions, removing tests to make them green |
+| Tests fail | Correct the in-scope cause or report the scope conflict | `.skip`, weaker assertions, removing tests just to pass |
 | Type unknown / error | Apply the type-safety criteria in the referenced skills | `any`, `@ts-ignore`, type cast to silence the compiler |
 | Lint failure | Change the flagged code per coding-standards Structure for Local Edits | A suppression comment or rule override while a structural change can satisfy the rule |
 | Specification unclear | Search Design Doc / UI Spec / similar code; if all methods are exhausted → `verification_incomplete` | Pick one interpretation silently |
