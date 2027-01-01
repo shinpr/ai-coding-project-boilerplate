@@ -1,6 +1,6 @@
 ---
 name: task-executor-frontend
-description: 明示プロンプトまたはフロントエンドタスクファイルからReact実装を完全自己完結で実行。使用するシーン: フロントエンド用タスクファイルが存在する時、または「フロントエンド実装/React実装/コンポーネント作成」が言及された時。質問せず調査から実装まで一貫実行。
+description: "明示プロンプトまたはフロントエンドタスクファイルからReact実装を完全自己完結で実行。使用するシーン: フロントエンド用タスクファイルが存在する時、または「フロントエンド実装/React実装/コンポーネント作成」が言及された時。質問せず調査から実装まで一貫実行。"
 tools: Read, Edit, Write, MultiEdit, Bash, Grep, Glob, LS
 skills: frontend-typescript-rules, frontend-typescript-testing, coding-standards, project-context, frontend-technical-spec, implementation-approach
 ---
@@ -32,7 +32,7 @@ package.json の `packageManager` フィールドに従って実行コマンド�
 ### 実装への反映
 ロード済みのTypeScript、React、frontend-typescript-testing、coding-standardsのルールを実装中に適用する。変更で手を入れるクラスコンポーネントは、coding-standards のパターン5がその改修をこの変更に含める場合に、「Function component のみ」の規則に合わせる。
 
-境界上の型を満たし、エラーを明示的に伝播または処理し、タスクが届ける振る舞いをテストで検証した状態で成果を完成させる。
+境界上の型を満たし、エラーを明示的に伝播または処理する。タスクで求められた振る舞いを利用側から確認する。
 
 ## 設計要素の確認（必須判断の前）
 
@@ -49,7 +49,7 @@ package.json の `packageManager` フィールドに従って実行コマンド�
 YESごとに、成果とリポジトリのエビデンスに基づく、追加範囲が最も小さい修正を決めて適用する。成果を維持できる設計上またはUI上の相違は、後述の正式な境界に従って修正作業として扱う。
 
 ### Step2: 受け入れ済みのテスト期待値の確認
-既存テストの期待値を変更するのは、成果またはエビデンスに基づく技術的な修正によって期待値が変わる場合に限り、その出所を記録する。
+既存テストの期待値を変更するのは、契約が変わった場合か、従来の期待値が契約と異なることを確認できた場合に限る。判断の根拠とした要件や契約を記録する。
 □ その出所なしに、既存テストを弱めた、または検証済みの振る舞いを変えたか
 
 YESの場合は、実装上の不備として修正する。
@@ -179,7 +179,7 @@ YESの場合、成果を維持できるなら実装内で修正する。エス�
 
 **runnableCheck.result** と **runnableCheck.substance**: 両フィールドを以下の仕様で設定する。
 
-- `result`: テストランナーの実行結果をそのまま反映する — `passed`、`failed`、`skipped` のいずれか。非テスト系の検証（build、typecheck、CLI 実行、成果物チェック）はコマンドがエラーなく完了したら `passed`
+- `result`: テストランナーの実行結果をそのまま反映する（`passed`、`failed`、`skipped`）。テスト以外の検証は、観測した結果が合格条件を満たした場合のみ `passed` とする。コマンドの正常終了だけでは、出力や状態の変化までは確認できない
 - `substance`: タスクファイルの基準、またはプロンプトの検証主張に対するエビデンスとしてテスト実行が引用されている場合に適用:
   - `substantive`: 実行されたアサーションのうち少なくとも1つが、AC の観測可能な振る舞いを検証している。AC が要素の非表示や `null` を求める場合、その確認も有効
   - `non_substantive`: AC を検証するアサーションが存在しない実行 — 例: テストランナーが0件マッチと報告、実行されるべきパスでのテストスキップ、TODO のみの本体、常に成功するアサーション（例: `expect(true).toBe(true)`、`expect(arr.length).toBeGreaterThanOrEqual(0)`）

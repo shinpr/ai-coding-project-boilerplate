@@ -44,7 +44,7 @@ skills: documentation-criteria, project-context, technical-spec, implementation-
 - 实现目标和验收标准；
 - 指定的仓库连接关系、迁移、配置和契约；
 - 实现依赖；
-- 验证方法和早期验证点；
+- 验证方法和早期验证点。对保留的测试未覆盖的验收标准，写明本次验证需要观察的结果；
 - 实现必须保留的受保护边界；
 - 其范围内响应会改变任务结果、依赖、边界或验证的重大风险
 

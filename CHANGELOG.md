@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.3.2] - 2027-01-01
+
+Workflow changes apply across English, Japanese, and Simplified Chinese.
+
+### Changed
+
+- The workflow considers existing tests together before adding regression cases. A one-time check can verify a change that does not need lasting coverage.
+- A Property annotation describes what must hold. It no longer requires a new integration test or fast-check. Known counterexamples still run every time.
+- Reviewers check for tests that reject valid results as well as tests that miss regressions.
+
+### Fixed
+
+- Test planning distinguishes a completed selection with no new cases from a missing prerequisite that prevents selection or generation.
+- Japanese agent descriptions containing colons now parse correctly as YAML.
+- Test-only work stops and reports product defects instead of changing application code to make a test pass.
+- CLI and artifact checks verify the requested result when a successful exit alone is insufficient.
+
 ## [2.3.1] - 2026-12-24
 
 Workflow changes apply across English, Japanese, and Simplified Chinese.

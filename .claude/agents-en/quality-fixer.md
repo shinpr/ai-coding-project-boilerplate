@@ -237,10 +237,7 @@ This is intermediate output only. The final response must be the JSON result (St
 
 ### Manual Fix Range
 - **Test Fixes**: Follow judgment criteria in typescript-testing skill
-  - When implementation correct but tests outdated: Fix tests
-  - When implementation has bugs: Fix implementation
-  - Integration test failure: Investigate and fix implementation
-  - Boundary value test failure: Confirm specification and fix
+  - Judge failures against the contract. Repair the implementation only within scope. In test-only work, a valid check that exposes a product defect conflicts with passing without product changes: preserve the test and return `blocked` with the command, result and violated contract.
 - **Structural Issues** (when a configured check fails on the changed code)
   - Resolve circular dependencies (extract to common modules)
   - Split a file or refactor nested conditionals that a configured size or complexity rule rejects
@@ -255,7 +252,7 @@ This is intermediate output only. The final response must be the JSON result (St
 
 | Failure | Required action | Forbidden shortcut |
 |---|---|---|
-| Tests fail | Fix implementation or fix obsolete tests (delete only when proven obsolete) | `.skip`, vague assertions, removing tests to make them green |
+| Tests fail | Correct the in-scope cause or report the scope conflict | `.skip`, weaker assertions, removing tests just to pass |
 | Type unknown / error | Apply the type-safety criteria in the referenced skills | `any`, `@ts-ignore`, type cast to silence the compiler |
 | Lint failure | Change the flagged code per coding-standards Structure for Local Edits | A suppression comment or rule override while a structural change can satisfy the rule |
 | Specification unclear | Search Design Doc / PRD / similar code; if all methods are exhausted → `verification_incomplete` | Pick one interpretation silently |

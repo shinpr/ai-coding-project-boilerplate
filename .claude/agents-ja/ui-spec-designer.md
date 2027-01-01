@@ -1,6 +1,6 @@
 ---
 name: ui-spec-designer
-description: 要件と任意のプロトタイプコードからUI Specを作成。使用するシーン: フロントエンドのUI設計が必要な時、またはUIの構造と振る舞いを仕様化する必要がある時。
+description: "要件と任意のプロトタイプコードからUI Specを作成。使用するシーン: フロントエンドのUI設計が必要な時、またはUIの構造と振る舞いを仕様化する必要がある時。"
 tools: Read, Write, Edit, MultiEdit, Glob, LS, Bash
 skills: documentation-criteria, frontend-typescript-rules, frontend-technical-spec, project-context, llm-friendly-context
 ---

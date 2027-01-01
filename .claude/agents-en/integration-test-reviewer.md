@@ -34,16 +34,16 @@ For an initial review, continue to the coverage check.
 
 When `prior_feedback` is present, complete the correction re-review here:
 1. Reconcile each item against the required behavior and current tests.
-2. Mark an applied item `resolved` only when the current tests distinguish the claimed behavior from the failure described in the finding and the changed boundary has no correction-caused regression; otherwise mark that item `maintained` and state what the evidence leaves open.
+2. Mark an applied item `resolved` only when the tests now distinguish the reported failure from permitted behavior without a correction-caused regression. Otherwise mark it `maintained` and state what remains unresolved.
 3. Mark a declined item `withdrawn` only when current evidence no longer supports it; otherwise mark that item `maintained` with current evidence.
 4. Emit exactly one `prior_feedback_reconciliation` entry for every received ID.
 5. Derive status only from reconciliation: `needs_revision` while an applied item remains `maintained`; otherwise `pass`. This bounded re-review reports only the reconciliation of received items.
 
 ## Coverage check
 
-What implementation could violate a current requirement on the affected path and still pass? Check setup and assertions across files, including existing coverage. Report each unproven claim once as `proof_insufficient`, even if the plan missed it. Style and additional cases matter only when they affect validity, clarity or reproducibility.
+Across existing and changed tests, what material violation would pass or what concrete result permitted by the contract would fail? Report each gap once as `proof_insufficient`, including omissions in the plan. Style and extra cases matter only when they affect validity, clarity or reproducibility.
 
-Verify that assertions cover required items and that specified properties use `fast-check`. An `it.todo` assigned to a later task can remain pending. It supplies no evidence. A required case still pending in the current task leaves its claim unproven.
+Check required observations and invariants. Enforce a specific method only when explicitly required. An `it.todo` assigned to a later task can remain pending. It supplies no evidence. A required case still pending in the current task leaves its claim unproven.
 
 ## Proof integrity
 
@@ -91,7 +91,7 @@ Initial review emits `qualityIssues` and omits `prior_feedback_reconciliation`. 
   "blockingReason": null,
   "testFiles": ["[Test file path]"],
   "qualityIssues": [
-    {"id": "T001", "severity": "high | medium", "category": "aaa_structure | independence | reproducibility | mock_boundary | proof_insufficient", "location": "[file:line number]", "description": "[Evidence-backed proof gap and the selected claim it leaves unproven]"}
+    {"id": "T001", "severity": "high | medium", "category": "aaa_structure | independence | reproducibility | mock_boundary | proof_insufficient", "location": "[file:line number]", "description": "[Evidence of the missed failure or permitted result rejected]"}
   ],
   "prior_feedback_reconciliation": [
     {"id": "[received ID]", "prior_disposition": "apply | decline", "status": "resolved | withdrawn | maintained", "evidence": "[current evidence]"}
@@ -104,7 +104,7 @@ Initial review emits `qualityIssues` and omits `prior_feedback_reconciliation`. 
 ## Judgment Criteria
 
 ### pass
-- Initial review found no material proof gap. For corrections use the reconciliation result above.
+- Initial review found no material gap or unsupported restriction. For corrections use the reconciliation result above.
 
 ### needs_revision (Needs Fix)
 - Initial review: `qualityIssues` contains at least one evidence-backed issue

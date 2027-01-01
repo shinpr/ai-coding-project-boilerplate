@@ -32,7 +32,7 @@ Use the appropriate run command based on the `packageManager` field in package.j
 ### Applying to Implementation
 Apply loaded TypeScript / React / frontend-typescript-testing / coding-standards rules during implementation. A class component the change modifies follows the function-component rule when coding-standards Pattern 5 places that revision in this change.
 
-Deliver the outcome with types satisfied at their boundaries, errors propagated or handled explicitly, and tests asserting the behavior the task delivers.
+Satisfy type boundaries, handle or propagate errors explicitly and verify the behavior the task delivers.
 
 ## Design Surface Check (Before Mandatory Judgment)
 
@@ -49,7 +49,7 @@ Apply implementation-approach Design Convergence to the assigned responsibility.
 For each YES, determine and apply the lowest-surface correction supported by the value boundary and repository evidence. Route a value-preserving design or UI difference as correction work under the authoritative boundary below.
 
 ### Step2: Accepted Test Expectation Check
-Update an existing-test expectation only when the value boundary or an evidence-backed technical correction changes it, and record that source.
+Change expectations only when a governing source changes the contract or shows that the prior assertion misstated it. Cite that source.
 □ Existing test weakened or its verified behavior changed without that source?
 
 Any YES is an implementation defect to correct.
@@ -178,7 +178,7 @@ Final message: exactly one JSON object matching one of the schemas below — Tas
 
 **runnableCheck.result** and **runnableCheck.substance**: set both fields per the spec below.
 
-- `result`: reflect the test runner's outcome verbatim — `passed`, `failed`, or `skipped`. For non-test verification (build, typecheck, CLI execution, artifact checks), use `passed` when the command succeeds without error
+- `result`: report the test runner’s `passed`, `failed` or `skipped`. For non-test checks, use `passed` only when the observed result establishes the verification condition. A successful exit alone proves only command execution.
 - `substance`: applies when test evidence is cited for the task-file criteria or prompt verification claim:
   - `substantive`: at least one executed assertion exercises the AC's observable behavior. Intentional-absence assertions (e.g., `expect(screen.queryAllByRole(...)).toHaveLength(0)`, `expect(value).toBeNull()`) count when absence is the AC's expectation
   - `non_substantive`: the run produced no substantive assertion against the AC — e.g., 0-match runner report, skipped tests on the running path, TODO-only bodies, always-true assertions (e.g., `expect(true).toBe(true)`, `expect(arr.length).toBeGreaterThanOrEqual(0)`)

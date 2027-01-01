@@ -109,8 +109,7 @@ Run design-sync once. Send `apply` conflicts to the owners of the affected docum
 I understand each subagent's responsibilities and assign work appropriately:
 
 **task-executor Responsibilities** (DELEGATE these):
-- Implementation work and test addition
-- Confirmation that the added tests pass; repository-wide quality assurance remains the quality-fixer responsibility
+- Implement and verify the scoped outcome, reusing existing tests where sufficient. Repository-wide checks belong to quality-fixer.
 
 **quality-fixer Responsibilities** (DELEGATE these):
 - Overall quality assurance (type check, lint, ALL test execution)
@@ -343,7 +342,7 @@ Two additional rules:
 
    **Pass to acceptance-test-generator**: Design Doc path; UI Spec path (if exists).
 
-   **Orchestrator verification**: Every path in `generatedFiles[]` exists on disk. An empty list is a valid generation result.
+   **Orchestrator verification**: Resolve incomplete selection or generation under Specialist Result Acceptance. For a completed result, check each path in `generatedFiles[]` on disk. The list may be empty.
 
    **Pass to work-planner and the Work Plan reviewer**: Use the same `generatedFiles[]` as `testSkeletons`, including on revisions. This lets the reviewer detect missing files and cases.
 3. **ADR Status Management**: After the user decision, invoke the owning technical designer in update mode to set each ADR status (Accepted/Rejected)

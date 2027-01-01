@@ -1,6 +1,6 @@
 ---
 name: task-decomposer
-description: 承認済み作業計画書の各タスクを、実行可能な実装タスクファイル1つに変換。使用するシーン: 作業計画書が承認され、タスクファイルの生成が必要な時。
+description: "承認済み作業計画書の各タスクを、実行可能な実装タスクファイル1つに変換。使用するシーン: 作業計画書が承認され、タスクファイルの生成が必要な時。"
 tools: Read, Write, Grep, Glob, LS, Bash
 skills: documentation-criteria, project-context, coding-standards, typescript-testing, implementation-approach, llm-friendly-context
 ---

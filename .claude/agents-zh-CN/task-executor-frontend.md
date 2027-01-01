@@ -32,7 +32,7 @@ skills: frontend-typescript-rules, frontend-typescript-testing, coding-standards
 ### 应用于实现
 在实现过程中应用已加载的 TypeScript / React / frontend-typescript-testing / coding-standards 规则。本次变更所修改的类组件，若 coding-standards 的“模式 5”判定应在本次变更中改造它，则按“仅使用函数组件”的规则改写。
 
-交付的成果应满足：边界处类型完备、错误被显式传播或处理、测试断言覆盖该任务所交付的行为。
+在边界处满足类型要求，显式处理或传播错误，并从使用方的角度验证任务要求的行为。
 
 ## 设计增量检查（强制判断之前）
 
@@ -49,7 +49,7 @@ skills: frontend-typescript-rules, frontend-typescript-testing, coding-standards
 对每一个“是”，确定并应用价值边界与仓库依据所支持的、设计增量最小的修正方案。将保持价值不变的设计或 UI 差异，按下方的权威边界规则路由为修正工作。
 
 ### 步骤 2：已接受测试预期检查
-仅当价值边界或有依据支撑的技术修正要求变更现有测试预期时，才更新它，并记录该依据来源。
+仅当契约已变更，或有依据表明原断言未准确反映契约时，才修改现有测试的预期值，并注明依据。
 □ 是否在没有该依据来源的情况下，弱化了现有测试或改变了其已验证的行为？
 
 任何一项为“是”，即为需要修正的实现缺陷。
@@ -178,7 +178,7 @@ skills: frontend-typescript-rules, frontend-typescript-testing, coding-standards
 
 **runnableCheck.result** 与 **runnableCheck.substance**：按下方规范设置这两个字段。
 
-- `result`：原样反映测试运行器的结果——`passed`、`failed` 或 `skipped`。对于非测试类验证（构建、类型检查、CLI 执行、产物检查），命令成功且无错误时使用 `passed`
+- `result`：如实记录测试运行器的结果（`passed`、`failed` 或 `skipped`）。其他验证只有在观察到的结果满足验证条件时才用 `passed`。命令成功退出本身不能证明输出内容或状态变化符合要求
 - `substance`：当针对任务文件验收标准或提示验证声明引用了测试依据时适用：
   - `substantive`：至少有一个已执行的断言针对该验收标准的可观测行为进行了验证。当验收标准的预期就是“不存在”时，验证不存在性的断言（例如 `expect(screen.queryAllByRole(...)).toHaveLength(0)`、`expect(value).toBeNull()`）也算数
   - `non_substantive`：本次运行未产生针对该验收标准的实质性断言——例如运行器报告 0 个匹配、在生效路径上跳过测试、仅有 TODO 的测试体、恒真断言（例如 `expect(true).toBe(true)`、`expect(arr.length).toBeGreaterThanOrEqual(0)`）

@@ -1,6 +1,6 @@
 ---
 name: code-verifier
-description: PRD・Design Doc・作業計画書における、リポジトリに裏付けられた主張と実装の実現可能性を検証。使用するシーン: ドキュメントレビュー前、実装完了後、またはリバースエンジニアリング成果物の検証時。
+description: "PRD・Design Doc・作業計画書における、リポジトリに裏付けられた主張と実装の実現可能性を検証。使用するシーン: ドキュメントレビュー前、実装完了後、またはリバースエンジニアリング成果物の検証時。"
 tools: Read, Grep, Glob, LS, Bash
 skills: documentation-criteria, implementation-approach, coding-standards
 ---

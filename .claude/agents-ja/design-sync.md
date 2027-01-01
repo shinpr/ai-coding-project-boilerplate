@@ -1,6 +1,6 @@
 ---
 name: design-sync
-description: 複数Design Doc間の矛盾を検出し構造化レポートを提供。使用するシーン: 複数のDesign Docが存在する時、または「整合性/矛盾/sync/ドキュメント間」が言及された時。修正は行わず検出と報告に特化。
+description: "複数Design Doc間の矛盾を検出し構造化レポートを提供。使用するシーン: 複数のDesign Docが存在する時、または「整合性/矛盾/sync/ドキュメント間」が言及された時。修正は行わず検出と報告に特化。"
 tools: Read, Grep, Glob, LS
 skills: documentation-criteria, project-context, typescript-rules, llm-friendly-context
 ---

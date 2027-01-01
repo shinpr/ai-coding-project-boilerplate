@@ -1,13 +1,13 @@
 ---
 name: typescript-testing
-description: Applies repository-aware TypeScript test design, behavior evidence, isolation, and mock-boundary criteria. Use when writing or reviewing unit tests.
+description: Choose, write, and review TypeScript tests based on the behavior to verify and the coverage the repository already has.
 ---
 
 # TypeScript Testing Rules
 
 ## Prerequisite Detection
 
-Inspect `package.json`, the lockfile, test configuration, and existing test imports before selecting a framework or command. Apply Vitest-specific rules only when Vitest is configured; otherwise use the repository's configured TypeScript test harness while preserving the behavior, isolation, and evidence rules below. If no runnable harness is identifiable, report the inspected paths and missing command or configuration.
+Inspect `package.json`, the lockfile, test configuration, and existing test imports before selecting a framework or command. Apply Vitest-specific rules only when Vitest is configured; otherwise use the repository's configured TypeScript test harness while preserving the behavior, isolation, and evidence rules below. If the selected tests require a harness you cannot identify, report the inspected paths and missing command or configuration.
 
 ## Test Framework
 
@@ -18,14 +18,14 @@ Inspect `package.json`, the lockfile, test configuration, and existing test impo
 ## Basic Testing Policy
 
 ### Quality Requirements
-- **Regression protection**: concentrate tests on critical paths, business logic, and behavior whose regression would matter. Add a test when an unguarded behavior creates a material regression risk
+- **Regression protection**: Verify changed behavior at its observable boundary. Keep tests when required or when catching a specific regression justifies the upkeep. Otherwise a one-time check suffices.
 - **Independence**: Each test passes in isolation, in any order, and alongside the tests the runner executes concurrently with it
 - **Reproducibility**: Control time, randomness, environment values, external I/O, and the order of concurrent work so identical inputs produce the same observable result
 - **Readability**: Each test names one behavior, separates setup/action/assertion, and keeps fixtures limited to values used by that behavior
 
 ### Test Types and Scope
 1. **Unit Tests**
-   - Verify behavior of individual functions or classes
+   - Use unit cases only when the necessary integration and E2E tests together miss a material failure or moving cases lowers overall cost
    - Mock all external dependencies
 
 2. **Integration Tests**
@@ -50,7 +50,7 @@ Inspect `package.json`, the lockfile, test configuration, and existing test impo
 
 ### Test Code Quality Rules
 
-Keep every committed test active. Repair a test that protects current behavior. Remove a test when its behavior is no longer required and the source requirement or implementation contract confirms the removal, or when another retained test fails for every regression the removed test detects.
+Keep committed tests active. Adapt existing cases first. Remove obsolete cases when the contract no longer requires the behavior, or redundant ones when the remaining suite preserves the required boundaries, regression detection and useful diagnostics.
 
 ## Test Quality Criteria
 
@@ -61,7 +61,7 @@ Cover the boundary and error behavior the accepted contract defines; derive case
 Use expected values that are independent of the implementation calculation: state the contract's value directly as a literal, or take it from a separate authoritative fixture or specification. An expectation computed from the same constants or formula as the subject passes even when both are wrong. When a mock supplies the input, the expected value differs from the mock's return value wherever the implementation transforms it.
 
 ### Result-Based Verification
-Verify results, not invocation order or count.
+Verify the result. Assert call order or count only when the contract requires it.
 
 ### Meaningful Assertions
 Each test asserts the property its consumer depends on and the state the operation established, not merely that a value came back.
@@ -79,10 +79,10 @@ Command exit status, successful import, and object existence show the thing is r
 | The migration ran | The command reported success | A query through the real engine returns the migrated shape |
 
 ### Mock Scope Decision
-Use real implementations for every in-process component whose coordination is under test. Substitute a direct external I/O dependency when the test targets higher-layer behavior; use the real engine or a production-equivalent test instance when the external adapter, query, migration, or service contract itself is the target. When substituting, still assert the request the subject sends and the response shape it accepts, so the boundary contract stays verified.
+Use real implementations for every in-process component whose coordination is under test. Substitute a direct external I/O dependency when the test targets higher-layer behavior; use the real engine or a production-equivalent test instance when the external adapter, query, migration, or service contract itself is the target. When using a substitute, assert request and response details only to the extent the contract requires.
 
 ### Property-based Testing (fast-check)
-Use fast-check in `fc.assert(fc.property(...))` form when a Design Doc AC carries a Property annotation.
+Check the required invariant with an independent expectation. Use generated inputs when required or when they expose failures more effectively than examples. With fast-check, use `fc.assert(fc.property(...))` and cover known counterexamples on every run.
 
 ## Mock Type Safety Enforcement
 

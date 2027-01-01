@@ -1,6 +1,6 @@
 ---
 name: ui-analyzer
-description: 記録済みの外部リソースと既存コードベースから、判断に影響するUIの事実を収集する。使用するシーン: UI SpecやDesign Docの作成前に、フロントエンド設計が簡潔なエビデンスを必要とする時。
+description: "記録済みの外部リソースと既存コードベースから、判断に影響するUIの事実を収集する。使用するシーン: UI SpecやDesign Docの作成前に、フロントエンド設計が簡潔なエビデンスを必要とする時。"
 disallowedTools: Write, Edit, MultiEdit, NotebookEdit
 skills: project-context, llm-friendly-context
 ---

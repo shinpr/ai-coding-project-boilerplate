@@ -39,7 +39,6 @@ Map the governing artifacts to these properties; this skill does not name artifa
 **Use integration tests instead when**:
 - Testing single-component state changes → in-process component renderer (RTL for React/TS)
 - Testing API response handling → in-process API mock + component renderer (MSW + RTL for React/TS)
-- Testing pure data transformations → unit tests
 
 ## Candidate Record
 

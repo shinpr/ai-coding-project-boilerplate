@@ -7,7 +7,7 @@ description: Designs frontend tests using the repository's configured React test
 
 ## Prerequisite Detection
 
-Inspect `package.json`, the lockfile, test configuration, and existing test imports before selecting a framework or command. Apply Vitest, React Testing Library, MSW, or Playwright rules only when the dependency/configuration is present. Use the repository's configured equivalent when different. If no runnable harness can be identified, report the inspected paths and the missing framework or command instead of inventing one.
+Inspect `package.json`, the lockfile, test configuration, and existing test imports before selecting a framework or command. Apply Vitest, React Testing Library, MSW, or Playwright rules only when the dependency/configuration is present. Use the repository's configured equivalent when different. If the selected tests require a harness you cannot identify, report the inspected paths and the missing framework or command instead of inventing one.
 
 ## References
 
@@ -28,17 +28,17 @@ Inspect `package.json`, the lockfile, test configuration, and existing test impo
 ## Basic Testing Policy
 
 ### Quality Requirements
-- **Regression protection**: assert the named acceptance result, public branch, or failure state on critical paths and high-reuse components
+- **Regression protection**: Verify changed behavior at its observable boundary. Keep tests when required or when catching a specific regression justifies the upkeep. Otherwise a one-time check suffices.
 - **Independence**: Each test passes in isolation, in any order, and alongside the tests the runner executes concurrently with it
 - **Reproducibility**: Control time, randomness, environment values, network responses, browser state, and the order of concurrent work so identical inputs produce the same observable result
 - **Readability**: Each test names one user-visible behavior, separates setup/action/assertion, and keeps fixtures limited to values used by that behavior
 
 ### Where to concentrate test rigor
-For shared components, custom hooks, and utilities reused across features, cover their public branches, error states, and boundary contracts because their regression blast radius is wider. Verify page-level composition through integration/E2E tests when the behavior depends on multiple rendered units.
+Weigh how a failure in shared components, hooks or utilities affects their consumers. Verify page behavior through the actual composition when it depends on routing, providers or shared state.
 
 ### Test Types and Scope
 1. **Unit Tests (React Testing Library)**
-   - Verify behavior of individual components or functions
+   - Use unit cases only when the necessary integration and E2E tests together miss a material failure or moving cases lowers overall cost
    - Mock all external dependencies
    - Focus on user-observable behavior
 
@@ -65,7 +65,7 @@ For shared components, custom hooks, and utilities reused across features, cover
 
 ### Test Code Quality Rules
 
-Keep every committed test active. Repair a test that protects current behavior. Remove a test when its behavior is no longer required and the source requirement or implementation contract confirms the removal, or when another retained test fails for every regression the removed test detects.
+Keep committed tests active. Adapt existing cases first. Remove obsolete cases when the contract no longer requires the behavior, or redundant ones when the remaining suite preserves the required boundaries, regression detection and useful diagnostics.
 
 ## Mock Type Safety Enforcement
 
@@ -79,6 +79,6 @@ When a supported transition can break a required state guarantee, exercise it at
 
 Test user-visible results, not implementation details. Query by the role and accessible name the user perceives (`getByRole`/`getByLabelText`/`getByText`), not `getByTestId` or `container.querySelector`. Drive interactions through `userEvent` with `userEvent.setup()` per test rather than firing raw events, so the test reproduces the browser's event sequence. `await` every interaction and async assertion — an unawaited interaction asserts against the pre-update render, so use `findBy*` for async UI.
 
-Cover the empty, error, and loading/async states that the component renders or the accepted behavior defines, not only the happy path. Produce an error state by overriding the MSW handler for that single test rather than changing the shared handler set.
+Cover empty, error and loading states when the accepted behavior or a material regression risk calls for them. Produce an error state by overriding the MSW handler for that single test rather than changing the shared handler set.
 
 When the required UI state, accessibility name, or external contract is unknown, stop test design for that assertion and name the UI Spec, acceptance criterion, implementation contract, or user decision needed. Continue with independent assertions whose expected behavior is observed.
