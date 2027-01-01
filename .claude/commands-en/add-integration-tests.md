@@ -51,9 +51,7 @@ Invoke acceptance-test-generator once per Design Doc:
 - `description`: "Generate test skeletons for [layer/name]"
 - `prompt`: "Generate test skeletons from Design Doc at [path]." + When a UI Spec exists: "UI Spec at [ui-spec path] is available as additional context."
 
-**Expected output per invocation**: `generatedFiles[]` containing the emitted skeleton paths. An empty list means no integration/E2E cases need to be added or revised.
-
-When all selections are valid and empty, finish without test changes. Missing prerequisites prevent selection.
+If selection or generation is incomplete, apply Specialist Result Acceptance. Finish without changes only when every Design Doc yields an empty `generatedFiles[]`.
 
 At any step, including QA or retry, stop if a valid test exposes a product defect. Keep the failing check and report the command, observed result and violated contract before any further repair or commit. This is a failed check, not `verification_incomplete`.
 

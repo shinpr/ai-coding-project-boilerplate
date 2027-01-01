@@ -342,7 +342,7 @@ Two additional rules:
 
    **Pass to acceptance-test-generator**: Design Doc path; UI Spec path (if exists).
 
-   **Orchestrator verification**: Every path in `generatedFiles[]` exists on disk. An empty list is a valid generation result.
+   **Orchestrator verification**: Resolve incomplete selection or generation under Specialist Result Acceptance. For a completed result, check each path in `generatedFiles[]` on disk. The list may be empty.
 
    **Pass to work-planner and the Work Plan reviewer**: Use the same `generatedFiles[]` as `testSkeletons`, including on revisions. This lets the reviewer detect missing files and cases.
 3. **ADR Status Management**: After the user decision, invoke the owning technical designer in update mode to set each ADR status (Accepted/Rejected)

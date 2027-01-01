@@ -34,7 +34,7 @@ An integration/E2E candidate states:
 - a material failure that crosses the components exercised by the selected lane
 - an automated harness or controlled environment capable of reproducing that failure
 
-Record an unavailable controlled environment as a missing prerequisite, not as coverage.
+Record any setup still needed for execution in the proof obligation. A planned environment is not evidence of coverage.
 
 ### Candidate Routing
 
@@ -74,7 +74,7 @@ Use `// Property:` for the invariant. Include the input domain only if generatin
 
 1. Read the accepted behavior and each recorded proof obligation from the governing artifact or task.
 2. For each obligation, name the material failure that must make a test fail and the observable state that exposes it.
-3. Evaluate existing and proposed assertions together at the required boundary. Reuse or adapt coverage that catches the named failure.
+3. Assess existing and proposed assertions together at the required boundary. Adapt existing tests that miss the failure or reject permitted results.
 4. Assign the obligation to the narrowest sufficient lane:
    - unit/component only when necessary integration and E2E cases together leave a material gap or moving cases lowers total cost
    - integration for in-process component contracts

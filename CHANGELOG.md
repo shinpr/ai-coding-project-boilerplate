@@ -14,6 +14,8 @@ Workflow changes apply across English, Japanese, and Simplified Chinese.
 
 ### Fixed
 
+- Test planning distinguishes a completed selection with no new cases from a missing prerequisite that prevents selection or generation.
+- Japanese agent descriptions containing colons now parse correctly as YAML.
 - Test-only work stops and reports product defects instead of changing application code to make a test pass.
 - CLI and artifact checks verify the requested result when a successful exit alone is insufficient.
 

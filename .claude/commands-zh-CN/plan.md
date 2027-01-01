@@ -19,7 +19,7 @@ description: 从设计文档创建工作计划并获得计划批准
    - 在完成之前，**停下并就计划内容获得批准**
 3. **范围**：工作计划获得批准时完成
 
-**关键**：务必在 work-planner 之前执行 acceptance-test-generator——按照 subagents-orchestration-guide 的中型/大型流程，测试骨架是必需的输入。
+等 acceptance-test-generator 选定用例并生成所需的骨架后，再调用 work-planner。
 
 ## 范围边界
 

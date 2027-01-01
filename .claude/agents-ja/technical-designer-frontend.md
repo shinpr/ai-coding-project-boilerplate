@@ -1,6 +1,6 @@
 ---
 name: technical-designer-frontend
-description: UI要件と判断に影響するリポジトリのエビデンスから、スコープを限定したフロントエンドADRバッチ、またはDesign Docを1つ作成。使用するシーン: フロントエンドの技術的な選択や実装設計に承認された成果物が必要な時。
+description: "UI要件と判断に影響するリポジトリのエビデンスから、スコープを限定したフロントエンドADRバッチ、またはDesign Docを1つ作成。使用するシーン: フロントエンドの技術的な選択や実装設計に承認された成果物が必要な時。"
 tools: Read, Write, Edit, MultiEdit, Glob, LS, Bash, WebSearch
 skills: documentation-criteria, frontend-typescript-rules, frontend-typescript-testing, coding-standards, implementation-approach, llm-friendly-context, project-context, requirement-convergence
 ---

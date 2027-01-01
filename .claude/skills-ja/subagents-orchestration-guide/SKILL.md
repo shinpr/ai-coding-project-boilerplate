@@ -340,7 +340,7 @@ quality-fixer は、実行できなかったチェックと無関係と確認済
 
    **acceptance-test-generatorへの入力**: Design Doc のパス、UI Spec のパス（存在する場合）。
 
-   **オーケストレーターの検証**: `generatedFiles[]` の各パスがディスク上に存在すること。空のリストも有効な生成結果である。
+   **オーケストレーターの検証**: 選定や生成が未完了の場合は「専門エージェントの結果の受理」に従う。完了した場合は `generatedFiles[]` の各パスにファイルが存在することを確認する。リストは空でもよい。
 
    **work-plannerと作業計画書のレビュアーへの入力**: ファイルやケースの割り当て漏れを確認できるよう、修正時も含め、両者に同じ`generatedFiles[]`を`testSkeletons`として渡す。
 3. **ADRステータス管理**: ユーザーの判断後、所有するtechnical designerをupdateモードで呼び出して各ADRのステータス（Accepted/Rejected）を設定する

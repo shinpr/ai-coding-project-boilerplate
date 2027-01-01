@@ -19,7 +19,7 @@ Agentプロンプト・ハンドオフ・生成物を書く前に、`llm-friendl
    - **完了前に停止し、計画内容の承認を取得する**
 3. **スコープ**: 下記スコープ境界を参照
 
-**重要**: work-plannerの前に必ずacceptance-test-generatorを実行すること — テストスケルトンはsubagents-orchestration-guideの中規模/大規模フローで必須の入力。
+acceptance-test-generator による選定と必要なスケルトンの生成が完了してから、work-planner を呼び出す。
 
 ## スコープ境界
 

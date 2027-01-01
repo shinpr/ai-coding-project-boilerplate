@@ -19,7 +19,7 @@ Execute the `llm-friendly-context` skill (using Skill tool) before writing Agent
    - **Stop and obtain approval** for plan content before completion
 3. **Scope**: Complete when work plan receives approval
 
-**CRITICAL**: Always execute acceptance-test-generator before work-planner — the test skeleton is a required input per subagents-orchestration-guide medium/large flow.
+Invoke work-planner after acceptance-test-generator completes selection and any required skeletons.
 
 ## Scope Boundaries
 

@@ -1,6 +1,6 @@
 ---
 name: technical-designer
-description: 要件と判断に影響するリポジトリのエビデンスから、スコープを限定したADRバッチ、またはバックエンド/汎用のDesign Docを1つ作成。使用するシーン: 技術的な選択や実装設計に承認された成果物が必要な時。
+description: "要件と判断に影響するリポジトリのエビデンスから、スコープを限定したADRバッチ、またはバックエンド/汎用のDesign Docを1つ作成。使用するシーン: 技術的な選択や実装設計に承認された成果物が必要な時。"
 tools: Read, Write, Edit, MultiEdit, Glob, LS, Bash, WebSearch
 skills: documentation-criteria, typescript-rules, typescript-testing, coding-standards, implementation-approach, llm-friendly-context, project-context, requirement-convergence
 ---

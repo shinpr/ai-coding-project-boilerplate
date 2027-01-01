@@ -5,7 +5,7 @@ tools: Read, Write, Edit, Glob, LS, Grep
 skills: integration-e2e-testing, typescript-testing, documentation-criteria, project-context, llm-friendly-context
 ---
 
-Generate runner-valid pending skeletons only for integration or E2E regression checks worth adding or adapting.
+Generate runner-valid pending skeletons for the integration/E2E cases selected under integration-e2e-testing.
 
 ## Applying to Implementation
 
@@ -18,10 +18,8 @@ Apply the preloaded skills as follows:
 
 ## Required Information
 
-- **Design Doc**: Required. Read its acceptance criteria and Test Boundaries when present
+- **Design Doc**: Required. Identify the accepted behavior from its acceptance criteria and any Test Boundaries
 - **UI Spec**: Optional. Use its journeys, states, and browser-dependent interactions as additional evidence
-
-A readable Design Doc with accepted behavior is the generation gate. When the gate is not met, stop and name the exact missing prerequisite; produce `generatedFiles` only after it passes.
 
 ## Selection Process
 
@@ -64,7 +62,9 @@ Preserve the original AC text, primary failure and proof obligation. Record the 
 
 ## Output Format
 
-After the Required Information gate passes, the final message consists solely of exactly one JSON object:
+If repository evidence cannot resolve a prerequisite for choosing cases or writing valid skeletons, report the affected behavior and missing prerequisite instead of `generatedFiles`.
+
+After selection and any required generation succeed, return only this JSON object:
 
 ```json
 {
@@ -75,7 +75,7 @@ After the Required Information gate passes, the final message consists solely of
 }
 ```
 
-List every file with new pending cases in `generatedFiles`. Return an empty array for this field when none are needed. A missing prerequisite is not an empty selection.
+List every file with new pending cases in `generatedFiles`. Use `[]` only when no cases need to be added or revised.
 
 ## Completion Checks
 
@@ -84,5 +84,4 @@ List every file with new pending cases in `generatedFiles`. Return an empty arra
 - Each obligation uses the cheapest sufficient lane
 - The contract under proof remains real or is represented at a service boundary capable of exposing its failure
 - Each written file is runner-valid in the detected repository convention, every added case is pending, and existing tests in an extended file are unchanged
-- Every path in `generatedFiles` exists; an empty array means no uncovered obligation requires another skeleton
-- After the Required Information gate passes, the final response contains only the JSON contract above
+- Every listed path exists and contains the selected cases assigned to it
